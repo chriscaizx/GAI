@@ -1,0 +1,11 @@
+{
+  "job": "uikpi",
+  "worker": "doubao",
+  "start": "2026-12-15 08:13:59.387306+00:00",
+  "exit": 0,
+  "model": "doubao-seed-evolving-latest-version",
+  "status": "completed",
+  "tokens": 1559,
+  "sha256": "f945aaebdd24f1a70e6b359b14e70413e2f23635bab2fe2e698371f1fc0f8ffb",
+  "end": "2026-12-15 08:14:29.319834+00:00"
+}

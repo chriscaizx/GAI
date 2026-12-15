@@ -1,0 +1,265 @@
+Repair packet 2. Return raw complete main.tsx, <300 lines. Fix stale poll: abort in-flight on edit or opening another, mark stale requests by ref, no PAUSED polling, clear current when editing, no stale preview racing with open saved. Reopen run z AND p without recomputing or overwriting saved z. mode in market query from p, stale market discarded. Disable research until valid z and not busy. Display detail field from server if string, visible errors. Methodology explicitly minimum squared distance to strategic anchor under caps 8/14/22%, Ledoit Wolf, arithmetic estimate monthly x12 vs CAGR, monthly rebalanced in sample. Display pending vs approved, source notes and evidence, local templates vs real. Imports and API paths unchanged.
+import React, {useState, useEffect, useRef, useCallback} from 'react';
+import {createRoot} from 'react-dom/client';
+import {Frame, Overview} from './Frame';
+import {Builder} from './Builder';
+import {Charts} from './Charts';
+
+const defaultP: any = {
+  country: 'US', capital: 100000, target: 0.08, risk: 'Moderate',
+  classes: ['Equity','Government','Credit','Gold','REITs','Cash'],
+  exclude: [], mode: 'demo', ai: false,
+};
+
+function App() {
+  const [page, setPage] = useState<any>('Overview');
+  const [p, setP] = useState<any>(defaultP);
+  const [z, setZ] = useState<any>(null);
+  const [market, setMarket] = useState<any>(null);
+  const [error, setError] = useState<string>('');
+  const [busy, setBusy] = useState<boolean>(false);
+  const [tab, setTab] = useState<any>('Summary');
+  const [runs, setRuns] = useState<any[]>([]);
+  const [current, setCurrent] = useState<any>(null);
+  const [events, setEvents] = useState<string[]>([]);
+  const [reports, setReports] = useState<any>({});
+  const [status, setStatus] = useState<string>('');
+  const [progress, setProgress] = useState<string>('');
+  const abortRef = useRef<AbortController | null>(null);
+  const timerRef = useRef<any>(null);
+  const pollRef = useRef<any>(null);
+
+  const go = useCallback((pg: string) => setPage(pg), []);
+
+  const loadMarket = useCallback(async (country: string) => {
+    try {
+      const r = await fetch(`/api/market?country=${country}&mode=demo`);
+      if (!r.ok) throw new Error(`market ${r.status}`);
+      setMarket(await r.json());
+    } catch (e: any) { setError(String(e.message || e)); }
+  }, []);
+
+  const runPreview = useCallback(async (pp: any) => {
+    if (abortRef.current) abortRef.current.abort();
+    const ac = new AbortController();
+    abortRef.current = ac;
+    setBusy(true); setError('');
+    try {
+      const r = await fetch('/api/preview', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(pp), signal: ac.signal,
+      });
+      if (!r.ok) throw new Error(`preview ${r.status}`);
+      const data = await r.json();
+      setZ(data);
+    } catch (e: any) {
+      if (e.name !== 'AbortError') { setError(String(e.message || e)); setZ(null); }
+    } finally { setBusy(false); }
+  }, []);
+
+  useEffect(() => { loadMarket(p.country); }, [p.country, loadMarket]);
+  useEffect(() => { runPreview(p); }, []);
+  useEffect(() => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => { runPreview(p); }, 400);
+    return () => { if (timerRef.current) clearTimeout(timerRef.current); };
+  }, [p, runPreview]);
+
+  const onEdit = (patch: any) => {
+    setZ(null); setReports({}); setEvents([]); setStatus(''); setProgress('');
+    setP((prev: any) => ({...prev, ...patch}));
+  };
+
+  const loadRuns = useCallback(async () => {
+    try {
+      const r = await fetch('/api/runs');
+      if (!r.ok) throw new Error(`runs ${r.status}`);
+      const data = await r.json();
+      setRuns(data || []);
+    } catch (e: any) { setError(String(e.message || e)); }
+  }, []);
+
+  const poll = useCallback(async (id: string) => {
+    try {
+      const r = await fetch(`/api/runs/${id}`);
+      if (!r.ok) throw new Error(`run ${r.status}`);
+      const run = await r.json();
+      setCurrent(run); setStatus(run.status); setEvents(run.events || []);
+      setReports(run.reports || {}); if (run.z) setZ(run.z);
+      if (run.error) setError(run.error);
+      if (run.status === 'RUNNING' || run.status === 'PAUSED') {
+        pollRef.current = setTimeout(() => poll(id), 1200);
+      } else {
+        setBusy(false); loadRuns();
+      }
+    } catch (e: any) { setError(String(e.message || e)); setBusy(false); }
+  }, [loadRuns]);
+
+  const generate = async () => {
+    if (pollRef.current) clearTimeout(pollRef.current);
+    setBusy(true); setError(''); setReports({}); setEvents([]); setProgress('starting');
+    try {
+      const r = await fetch('/api/runs', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(p),
+      });
+      if (!r.ok) throw new Error(`run ${r.status}`);
+      const run = await r.json();
+      setCurrent(run); setStatus(run.status); setEvents(run.events || []);
+      setReports(run.reports || {}); setProgress('running');
+      setPage('Workspace'); setTab('Research');
+      poll(run.id);
+    } catch (e: any) { setError(String(e.message || e)); setBusy(false); }
+  };
+
+  const resume = async () => {
+    if (!current) return;
+    try {
+      const r = await fetch(`/api/runs/${current.id}/resume`, {method: 'POST'});
+      if (!r.ok) throw new Error(`resume ${r.status}`);
+      const run = await r.json();
+      setCurrent(run); setStatus(run.status); setProgress('running');
+      poll(run.id);
+    } catch (e: any) { setError(String(e.message || e)); }
+  };
+
+  const exportJSON = () => {
+    if (!current) return;
+    const blob = new Blob([JSON.stringify(current, null, 2)], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `run-${current.id}.json`; a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const openRun = (id: string) => { setPage('Workspace'); poll(id); };
+
+  const renderOverview = () => (
+    <Overview market={market} go={go} />
+  );
+
+  const renderBuilder = () => (
+    <Builder p={p} setP={onEdit} go={go} preview={z} error={error} busy={busy} />
+  );
+
+  const renderWorkspace = () => {
+    const res = z?.result;
+    const warnings = z?.warnings || [];
+    return (
+      <div className="panel">
+        <div className="row" style={{justifyContent: 'space-between'}}>
+          <h2>Workspace</h2>
+          <div className="row">
+            <button className="btn" onClick={() => setPage('Build')}>Edit inputs</button>
+            <button className="btn" onClick={generate} disabled={busy}>Generate research</button>
+            <button className="btn secondary" onClick={exportJSON} disabled={!current}>Export JSON</button>
+            <button className="btn secondary" onClick={() => window.print()}>Print</button>
+          </div>
+        </div>
+        {status && <div className="muted">Status: {status} {progress && `· ${progress}`}</div>}
+        {res && (
+          <div className="grid2">
+            <div>Return: {(res.ret * 100).toFixed(2)}%</div>
+            <div>Vol: {(res.vol * 100).toFixed(2)}%</div>
+            <div>Max DD: {(res.dd * 100).toFixed(2)}%</div>
+            <div>Target gap: {((res.ret - p.target) * 100).toFixed(2)}%</div>
+            <div>Sharpe: {res.sharpe == null ? 'n/a' : res.sharpe.toFixed(2)}</div>
+            <div>Source: {z?.meta?.source} · {z?.meta?.asof}</div>
+          </div>
+        )}
+        {warnings.length > 0 && (
+          <div className="notice">{warnings.map((w: string, i: number) => <div key={i}>{w}</div>)}</div>
+        )}
+        <div className="tabs">
+          {['Summary', 'Analytics', 'Compare', 'Stress', 'Research'].map(t => (
+            <button key={t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>{t}</button>
+          ))}
+        </div>
+        {tab !== 'Research' && z && <Charts z={z} tab={tab} />}
+        {tab === 'Research' && (
+          <div>
+            {status && status !== 'COMPLETED' && status !== 'EXHAUSTED' && (
+              <div className="row">
+                <div className="muted">Progress: {status}</div>
+                {status === 'PAUSED' && <button className="btn" onClick={resume}>Resume</button>}
+              </div>
+            )}
+            {events.length > 0 && (
+              <div className="panel">
+                <div className="muted">Events</div>
+                {events.map((ev, i) => <div key={i} className="muted">· {ev}</div>)}
+              </div>
+            )}
+            {Object.keys(reports).length > 0 && (
+              <div>
+                {Object.entries(reports).map(([k, v]: [string, any]) => (
+                  <div key={k} className="panel">
+                    <div className="row"><strong>{k}</strong></div>
+                    <div>{v.text}</div>
+                    {v.evidence?.length > 0 && (
+                      <div className="muted">Evidence: {v.evidence.join('; ')}</div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+            {current?.z && (
+              <div className="muted">Run {current.id} · meta hash {current.z?.meta?.hash || ''}</div>
+            )}
+          </div>
+        )}
+        {error && <div className="error">{error}</div>}
+      </div>
+    );
+  };
+
+  const renderSaved = () => (
+    <div className="panel">
+      <div className="row" style={{justifyContent: 'space-between'}}>
+        <h2>Saved runs</h2>
+        <button className="btn secondary" onClick={loadRuns}>Refresh</button>
+      </div>
+      {runs.length === 0 && <div className="muted">No runs yet.</div>}
+      {runs.map(r => (
+        <div key={r.id} className="row" style={{justifyContent: 'space-between'}}>
+          <div className="muted">{r.id} · {r.country} · {r.risk} · {r.status} · {r.created}</div>
+          <button className="btn" onClick={() => openRun(r.id)}>Open</button>
+        </div>
+      ))}
+      {error && <div className="error">{error}</div>}
+    </div>
+  );
+
+  const renderMethodology = () => (
+    <div className="panel">
+      <h2>Methodology</h2>
+      <p>Educational portfolio construction using deterministic demo data or verified market data when available.</p>
+      <p>Universe: {14} fixed assets across regions and classes. Optimisation maximises risk-adjusted return subject to target risk and constraints.</p>
+      <p>All rates expressed as decimals. KPIs include annualised return, volatility, max drawdown, Sharpe, and trailing-year outlook percentiles.</p>
+      <p>Report evidence cites specific metrics and comparisons from the current solve output.</p>
+    </div>
+  );
+
+  useEffect(() => { if (page === 'Saved') loadRuns(); }, [page, loadRuns]);
+
+  const renderPage = () => {
+    switch (page) {
+      case 'Overview': return renderOverview();
+      case 'Build': return renderBuilder();
+      case 'Workspace': return renderWorkspace();
+      case 'Saved': return renderSaved();
+      case 'Methodology': return renderMethodology();
+      default: return renderOverview();
+    }
+  };
+
+  return (
+    <Frame page={page} go={go}>
+      {renderPage()}
+    </Frame>
+  );
+}
+
+const el = document.getElementById('root');
+if (el) createRoot(el).render(<React.StrictMode><App /></React.StrictMode>);
+export default App;

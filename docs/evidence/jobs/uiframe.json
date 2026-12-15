@@ -1,0 +1,11 @@
+{
+  "job": "uiframe",
+  "worker": "doubao",
+  "start": "2026-12-15 08:06:55.326184+00:00",
+  "exit": 0,
+  "model": "doubao-seed-evolving-latest-version",
+  "status": "completed",
+  "tokens": 8144,
+  "sha256": "b40ddbd093e2eee158f5b9e678814efbe4ed323e7000d49cfd1ce2d69cdf9f12",
+  "end": "2026-12-15 08:09:00.464829+00:00"
+}

@@ -1,0 +1,11 @@
+{
+  "job": "uitune",
+  "worker": "doubao",
+  "start": "2026-12-15 08:18:48.294972+00:00",
+  "exit": 0,
+  "model": "doubao-seed-evolving-latest-version",
+  "status": "completed",
+  "tokens": 1069,
+  "sha256": "ff800ff657d21b52f96a6d9021ac85fb25783c11dadf42ca1cde3425f1269b3c",
+  "end": "2026-12-15 08:19:07.223116+00:00"
+}

@@ -1,0 +1,11 @@
+{
+  "job": "app",
+  "worker": "deepseek",
+  "start": "2026-12-15 08:06:55.325887+00:00",
+  "exit": 0,
+  "model": "deepseek-v4-1-flash-261017",
+  "status": "incomplete",
+  "tokens": 9613,
+  "sha256": "01a387e5baa29fcca02c47c55b3d5ed55e1493c8ccfac1ae93e9a7d6b3b02af4",
+  "end": "2026-12-15 08:07:24.023658+00:00"
+}

@@ -4,3 +4,4 @@ Resume from the latest committed checkpoint and inspect git status. Review docs/
 - 1 · Skill fund lookup confirmed 13 identifiers. Three-session iFinD batch returned shape (3,13). ECB and World Bank public probes passed. Daily output despite requested monthly sampling triggered local month-end selection. Nine fixture checks passed after correcting wide-frame test contracts.
 - 2 · Monthly panel verified for USD/CNY/GBP. Financial tests passed, 917 valid + 226 infeasible basket cases. See tests/test_matrix.py. Next: controller recovery.
 - 3 · Local pause/resume passed. First online run stopped correctly. Second passed mechanical gates but reviewer caught a fictitious loss tolerance. Keep as negative example and test stronger checks.
+- 4 · React dashboard integrated. TypeScript and Vite build passed. QA corrected correlation scale, effective names and policy labels. Next: replay and browser regression.

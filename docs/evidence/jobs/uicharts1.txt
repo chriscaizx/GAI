@@ -1,0 +1,2 @@
+Repair: JSX TS2657 unclosed ternary, return ONLY fixed one line JSX, avoid prescriptive advice, target is historical estimate:
+    <div className={feasible?'ch-note':'ch-warn'}>{feasible?<CheckCircle2 size={16}/>:<AlertTriangle size={16}/><span>{feasible?'The target appears attainable within current exclusions and asset universe.':'The target exceeds the constrained maximum; relax exclusions, increase equity risk, or lower the target.'}</span></div>

@@ -1,0 +1,11 @@
+{
+  "job": "uicharts",
+  "worker": "doubao",
+  "start": "2026-12-15 08:06:55.326294+00:00",
+  "exit": 0,
+  "model": "doubao-seed-evolving-latest-version",
+  "status": "completed",
+  "tokens": 6756,
+  "sha256": "5e6b02e4059f2c36d0427a9e4edbf570c0ceae57b7e0458702c882503d71e388",
+  "end": "2026-12-15 08:08:42.004754+00:00"
+}
