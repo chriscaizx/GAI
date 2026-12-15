@@ -11,3 +11,4 @@ Resume from the latest committed checkpoint and inspect git status. Review docs/
 - 1.1 · Snapshot 84369f4 reviewed, contracts in docs/plans/v11.md. Index resolution underway.
 - 1.1 phase 1 · Daily book loaded in memory. 2026-12-14 last close. 59 complete months, 59 domestic returns per base. CN rate missing one month. No original prices persisted. Fixed scalar median validation.
 - 1.1 phase 2 · Rebased three-way performance and prior-only monthly walk. Ten numerical tests passed, including changed future prices and drift turnover.
+- 1.1 phase 3 · Monthly estimates decoupled from chart length. Strategic and goal compared across all three bases; tactical shadow bounded. 1.0 direct replay retained.

@@ -109,3 +109,29 @@ def test_no_future_data(method):
     for t in a['trades']:
         assert t['weights'][1]<1e-8 and np.isclose(sum(t['weights']),1)
     assert a['trades'][0]['date']==s['dates'][35]
+
+@pytest.mark.parametrize('country',['US','CN','GB'])
+def test_goal_policy(country):
+    from gai.daily import demo_case
+    from gai.engine import solve
+    from gai.policy import select
+    s=demo_case(country)[0]
+    p=dict(country=country,method='goal',target=.12,capital=100000.07,classes=['Equity','Credit','Government','Cash','Gold','REITs'],risk='Moderate',exclude=['JP'],horizon=1,estimator='shrink')
+    z=solve(p,s)
+    r=z['result']
+    w=np.array(r['weights'])
+    assert w.min()>=0 and w.sum()==pytest.approx(1) and w[4]==0
+    assert sum(round(x*100) for x in r['amounts'])==10000007
+    assert z['strategic']['ret']<r['ret']<=z['maxReturn']+1e-8<.12
+    assert r['vol']<=.14+1e-8 and any('Short horizon' in x for x in z['warnings'])
+    assert np.allclose(select(dict(p,target=0),s['returns']),z['strategic']['weights'])
+    trial=select(dict(p,method='tactical'),s['returns'])
+    assert max(abs(trial-z['strategic']['weights']))<=.02000001 and trial[4]==0
+    mu,cov=estimate(np.asarray(s['returns']))
+    assert np.sqrt(w@cov@w)==pytest.approx(r['vol'])
+    assert all(x['nav'][0]==100 for x in z['history']['walk']['10Y']['series'])
+
+def test_flat_cash():
+    r=np.zeros((36,3));r[:,0]=np.linspace(-.02,.02,36)
+    mu,cov=estimate(r)
+    assert (cov[-1]==0).all() and mu[-1]==0

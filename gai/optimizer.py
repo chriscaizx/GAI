@@ -4,28 +4,15 @@ import numpy as np
 from scipy.optimize import minimize
 
 
-_CLASSES = ["Equity", "Government", "Credit", "Gold", "Commodities", "REITs", "Cash"]
-_EQUITY_IDS = {"US", "CN", "GB", "EU", "JP", "DM", "EM"}
-_REGION_OF = {
-    "Equity": {"US", "CN", "GB", "EU", "JP", "DM", "EM"},
-    "Government": {"UST", "GOV"},
-}
+from gai.registry import CLASS, IDS, EQUITIES
 
+_CLASSES = list(dict.fromkeys(CLASS))
+N=len(IDS)
+E=len(EQUITIES)
+REIT=IDS.index("REIT")
 
-def _class_of(i: int) -> str:
-    if i < 7:
-        return "Equity"
-    if i < 9:
-        return "Government"
-    if i == 9:
-        return "Credit"
-    if i == 10:
-        return "Gold"
-    if i == 11:
-        return "Commodities"
-    if i == 12:
-        return "REITs"
-    return "Cash"
+def _class_of(i):
+    return CLASS[i]
 
 
 def _class_sleeves(p: dict) -> dict:
@@ -64,29 +51,29 @@ def _class_sleeves(p: dict) -> dict:
 
 def _build_anchor(p: dict) -> np.ndarray:
     cls = _class_sleeves(p)
-    w = np.zeros(14)
+    w = np.zeros(N)
     eq_total = cls["weights"].get("Equity", 0.0)
     eq_split = {"US": 0.50, "CN": 0.10, "GB": 0.05, "EU": 0.15, "JP": 0.08,
                 "DM": 0.05, "EM": 0.07}
     for k, v in eq_split.items():
-        i = ["US", "CN", "GB", "EU", "JP", "DM", "EM"].index(k)
+        i = EQUITIES.index(k)
         w[i] = eq_total * v
     w[7] = cls["weights"].get("Government", 0.0) * 0.5
     w[8] = cls["weights"].get("Government", 0.0) * 0.5
     w[9] = cls["weights"].get("Credit", 0.0)
     w[10] = cls["weights"].get("Gold", 0.0)
     w[11] = cls["weights"].get("Commodities", 0.0)
-    w[12] = cls["weights"].get("REITs", 0.0)
+    w[REIT] = cls["weights"].get("REITs", 0.0)
     w[13] = cls["weights"].get("Cash", 0.0)
     excluded = set(p.get("exclude") or [])
     if excluded:
-        mask = np.ones(14)
-        for i, cid in enumerate(["US", "CN", "GB", "EU", "JP", "DM", "EM"]):
+        mask = np.ones(N)
+        for i, cid in enumerate(EQUITIES):
             if cid in excluded:
                 mask[i] = 0.0
-        w[:7] *= mask[:7]
-        if w[:7].sum():
-            w[:7] *= eq_total/w[:7].sum()
+        w[:E] *= mask[:E]
+        if w[:E].sum():
+            w[:E] *= eq_total/w[:E].sum()
     total = w.sum()
     if total > 0:
         w = w / total
@@ -98,12 +85,12 @@ def _bounds(p: dict) -> list:
     excluded = set(p.get("exclude") or [])
     single = cls["single_risky"]
     b = []
-    for i in range(14):
+    for i in range(N):
         lo = 0.0
         hi = 1.0
         cname = _class_of(i)
-        if i < 7:
-            cid = ["US", "CN", "GB", "EU", "JP", "DM", "EM"][i]
+        if i < E:
+            cid = EQUITIES[i]
             if cid in excluded:
                 hi = 0.0
             else:
@@ -125,7 +112,7 @@ def _bounds(p: dict) -> list:
 def _bounds_zero_non_classes(p: dict) -> list:
     b = _bounds(p)
     classes = set(p.get("classes") or _CLASSES)
-    for i in range(14):
+    for i in range(N):
         cname = _class_of(i)
         if cname not in classes:
             b[i] = (0.0, 0.0)
@@ -133,7 +120,7 @@ def _bounds_zero_non_classes(p: dict) -> list:
 
 
 def _group_matrix() -> np.ndarray:
-    g = np.zeros((2, 14))
+    g = np.zeros((2, N))
     g[0, :7] = 1.0
     g[0, 12] = 1.0
     g[1, 7] = 1.0
@@ -148,13 +135,13 @@ def _make_constraints(p, mu, cov, w_anchor, extra_return=None, extra_var=None):
     cons = []
 
     cons.append({"type": "eq", "fun": lambda w: w.sum() - 1.0,
-                 "jac": lambda w: np.ones(14)})
+                 "jac": lambda w: np.ones(N)})
 
     def eq_reit(w):
-        return eq_reit_cap - w[:7].sum() - w[12]
+        return eq_reit_cap - w[:E].sum() - w[REIT]
 
     def eq_reit_j(w):
-        j = np.zeros(14); j[:7] = -1.0; j[12] = -1.0; return j
+        j = np.zeros(N); j[:E] = -1.0; j[REIT] = -1.0; return j
 
     cons.append({"type": "ineq", "fun": eq_reit, "jac": eq_reit_j})
 
@@ -180,13 +167,13 @@ def _feasible_basket(p, bounds):
     classes = set(p.get("classes") or _CLASSES)
     # Sum of caps for non-equity classes
     non_equity_cap = 0.0
-    for i in range(7, 14):
-        if i != 12 and _class_of(i) in classes:
+    for i in range(E, N):
+        if i != REIT and _class_of(i) in classes:
             non_equity_cap += bounds[i][1]
     # Equity group with eq+REIT cap
     eq_reit_cap = cls["eq_reit_cap"]
-    eq_bounds_sum = sum(bounds[i][1] for i in range(7))
-    reit_bound = bounds[12][1] if "REITs" in classes else 0.0
+    eq_bounds_sum = sum(bounds[i][1] for i in range(E))
+    reit_bound = bounds[REIT][1] if "REITs" in classes else 0.0
     group_sum = eq_bounds_sum + reit_bound
     equity_cap = min(eq_reit_cap, group_sum)
     return non_equity_cap + equity_cap >= 1.0 - 1e-12
@@ -215,7 +202,7 @@ def _verify(w, cov, bounds, mu, cons, p):
         raise ValueError("verification: weights do not sum to 1")
     if (w < -1e-9).any():
         raise ValueError("verification: negative weight")
-    for i in range(14):
+    for i in range(N):
         lo, hi = bounds[i]
         if w[i] < lo - 1e-8 or w[i] > hi + 1e-8:
             raise ValueError(f"verification: bound violated at {i}")
@@ -262,8 +249,8 @@ def _jac_neg_ret(mu):
 def allocation(p, mu, cov):
     mu = np.asarray(mu, dtype=float).reshape(-1)
     cov = np.asarray(cov, dtype=float)
-    if mu.shape[0] != 14 or cov.shape != (14, 14):
-        raise ValueError("mu/cov shape mismatch (need 14)")
+    if mu.shape[0] != N or cov.shape != (N, N):
+        raise ValueError("mu/cov shape mismatch (registry mismatch)")
     p = dict(p or {})
     if not p.get("classes") or not np.isfinite(cov).all() or not np.isfinite(mu).all() or not np.allclose(cov,cov.T) or np.linalg.eigvalsh(cov).min() < -1e-10:
         raise ValueError("Invalid inputs or covariance")
@@ -291,11 +278,11 @@ def allocation(p, mu, cov):
 def boundary(p, mu, cov, w, frontier=True):
     mu = np.asarray(mu, dtype=float).reshape(-1)
     cov = np.asarray(cov, dtype=float)
-    if mu.shape[0] != 14 or cov.shape != (14, 14):
-        raise ValueError("mu/cov shape mismatch (need 14)")
+    if mu.shape[0] != N or cov.shape != (N, N):
+        raise ValueError("mu/cov shape mismatch (registry mismatch)")
     p = dict(p or {})
     w = np.asarray(w, dtype=float).reshape(-1)
-    if w.shape != (14,):
+    if w.shape != (N,):
         raise ValueError("w shape mismatch")
     cls = _class_sleeves(p)
     single = cls["single_risky"]

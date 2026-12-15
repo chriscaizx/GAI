@@ -53,7 +53,7 @@ def _metrics(name, w, cov, mu, nav_ret, cash_idx, dates_len):
     cagr = float(nav[-1] ** (12.0 / max(1, dates_len)) - 1.0)
     dd = float(np.min(draw))
     sharpe = None
-    
+
     # rolling 12-month compounded returns
     rolling = []
     if rets.ndim == 1 and len(rets) >= 12:
@@ -83,31 +83,45 @@ def solve(p, s, frontier=True):
     ids = s["ids"]; n = len(ids)
     T = len(s["dates"])
     rets = np.asarray(s["returns"], dtype=float)
-    if rets.shape != (T,14) or T<36 or not np.isfinite(rets).all() or np.abs(rets).max()>.5:
+    if rets.shape != (T,n) or T<36 or not np.isfinite(rets).all() or np.abs(rets).max()>.5:
         raise ValueError("Invalid returns")
     from sklearn.covariance import LedoitWolf
-    cov = LedoitWolf().fit(rets).covariance_*12
-    mu = rets.mean(axis=0)*12
+    modern='method' in p and 'registry' in s
+    if modern:
+        from gai.policy import estimate,select
+        from gai.history import history
+        from gai.optimizer import _class_sleeves
+        mu,cov=estimate(rets,p['estimator'])
+    else:
+        cov = LedoitWolf().fit(rets).covariance_*12
+        mu = rets.mean(axis=0)*12
     def measure(name, w):
         r = rets @ w
-        m = _metrics(name,w,cov,mu,r,13,T)
+        m = _metrics(name,w,cov,mu,r,n-1,T)
         m["amounts"] = _amounts(w,p["capital"])
-        ex = r-rets[:,13]
+        if modern and None in s['rf']:
+            return m
+        ex = r-(np.array(s['rf']) if modern else rets[:,-1])
         if ex.std(ddof=1)>1e-12:
             m["sharpe"]=float(ex.mean()/ex.std(ddof=1)*sqrt(12))
         return m
     w = allocation(p,mu,cov)
+    if modern:
+        strategic=measure("Strategic",w)
+        goal=measure("Goal-aware",select(dict(p,method='goal'),rets))
+        if p['method']=='goal':w=np.array(goal['weights'])
     metrics=measure(p["risk"],w)
     peers=[]
     warns=[]
     for tier in ("Conservative","Moderate","Aggressive"):
         try:
-            peers.append(measure(tier,allocation(dict(p,risk=tier),mu,cov)))
+            peers.append(measure(tier,select(dict(p,risk=tier),rets) if modern else allocation(dict(p,risk=tier),mu,cov)))
         except ValueError:
             warns.append(tier+" has no verified solution for this basket.")
     bm=measure("60/40",np.r_[.6*np.array([.5,.1,.05,.15,.08,.05,.07]),.2,.2,np.zeros(5)])
     try:
-        un=measure("Full universe",allocation(dict(p,classes=["Equity","Government","Credit","Gold","Commodities","REITs","Cash"],exclude=[]),mu,cov))
+        full=dict(p,classes=["Equity","Government","Credit","Gold","Commodities","REITs","Cash"],exclude=[])
+        un=measure("Full universe",select(full,rets) if modern else allocation(full,mu,cov))
     except ValueError:
         un=None
     with np.errstate(invalid="ignore",divide="ignore"):
@@ -148,7 +162,7 @@ def solve(p, s, frontier=True):
     shocks.append({"name": "FX appreciation proxy", "shock": [float(x) for x in base]})
 
     recent = [float(x) for x in rets[-1]] if T > 0 else [0.0] * n
-    meta = {k: s[k] for k in s if k != "returns"}
+    meta = {k: s[k] for k in s if k not in ("returns","rf","domestic")}
     z = {
         "p": dict(p),
         "meta": meta,
@@ -163,4 +177,11 @@ def solve(p, s, frontier=True):
         "scenarios": shocks,
         "recent": recent,
     }
+    if modern:
+        if p['horizon']==1 or (p['horizon']==3 and p['risk']!='Conservative'):
+            warns.append("Short horizon: a drawdown may outlast your holding period. Review liquidity before investing.")
+        if 'Stale' in meta['status']:warns.append('Stale snapshot. Review the observation date.')
+        if None in s['rf']:warns.append('Incomplete local rate series. Affected Sharpe ratios are unavailable.')
+        z.update(version="1.1",strategic=strategic,goal=goal,riskCap=_class_sleeves(p)['eq_sigma'],
+                 history=history(p,s,w,np.array(bm['weights'])))
     return z
