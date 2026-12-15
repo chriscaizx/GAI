@@ -10,3 +10,4 @@ Resume from the latest committed checkpoint and inspect git status. Review docs/
 - Display revision · 7 verified model repair receipts, 33 clean layout scans and full interaction pass. See docs/evidence/layout-review.md. No financial or data policy change.
 - 1.1 · Snapshot 84369f4 reviewed, contracts in docs/plans/v11.md. Index resolution underway.
 - 1.1 phase 1 · Daily book loaded in memory. 2026-12-14 last close. 59 complete months, 59 domestic returns per base. CN rate missing one month. No original prices persisted. Fixed scalar median validation.
+- 1.1 phase 2 · Rebased three-way performance and prior-only monthly walk. Ten numerical tests passed, including changed future prices and drift turnover.

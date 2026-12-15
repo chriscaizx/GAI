@@ -1,0 +1,11 @@
+{
+  "job": "v11momentum",
+  "worker": "deepseek",
+  "start": "2026-12-15 13:52:33.800761+00:00",
+  "exit": 0,
+  "model": "deepseek-v4-1-flash-261017",
+  "status": "completed",
+  "tokens": 566,
+  "sha256": "18d2c170f33b42ddf955a8c6d8d7ca762efc974ec23375282c9629600c5697a6",
+  "end": "2026-12-15 13:52:37.245773+00:00"
+}
