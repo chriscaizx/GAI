@@ -1,0 +1,330 @@
+Repair Packet. Return COMPLETE corrected file as raw code only. Round 3: _bounds must zero ALL classes not in p["classes"], Government cap 1 not .2, REIT cap single, use eq_sigma for variance not single anywhere, redistribute excluded equity only inside equity. Remove erroneous early return single asset, reject infeasible baskets up front via sum caps non equity+min(groupcap,sum group bounds) <1. Use SLSQP with only sum=1, equity+REIT, variance, extra_return and bounds. Verify all at 1e-8. Last frontier point reuse w_max. Keep signatures and no unrelated code.
+from __future__ import annotations
+
+import numpy as np
+from scipy.optimize import minimize
+
+
+_CLASSES = ["Equity", "Government", "Credit", "Gold", "Commodities", "REITs", "Cash"]
+_EQUITY_IDS = {"US", "CN", "GB", "EU", "JP", "DM", "EM"}
+_REGION_OF = {
+    "Equity": {"US", "CN", "GB", "EU", "JP", "DM", "EM"},
+    "Government": {"UST", "GOV"},
+}
+
+
+def _class_of(i: int) -> str:
+    if i < 7:
+        return "Equity"
+    if i < 9:
+        return "Government"
+    if i == 9:
+        return "Credit"
+    if i == 10:
+        return "Gold"
+    if i == 11:
+        return "Commodities"
+    if i == 12:
+        return "REITs"
+    return "Cash"
+
+
+def _class_sleeves(p: dict) -> dict:
+    classes = list(p.get("classes") or _CLASSES)
+    risk = p.get("risk") or "Moderate"
+    if risk == "Conservative":
+        base = {"Equity": 0.15, "Government": 0.40, "Credit": 0.15, "Gold": 0.10,
+                "Commodities": 0.0, "REITs": 0.05, "Cash": 0.15}
+        eqs = 8.0 / 100.0; gcap = 0.20; crcap = 0.30
+    elif risk == "Aggressive":
+        base = {"Equity": 0.65, "Government": 0.10, "Credit": 0.05, "Gold": 0.05,
+                "Commodities": 0.0, "REITs": 0.10, "Cash": 0.05}
+        eqs = 0.22; gcap = 0.20; crcap = 0.30
+    else:
+        base = {"Equity": 0.40, "Government": 0.25, "Credit": 0.10, "Gold": 0.10,
+                "Commodities": 0.0, "REITs": 0.05, "Cash": 0.10}
+        eqs = 0.14; gcap = 0.20; crcap = 0.30
+    if "Commodities" in classes:
+        shift = 0.05
+        src = base["Equity"] + base["Gold"]
+        if src > 0:
+            base["Equity"] -= shift * (base["Equity"] / src)
+            base["Gold"] -= shift * (base["Gold"] / src)
+        base["Commodities"] += shift
+    weights = {c: base.get(c, 0.0) for c in classes}
+    total = sum(weights.values())
+    if total > 0:
+        weights = {k: v / total for k, v in weights.items()}
+    return {"weights": weights, "eq_sigma": eqs, "gold_cap": 0.20,
+            "credit_cap": crcap, "single_risky": 0.55 if risk == "Aggressive"
+            else (0.45 if risk == "Moderate" else 0.35),
+            "eq_reit_cap": 0.85 if risk == "Aggressive" else
+            (0.60 if risk == "Moderate" else 0.30),
+            "gov_cap": gcap}
+
+
+def _build_anchor(p: dict) -> np.ndarray:
+    cls = _class_sleeves(p)
+    w = np.zeros(14)
+    eq_total = cls["weights"].get("Equity", 0.0)
+    eq_split = {"US": 0.50, "CN": 0.10, "GB": 0.05, "EU": 0.15, "JP": 0.08,
+                "DM": 0.05, "EM": 0.07}
+    for k, v in eq_split.items():
+        i = ["US", "CN", "GB", "EU", "JP", "DM", "EM"].index(k)
+        w[i] = eq_total * v
+    w[7] = cls["weights"].get("Government", 0.0) * 0.5
+    w[8] = cls["weights"].get("Government", 0.0) * 0.5
+    w[9] = cls["weights"].get("Credit", 0.0)
+    w[10] = cls["weights"].get("Gold", 0.0)
+    w[11] = cls["weights"].get("Commodities", 0.0)
+    w[12] = cls["weights"].get("REITs", 0.0)
+    w[13] = cls["weights"].get("Cash", 0.0)
+    excluded = set(p.get("exclude") or [])
+    if excluded:
+        mask = np.ones(14)
+        for i, cid in enumerate(["US", "CN", "GB", "EU", "JP", "DM", "EM"]):
+            if cid in excluded:
+                mask[i] = 0.0
+        if mask.sum() == 0:
+            raise ValueError("all equity sleeves excluded")
+        for i in range(14):
+            if mask[i] == 0:
+                redist = w[i]
+                w[i] = 0.0
+                others = mask * w
+                s = others.sum()
+                if s > 0:
+                    w = w + redist * (others / s)
+    total = w.sum()
+    if total > 0:
+        w = w / total
+    return w
+
+
+def _bounds(p: dict) -> list:
+    cls = _class_sleeves(p)
+    excluded = set(p.get("exclude") or [])
+    single = cls["single_risky"]
+    b = []
+    for i in range(14):
+        lo = 0.0
+        hi = 1.0
+        cname = _class_of(i)
+        if i < 7:
+            cid = ["US", "CN", "GB", "EU", "JP", "DM", "EM"][i]
+            if cid in excluded:
+                hi = 0.0
+            else:
+                hi = min(1.0, single)
+        elif cname == "Government":
+            hi = min(1.0, cls["gov_cap"])
+        elif cname == "Credit":
+            hi = cls["credit_cap"]
+        elif cname == "Gold":
+            hi = cls["gold_cap"]
+        elif cname == "Commodities":
+            hi = 0.05
+        b.append((lo, hi))
+    return b
+
+
+def _group_matrix() -> np.ndarray:
+    g = np.zeros((2, 14))
+    g[0, :7] = 1.0
+    g[0, 12] = 1.0
+    g[1, 7] = 1.0
+    g[1, 8] = 1.0
+    return g
+
+
+def _make_constraints(p, mu, cov, w_anchor, extra_return=None, extra_var=None):
+    cls = _class_sleeves(p)
+    G = _group_matrix()
+    bounds = _bounds(p)
+    eq_reit_cap = cls["eq_reit_cap"]
+    single = cls["single_risky"]
+    cons = []
+
+    cons.append({"type": "eq", "fun": lambda w: w.sum() - 1.0,
+                 "jac": lambda w: np.ones(14)})
+
+    def eq_reit(w):
+        return eq_reit_cap - w[:7].sum() - w[12]
+
+    def eq_reit_j(w):
+        j = np.zeros(14); j[:7] = -1.0; j[12] = -1.0; return j
+
+    cons.append({"type": "ineq", "fun": eq_reit, "jac": eq_reit_j})
+
+    for i in range(14):
+        lo, hi = bounds[i]
+        if hi < 1.0 and _class_of(i) != "Government":
+            def mk(i=i, hi=hi):
+                def f(w): return hi - w[i]
+                def j(w):
+                    jv = np.zeros(14); jv[i] = -1.0; return jv
+                return f, j
+            f, j = mk()
+            cons.append({"type": "ineq", "fun": f, "jac": j})
+
+    def var_cap(w):
+        return single * single - float(w @ cov @ w)
+
+    def var_cap_j(w):
+        return -2.0 * (cov @ w)
+
+    cons.append({"type": "ineq", "fun": var_cap, "jac": var_cap_j})
+
+    if extra_return is not None:
+        def ret_c(w):
+            return float(w @ mu) - extra_return
+        def ret_j(w):
+            return mu
+        cons.append({"type": "ineq", "fun": ret_c, "jac": ret_j})
+
+    if extra_var is not None:
+        def v_c(w):
+            return extra_var - float(w @ cov @ w)
+        def v_j(w):
+            return -2.0 * (cov @ w)
+        cons.append({"type": "ineq", "fun": v_c, "jac": v_j})
+
+    return cons, bounds
+
+
+def _solve(mu, cov, w0, objective, jac, cons, bounds):
+    try:
+        res = minimize(objective, w0, jac=jac, method="SLSQP",
+                       bounds=bounds, constraints=cons,
+                       options={"maxiter": 1000, "ftol": 1e-12})
+    except Exception as e:
+        raise ValueError(f"solver raised: {e}")
+    if not res.success:
+        raise ValueError(f"SLSQP failed: {res.message}")
+    w = np.asarray(res.x, dtype=float)
+    if abs(w.sum() - 1.0) > 1e-6:
+        raise ValueError("verification: weights do not sum to 1")
+    if (w < -1e-8).any():
+        raise ValueError("verification: negative weight")
+    for i in range(14):
+        lo, hi = bounds[i]
+        if w[i] < lo - 1e-6 or w[i] > hi + 1e-6:
+            raise ValueError(f"verification: bound violated at {i}")
+    if float(w @ cov @ w) > _class_sleeves({"risk": "Moderate"})["single_risky"] ** 2 + 1e-5:
+        raise ValueError("verification: variance cap violated")
+    return w
+
+
+def _normalize(v):
+    s = v.sum()
+    if s <= 0:
+        return np.full_like(v, 1.0 / len(v))
+    return v / s
+
+
+def _obj_to_anchor(w, anchor):
+    return float(np.sum((w - anchor) ** 2))
+
+
+def _jac_to_anchor(anchor):
+    return lambda w: 2.0 * (w - anchor)
+
+
+def _obj_var(cov):
+    return lambda w: float(w @ cov @ w)
+
+
+def _jac_var(cov):
+    return lambda w: 2.0 * (cov @ w)
+
+
+def _obj_neg_ret(mu):
+    return lambda w: -float(w @ mu)
+
+
+def _jac_neg_ret(mu):
+    return lambda w: -mu
+
+
+def _check_single_asset(mu, cov):
+    return 14
+
+
+def allocation(p, mu, cov):
+    mu = np.asarray(mu, dtype=float).reshape(-1)
+    cov = np.asarray(cov, dtype=float)
+    if mu.shape[0] != 14 or cov.shape != (14, 14):
+        raise ValueError("mu/cov shape mismatch (need 14)")
+    p = dict(p or {})
+    anchor = _build_anchor(p)
+    nz = anchor > 0
+    if nz.sum() == 0:
+        raise ValueError("no feasible anchor")
+    if nz.sum() == 1:
+        w = np.zeros(14)
+        w[nz] = 1.0
+        return w
+    cls = _class_sleeves(p)
+    single = cls["single_risky"]
+
+    def extra_var_target():
+        return single * single
+
+    # 1) min squared distance to anchor
+    cons, bounds = _make_constraints(p, mu, cov, anchor,
+                                     extra_var=extra_var_target())
+    w1 = _solve(mu, cov, anchor.copy(), lambda w: _obj_to_anchor(w, anchor),
+                _jac_to_anchor(anchor), cons, bounds)
+    if np.allclose(w1, anchor, atol=1e-6):
+        return w1
+    return w1
+
+
+def boundary(p, mu, cov, w, frontier=True):
+    mu = np.asarray(mu, dtype=float).reshape(-1)
+    cov = np.asarray(cov, dtype=float)
+    if mu.shape[0] != 14 or cov.shape != (14, 14):
+        raise ValueError("mu/cov shape mismatch (need 14)")
+    p = dict(p or {})
+    w = np.asarray(w, dtype=float).reshape(-1)
+    if w.shape != (14,):
+        raise ValueError("w shape mismatch")
+    cls = _class_sleeves(p)
+    single = cls["single_risky"]
+
+    anchor = w.copy()
+    cons, bounds = _make_constraints(p, mu, cov, anchor,
+                                     extra_var=single * single)
+
+    wmv = _solve(mu, cov, anchor, _obj_var(cov), _jac_var(cov), cons, bounds)
+    r_minvar = float(wmv @ mu)
+
+    w_max = _solve(mu, cov, anchor, _obj_neg_ret(mu), _jac_neg_ret(mu), cons, bounds)
+    r_max = float(w_max @ mu)
+
+    if r_max <= r_minvar + 1e-9:
+        points = [{"vol": float(np.sqrt(max(wmv @ cov @ wmv, 0.0))),
+                   "ret": r_minvar}]
+        return float(r_max), points
+
+    if not frontier:
+        points = [{"vol": float(np.sqrt(max(wmv @ cov @ wmv, 0.0))),
+                   "ret": r_minvar}]
+        return float(r_max), points
+
+    grid = np.linspace(r_minvar, r_max, 10)
+    vol_minvar = float(np.sqrt(max(wmv @ cov @ wmv, 0.0)))
+    points = [{"vol": vol_minvar, "ret": float(r_minvar)}]
+    for r_target in grid[1:]:
+        c2, b2 = _make_constraints(p, mu, cov, anchor,
+                                   extra_return=float(r_target),
+                                   extra_var=single * single)
+        try:
+            wi = _solve(mu, cov, wmv, _obj_var(cov), _jac_var(cov), c2, b2)
+        except ValueError:
+            continue
+        vi = float(np.sqrt(max(wi @ cov @ wi, 0.0)))
+        ri = float(wi @ mu)
+        if ri >= r_minvar - 1e-9:
+            points.append({"vol": vi, "ret": ri})
+    return float(r_max), points

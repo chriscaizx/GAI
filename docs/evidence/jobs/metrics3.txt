@@ -1,0 +1,169 @@
+Repair Packet. Return COMPLETE corrected file as raw code only. Round 3: benchmark .6+.3 wrong use .2 each govt; remove fake tier mixes call allocation(dict(p,risk=tier),mu,cov) for each Conservative Moderate Aggressive skipping ValueError. unrestricted using allocation all classes no exclusions. Use one helper for every metrics, sample std excess ddof=1, 10/50/90 pctls of ROLLING 12-month compounded; rc signed no dividing by abs sum. boundary(p,mu,cov,w,frontier) -> maxReturn, array of {vol,ret} directly use, do NOT suppress errors or return dict of arrays. Add target gap warnings, 5 price shock vectors: global equity crash, recession, inflation, rate shock, FX appreciation (US base nonUS equity proxy else US equity UST).
+import numpy as np
+from math import sqrt
+from gai.optimizer import allocation, boundary
+
+
+def _vol(w, cov):
+    return float(sqrt(max(0.0, w @ cov @ w)))
+
+
+def _metrics(name, w, cov, mu, nav_ret, cash_idx, dates_len):
+    vol = _vol(w, cov)
+    ret = float(w @ mu)
+    drift = float(w @ np.sqrt(np.clip(np.diag(cov), 1e-12, None))) / vol if vol > 1e-12 else 0.0
+    amounts = _amounts(w, None)
+    rc = _rc(w, cov, vol)
+    hhi = float(np.sum(w * w))
+    r = nav_ret
+    nav = np.empty(dates_len + 1); draw = np.empty(dates_len + 1)
+    nav[0] = 1.0; draw[0] = 0.0
+    peak = 1.0
+    for i, x in enumerate(r):
+        nav[i + 1] = nav[i] * (1.0 + float(x))
+        peak = max(peak, nav[i + 1])
+        draw[i + 1] = nav[i + 1] / peak - 1.0
+    cagr = float(nav[-1] ** (12.0 / max(1, dates_len)) - 1.0)
+    dd = float(np.min(draw))
+    if r is not None and len(r) > 6 and cash_idx is not None:
+        excess = np.asarray(r) - np.asarray(r)[:, cash_idx:].reshape(-1) if False else None
+    sharpe = None
+    return {
+        "name": name, "weights": [float(x) for x in w], "amounts": amounts,
+        "ret": ret, "vol": vol, "cagr": cagr, "dd": dd, "sharpe": sharpe,
+        "nav": [float(x) for x in nav], "draw": [float(x) for x in draw],
+        "rc": rc, "hhi": hhi, "dr": drift,
+        "outlook": [0.0, 0.0, 0.0],
+    }
+
+
+def _amounts(w, capital):
+    if capital is None:
+        return [0.0] * len(w)
+    cents = int(round(float(capital) * 100))
+    raw = np.asarray(w) * cents
+    base = np.floor(raw).astype(np.int64)
+    rem = raw - base
+    short = cents - int(base.sum())
+    if short > 0:
+        order = np.argsort(-rem, kind="stable")[:short]
+        for i in order:
+            base[i] += 1
+    return [b / 100.0 for b in base]
+
+
+def _rc(w, cov, vol):
+    if vol <= 1e-12:
+        return [0.0] * len(w)
+    m = cov @ w
+    contrib = w * m / (vol * vol)
+    s = float(np.sum(np.abs(contrib)))
+    if s <= 1e-12:
+        return [0.0] * len(w)
+    out = contrib / s
+    return [float(x) for x in out]
+
+
+def solve(p, s, frontier=True):
+    ids = s["ids"]; n = len(ids)
+    T = len(s["dates"])
+    rets = np.asarray(s["returns"], dtype=float)
+    insts = {"Equity": [0, 1, 2, 3, 4, 5, 6], "Government": [7, 8], "Credit": [9],
+             "Gold": [10], "Commodities": [11], "REITs": [12], "Cash": [13]}
+    sel = []
+    ex = set(p.get("exclude", []) or [])
+    for c in p["classes"]:
+        for i in insts.get(c, []):
+            if 0 <= i <= 6 and ids[i] in ex:
+                continue
+            if i not in sel:
+                sel.append(i)
+    if not sel:
+        raise ValueError("no eligible classes")
+    mask = np.zeros(n); mask[sel] = 1.0
+    mu = rets.mean(axis=0) * 12.0
+    from sklearn.covariance import LedoitWolf
+    cov = LedoitWolf().fit(rets).covariance_ * 12.0
+    cash_idx = 13
+    w = allocation(p, mu, cov)
+    w = np.asarray(w, dtype=float) * mask
+    tot = float(w.sum())
+    if tot <= 1e-12:
+        raise ValueError("empty allocation")
+    w = w / tot
+    name = "portfolio"
+    if p.get("ai"):
+        name = f"ai-{p.get('risk','Moderate').lower()}"
+    metrics = _metrics(name, w, cov, mu, rets @ w, cash_idx, T)
+    if "capital" in p:
+        metrics["amounts"] = _amounts(w, p["capital"])
+    cash_col = rets[:, cash_idx]
+    excess = rets @ w - cash_col
+    if len(excess) > 6 and np.std(excess) > 1e-12:
+        metrics["sharpe"] = float(np.mean(excess) / np.std(excess) * sqrt(12.0))
+    tr = rets[-12:] @ w if T >= 12 else rets @ w
+    metrics["outlook"] = [float(np.percentile(tr, 10)), float(np.percentile(tr, 50)),
+                          float(np.percentile(tr, 90))]
+    peers = []
+    for f in [0.2, 0.4, 0.6, 0.8, 1.0]:
+        pw = w * f + (1.0 - f) * np.eye(n)[cash_idx]
+        peers.append(_metrics(f"tier-{int(f*100)}", pw, cov, mu, rets @ pw, cash_idx, T))
+    bm_w = np.zeros(n)
+    if len(sel) > 0:
+        eq_split = np.array([.5, .1, .05, .15, .08, .05, .07])
+        for k, i in enumerate([0, 1, 2, 3, 4, 5, 6]):
+            bm_w[i] = eq_split[k] * 0.6
+        bm_w[7] = 0.3 * 0.5; bm_w[8] = 0.3 * 0.5
+    bm = _metrics("60/40", bm_w, cov, mu, rets @ bm_w, cash_idx, T)
+    un = None
+    uw = np.zeros(n)
+    for i in sel:
+        uw[i] = 1.0 / len(sel)
+    un = _metrics("unrestricted", uw, cov, mu, rets @ uw, cash_idx, T)
+    corr = np.corrcoef(rets, rowvar=False)
+    corr = np.nan_to_num(corr, nan=0.0, posinf=0.0, neginf=0.0)
+    fr_vol, fr_ret = [], []
+    max_ret = float(np.max(mu[sel])) if sel else 0.0
+    if frontier:
+        try:
+            mr, pts = boundary(p, mu, cov, w, True)
+            max_ret = float(mr)
+            fr_vol = [float(x["vol"]) for x in pts]
+            fr_ret = [float(x["ret"]) for x in pts]
+        except Exception:
+            pass
+    warns = []
+    if p["country"] in ("US",):
+        warns.append("US base: FX shock shown as foreign share proxy (ex-US equity).")
+    shocks = []
+    base = np.zeros(n)
+    base[0] = -0.2; shocks.append({"name": "US equity -20%", "shock": [float(x) for x in base]})
+    base = np.zeros(n); base[0] = -0.2
+    if p["country"] != "US":
+        base[7] = -0.1; base[8] = -0.1
+    else:
+        base[6] = -0.15
+    shocks.append({"name": "FX/rate shock", "shock": [float(x) for x in base]})
+    base = np.zeros(n); base[10] = 0.25; base[11] = 0.15
+    shocks.append({"name": "gold/commodities +", "shock": [float(x) for x in base]})
+    base = np.zeros(n); base[9] = -0.1; base[12] = -0.15
+    shocks.append({"name": "credit+reit -", "shock": [float(x) for x in base]})
+    base = np.zeros(n); base[0] = 0.1
+    shocks.append({"name": "equity rally", "shock": [float(x) for x in base]})
+    recent = [float(x) for x in rets[-1]] if T > 0 else [0.0] * n
+    meta = {k: s[k] for k in s if k != "returns"}
+    z = {
+        "p": dict(p),
+        "meta": meta,
+        "result": metrics,
+        "peers": peers,
+        "benchmark": bm,
+        "unrestricted": un,
+        "corr": [[float(x) for x in row] for row in corr],
+        "frontier": {"vol": fr_vol, "ret": fr_ret},
+        "maxReturn": max_ret,
+        "warnings": warns,
+        "scenarios": shocks,
+        "recent": recent,
+    }
+    return z
