@@ -1,0 +1,29 @@
+[
+  {
+    "type": "function",
+    "name": "lookup",
+    "description": "Request all relevant US official series, including UNRATE, CPIAUCSL, FEDFUNDS, DEXUSUK, DEXCHUS",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "UNRATE",
+              "CPIAUCSL",
+              "FEDFUNDS",
+              "DEXUSUK",
+              "DEXCHUS"
+            ]
+          }
+        }
+      },
+      "required": [
+        "codes"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

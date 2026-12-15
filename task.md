@@ -18,3 +18,4 @@ Resume from the latest committed checkpoint and inspect git status. Review docs/
 - 1.1 phase 7 · Updated delivery documentation. Preserve 1.0 separately. Package after this commit and verify from extraction. Owner identity, redistribution, remote and deployment still pending.
 - 2.0 phase 0 · 84c98d3 clean. See docs/plans/v20.md. Preserve 1.1 as quantitative baseline.
 - 2.0 phase 1 · Strict role contracts, independent skills, native Ark adapter, repair graph and atomic store. Employee drafts corrected for CLI, skipped stages and invalidation.
+- 2.0 phase 2 · Native lookup probe returned a function call. All ten public series passed the date/schema pilot. Restricted inputs stay local.

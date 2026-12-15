@@ -1,0 +1,29 @@
+[
+  {
+    "type": "function",
+    "name": "lookup",
+    "description": "Request all relevant US official series, including DGS10, DGS2, DFII10, DCOILWTICO, DTWEXBGS",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "DGS10",
+              "DGS2",
+              "DFII10",
+              "DCOILWTICO",
+              "DTWEXBGS"
+            ]
+          }
+        }
+      },
+      "required": [
+        "codes"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
