@@ -35,6 +35,7 @@ function App() {
   const mountedRef = useRef<boolean>(true);
 
   const marketVersion=useRef(0), opening=useRef(false);
+  React.useLayoutEffect(()=>{window.scrollTo(0,0)},[page]);
   const go = useCallback((pg: string) => setPage(pg), []);
 
   useEffect(() => {
@@ -206,7 +207,7 @@ function App() {
         <div className="row" style={{justifyContent: 'space-between'}}>
           <h2>Workspace</h2>
           <div className="row">
-            <button className="btn" onClick={() => setPage('Build')}>Edit inputs</button>
+            <button className="btn secondary" onClick={() => setPage('Build')}>Edit inputs</button>
             <button className="btn" onClick={generate} disabled={researchDisabled || status==='RUNNING'}>Generate research</button>
             <button className="btn secondary" onClick={exportJSON} disabled={current?.status!=='COMPLETED' || current?.z?.meta.mode==='market'}>Export JSON</button>
             <button className="btn secondary" onClick={() => window.print()}>Print</button>
@@ -215,7 +216,7 @@ function App() {
         {status && <div className="muted">Status: {status} {progress && `· ${progress}`}</div>}
         {!validZ && <div className="notice">Preview pending or invalid. Edit inputs to refresh.</div>}
         {res && <><div className="muted">{z.p.risk} · {z.meta.currency} · {z.meta.mode==='demo'?'Synthetic demo':'Private market study'} · {z.meta.asof} · {status||'Preview · not yet reviewed'}</div>
-        <Strip z={z}/><details><summary>Data sources &amp; limitations</summary>{z.meta.source} — {z.meta.notes.join(' · ')}
+        <Strip z={z}/><details><summary>Data sources &amp; limitations</summary>{z.meta.mode==='demo'?'Synthetic simulation':z.meta.source} — {z.meta.notes.join(' · ')}
         <p>Research proxies only. Access and hedging unverified. Regional exclusions apply to equity sleeves only. Real estate can overlap with equities, and commodities with gold.</p>
         {z.meta.sources?.map((a:any,i:number)=><div key={i}>{z.meta.names[i]} · {a.code} · {a.basis} · {a.timestamp}</div>)}</details></>}
         {tab==='Research' && warnings.length > 0 && (
@@ -242,7 +243,7 @@ function App() {
             {events.length > 0 && (
               <div className="panel">
                 <div className="muted">Events</div>
-                {events.map((ev, i) => <div key={i} className="muted">· {ev}</div>)}
+                {events.map((ev, i) => <div key={i} className="muted">· {ev.startsWith('snapshot ') ? 'Data snapshot recorded' : ev}</div>)}
               </div>
             )}
             {Object.keys(reports).length > 0 && (
@@ -262,7 +263,7 @@ function App() {
               </div>
             )}
             {current?.z && (
-              <div className="muted">Run {current.id} · meta hash {current.z?.meta?.hash || ''}</div>
+              <div className="muted"><details><summary>Run and data identifiers</summary>Run {current.id}<br/>Snapshot SHA-256 · <code>{current.z?.meta?.hash}</code></details></div>
             )}
           </div>
         )}

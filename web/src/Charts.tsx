@@ -1,5 +1,6 @@
+import {SafeTable} from './SafeTable';
 import React, {useMemo, useState} from 'react';
-import ReactECharts from 'echarts-for-react';
+import ReactECharts from './ResponsiveChart';
 import {AlertTriangle, ArrowDownRight, ArrowUpRight, CheckCircle2, Info, Target} from 'lucide-react';
 
 type M=ReturnType<typeof getM>;
@@ -9,7 +10,7 @@ const ROLE=['Equity','Equity','Equity','Equity','Equity','Equity','Equity','Gove
 const COLORS=['#007e73','#2a9d8f','#457b9d','#6d597a','#b56576','#e07a5f','#c9a227','#1f6f8b','#76a6c6','#8ab17d','#c8963e','#9c6644','#a478a8','#6b7f8c'];
 const getM=(z:any)=>(z?.result??z?.metrics??{}) as any;
 const pct=(x:number,d=1)=>`${(100*x).toFixed(d)}%`;
-const money=(x:number,c='USD')=>new Intl.NumberFormat(undefined,{style:'currency',currency:c,maximumFractionDigits:2}).format(x||0);
+const money=(x:number,c='USD')=>new Intl.NumberFormat('en-US',{style:'currency',currency:c,maximumFractionDigits:2}).format(x||0);
 const num=(x:number,d=2)=>Number.isFinite(x)?x.toFixed(d):'—';
 const sum=(a:number[])=>a.reduce((x,y)=>x+(y||0),0);
 const palette=['#007e73','#457b9d','#b94a33','#c9a227','#6d597a','#8ab17d','#6b7f8c'];
@@ -27,12 +28,55 @@ export function Charts({z,tab}:{z:any;tab:'Summary'|'Analytics'|'Compare'|'Stres
  const total=sum(contrib), curLoss=sum(contrib.slice(0,7));
  const growth=(nav:number[])=>nav.map(v=>(v/nav[0]-1)*100);
  const bench=z.benchmark, peers=z.peers||[], ref=z.unrestricted;
- const grid={left:46,right:14,top:34,bottom:38};
- const base={color:palette,textStyle:{fontFamily:'system-ui,-apple-system,Sans-serif'},tooltip:{trigger:'axis',valueFormatter:(v:any)=>`${Number(v).toFixed(2)}%`},grid};
+ const grid={left:40,right:20,top:54,bottom:52};
+ const base={color:palette,textStyle:{fontFamily:'system-ui, sans-serif'},tooltip:{confine:true,trigger:'axis',valueFormatter:(v:any)=>`${Number(v).toFixed(2)}%`},grid};
  const chartOpts={renderer:'svg'};
- const heat=useMemo(()=>{const c=z.corr||[];return {tooltip:{trigger:"item",formatter:(p:any)=>ids[p.value[1]]+" × "+ids[p.value[0]]+": "+p.value[2]},grid:{left:48,right:24,top:24,bottom:72},xAxis:{type:'category',data:ids,axisLabel:{rotate:55,fontSize:10}},yAxis:{type:'category',data:ids,axisLabel:{fontSize:10}},visualMap:{min:-1,max:1,calculable:true,orient:'horizontal',left:'center',bottom:0,inRange:{color:['#b94a33','#f2f6f7','#007e73']}},series:[{type:'heatmap',data:c.flatMap((r:number[],i:number)=>r.flatMap((v,j:number)=>v==null?[]:[[j,i,+v.toFixed(3)]])),label:{show:ids.length<=10,fontSize:9},emphasis:{itemStyle:{shadowBlur:8}}}]}},[z,ids]);
+ const heat=useMemo(()=>{const c=z.corr||[];return {tooltip:{trigger:"item",formatter:(p:any)=>ids[p.value[1]]+" × "+ids[p.value[0]]+": "+p.value[2]},grid:{left:42,right:10,top:16,bottom:87},xAxis:{type:'category',data:ids,axisLabel:{rotate:90,interval:0,fontSize:10}},yAxis:{type:'category',data:ids,axisLabel:{fontSize:10}},visualMap:{min:-1,max:1,calculable:false,text:['+1','-1'],itemWidth:10,itemHeight:112,orient:'horizontal',left:'center',bottom:0,inRange:{color:['#b94a33','#f2f6f7','#007e73']}},series:[{type:'heatmap',data:c.flatMap((r:number[],i:number)=>r.flatMap((v,j:number)=>v==null?[]:[[j,i,+v.toFixed(3)]])),label:{show:ids.length<=10,fontSize:9},emphasis:{itemStyle:{shadowBlur:8}}}]}},[z,ids]);
 
- const Donut=()=>{const data=active.map((d,i)=>({name:d.id,value:+(d.w*100).toFixed(3),itemStyle:{color:COLORS[ids.indexOf(d.id)]}}));return <ReactECharts style={{height:310}} opts={chartOpts as any} option={{tooltip:{trigger:'item',formatter:(p:any)=>`${p.name}<br/>${p.value.toFixed(2)}%`},legend:{bottom:0,type:'scroll',textStyle:{fontSize:11}},series:[{type:'pie',animationDuration:400,radius:['58%','78%'],center:['50%','43%'],avoidLabelOverlap:true,label:{show:false},data}],graphic:[{type:'text',left:'center',top:'36%',style:{text:money(sum(amt),cur),fontSize:20,fontWeight:700,fill:'#102d3c',fontFamily:'system-ui'}},{type:'text',left:'center',top:'48%',style:{text:'invested',fontSize:11,fill:'#667882',fontFamily:'system-ui'}}]}}/>};
+const Donut=()=>{
+  const total=sum(amt);
+  const data=active.map(d=>({name:d.name,value:+(d.w*100).toFixed(3),itemStyle:{color:COLORS[ids.indexOf(d.id)]}}));
+  const option={
+    aria:{enabled:true},
+    tooltip:{
+      trigger:'item',
+      confine:true,
+      renderMode:'richText',
+      valueFormatter:(v:number)=>`${Number(v).toFixed(3)}%`,
+
+    },
+    legend:{show:false},
+    series:[
+      {
+        type:'pie',
+        radius:['58%','78%'],
+        center:['50%','50%'],
+        avoidLabelOverlap:true,
+        label:{show:false},
+        labelLine:{show:false},
+        itemStyle:{borderColor:'#fff',borderWidth:3,borderRadius:6},
+        emphasis:{scale:true,scaleSize:4},
+        data
+      }
+    ]
+  };
+  return (
+    <div className="allocation-chart" role="img" aria-label={`Allocation donut chart. Total ${new Intl.NumberFormat('en-US',{style:'currency',currency:cur}).format(total)}.`}>
+      <div className="allocation-head">
+        <div className="muted">Total allocation · {cur}</div>
+        <div className="allocation-value">
+          {money(total,cur)}
+        </div>
+      </div>
+      <ReactECharts
+        option={option}
+        style={{width:'100%',height:252,minWidth:0}}
+        notMerge
+        opts={chartOpts as any}
+      />
+    </div>
+  );
+};
  const rows=[...active].sort((a,b)=>sort==='id'?a.id.localeCompare(b.id):sort==='amt'?b.a-a.a:b.w-a.w);
  const outlook=m.outlook||[0,0,0], feasible=z.maxReturn!=null && z.p?.target<=z.maxReturn;
 
@@ -44,10 +88,10 @@ export function Charts({z,tab}:{z:any;tab:'Summary'|'Analytics'|'Compare'|'Stres
 
   {tab==='Summary' && <div className="ch-grid2">
    <div className="ch-card"><h3 className="ch-title">Allocation</h3><Donut/></div>
-   <div className="ch-card"><h3 className="ch-title">Holdings, amounts and roles</h3><div className="tablewrap"><table className="ch-table">
+   <div className="ch-card"><h3 className="ch-title">Holdings, amounts and roles</h3><SafeTable><table className="ch-table">
     <thead><tr><th onClick={()=>setSort('id')}>Holding</th><th>Role</th><th onClick={()=>setSort('w')}>Weight</th><th onClick={()=>setSort('amt')}>Amount</th></tr></thead>
     <tbody>{rows.map(d=><tr key={d.id}><td><span className="ch-swatch"><i className="ch-dot" style={{background:COLORS[ids.indexOf(d.id)]}}/>{d.name}</span></td><td className="ch-role">{d.role}</td><td>{pct(d.w,2)}</td><td>{money(d.a,cur)}</td></tr>)}</tbody>
-   </table></div>
+   </table></SafeTable>
    <p className="muted">Rolling one-year scenarios · historical sample</p><div className="ch-kpis"><div className="ch-kpi"><span>Bear / 10th</span><b>{pct(outlook[0],1)}</b></div><div className="ch-kpi"><span>Median</span><b>{pct(outlook[1],1)}</b></div><div className="ch-kpi"><span>Bull / 90th</span><b>{pct(outlook[2],1)}</b></div></div></div>
    <div className="ch-card"><h3 className="ch-title"><Target size={16}/>Target feasibility</h3><p className="ch-sub">Annual target {pct(z.p?.target??0,1)}; constrained maximum estimated return {pct(z.maxReturn||0,1)}.</p>
     <div className={feasible?'ch-note':'ch-warn'}>{feasible?<CheckCircle2 size={16}/>:<AlertTriangle size={16}/> }<span>{feasible?'Target is within the estimated model range. Outcomes remain uncertain.':'The target exceeds the constrained maximum; review the assumptions and target.'}</span></div>
@@ -56,22 +100,22 @@ export function Charts({z,tab}:{z:any;tab:'Summary'|'Analytics'|'Compare'|'Stres
   </div>}
 
   {tab==='Analytics' && <div className="ch-stack">
-   <div className="ch-grid2"><div className="ch-card"><h3 className="ch-title">Indexed growth</h3><ReactECharts style={{height:290}} option={{...base,legend:{top:0},xAxis:{type:'category',data:['Start',...meta.dates]},yAxis:{type:'value',name:'%'},series:[{name:'Portfolio',type:'line',smooth:false,showSymbol:false,data:growth(m.nav||[1])},{name:'60/40 benchmark',type:'line',smooth:false,showSymbol:false,data:growth(bench?.nav||[1]),lineStyle:{type:'dashed'}}]}}/></div>
-   <div className="ch-card"><h3 className="ch-title">Underwater drawdown</h3><ReactECharts style={{height:290}} option={{...base,tooltip:{trigger:'axis',valueFormatter:(v:any)=>`${Number(v).toFixed(2)}%`},xAxis:{type:'category',data:['Start',...meta.dates]},yAxis:{type:'value',max:0},series:[{name:'Drawdown',type:'line',areaStyle:{color:'rgba(185,74,51,.18)'},lineStyle:{color:'#b94a33'},showSymbol:false,data:(m.draw||[]).map(x=>x*100)}]}}/></div></div>
-   <div className="ch-grid2"><div className="ch-card"><h3 className="ch-title">Risk frontier and portfolio</h3><ReactECharts style={{height:300}} option={{...base,tooltip:{formatter:(p:any)=>`${p.seriesName}<br/>Vol ${pct(p.value[0]/100,1)}<br/>Return ${pct(p.value[1]/100,1)}`},xAxis:{type:'value',name:'Volatility %',nameLocation:'middle',nameGap:24},yAxis:{type:'value',name:'Return %'},series:[{name:'Efficient frontier',type:'line',showSymbol:false,data:(z.frontier||[]).map(f=>[f.vol*100,f.ret*100]),lineStyle:{color:'#457b9d'}},{name:'Portfolio',type:'scatter',symbolSize:14,itemStyle:{color:'#b94a33'},data:[[m.vol*100,m.ret*100]]}]}}/></div>
-   <div className="ch-card"><h3 className="ch-title">Capital versus signed risk share</h3><ReactECharts style={{height:300}} option={{...base,legend:{top:0},xAxis:{type:'category',data:active.map(d=>d.id),axisLabel:{rotate:45,fontSize:10}},yAxis:{type:'value',name:'%'},series:[{name:'Capital weight',type:'bar',data:active.map(d=>+(d.w*100).toFixed(2))},{name:'Risk contribution',type:'bar',data:active.map(d=>+((d.rc||0)*100).toFixed(2))}]}}/></div></div>
-   <div className="ch-grid2"><div className="ch-card"><h3 className="ch-title">Correlation matrix</h3><ReactECharts style={{height:390}} option={heat}/></div>
-   <div className="ch-card"><h3 className="ch-title">Equity regions and currency exposure</h3><div className="tablewrap"><table className="ch-table"><thead><tr><th>Region</th><th>Equity weight</th><th>Currency knowledge</th></tr></thead><tbody>{REG.map((r,i)=><tr key={ids[i]}><td>{names[i]}</td><td>{pct(w[i]||0,2)}</td><td>{'Look-through unavailable'}</td></tr>)}</tbody></table></div>
+   <div className="ch-grid2"><div className="ch-card"><h3 className="ch-title">Indexed growth</h3><ReactECharts opts={chartOpts as any} notMerge style={{height:290}} option={{...base,legend:{top:0,type:'scroll',itemWidth:14,textStyle:{fontSize:11}},xAxis:{type:'category',axisLabel:{hideOverlap:true,formatter:(x:string)=>x.slice(0,7)},data:['Start',...meta.dates]},yAxis:{type:'value',name:'%'},series:[{name:'Portfolio',type:'line',smooth:false,showSymbol:false,data:growth(m.nav||[1])},{name:'60/40 benchmark',type:'line',smooth:false,showSymbol:false,data:growth(bench?.nav||[1]),lineStyle:{type:'dashed'}}]}}/></div>
+   <div className="ch-card"><h3 className="ch-title">Underwater drawdown</h3><ReactECharts opts={chartOpts as any} notMerge style={{height:290}} option={{...base,tooltip:{confine:true,trigger:'axis',valueFormatter:(v:any)=>`${Number(v).toFixed(2)}%`},xAxis:{type:'category',axisLabel:{hideOverlap:true,formatter:(x:string)=>x.slice(0,7)},data:['Start',...meta.dates]},yAxis:{type:'value',max:0},series:[{name:'Drawdown',type:'line',areaStyle:{color:'rgba(185,74,51,.18)'},lineStyle:{color:'#b94a33'},showSymbol:false,data:(m.draw||[]).map(x=>x*100)}]}}/></div></div>
+   <div className="ch-grid2"><div className="ch-card"><h3 className="ch-title">Risk frontier and portfolio</h3><ReactECharts opts={chartOpts as any} notMerge style={{height:300}} option={{...base,tooltip:{confine:true,formatter:(p:any)=>`${p.seriesName}<br/>Vol ${pct(p.value[0]/100,1)}<br/>Return ${pct(p.value[1]/100,1)}`},xAxis:{type:'value',splitNumber:4,axisLabel:{hideOverlap:true},name:'Volatility %',nameLocation:'middle',nameGap:24},yAxis:{type:'value',name:'Return %'},series:[{name:'Efficient frontier',type:'line',showSymbol:false,data:(z.frontier||[]).map(f=>[f.vol*100,f.ret*100]),lineStyle:{color:'#457b9d'}},{name:'Portfolio',type:'scatter',symbolSize:14,itemStyle:{color:'#b94a33'},data:[[m.vol*100,m.ret*100]]}]}}/></div>
+   <div className="ch-card"><h3 className="ch-title">Capital versus signed risk share</h3><ReactECharts opts={chartOpts as any} notMerge style={{height:300}} option={{...base,legend:{top:0,type:'scroll',itemWidth:14,textStyle:{fontSize:11}},xAxis:{type:'category',data:active.map(d=>d.id),axisLabel:{rotate:90,interval:0,fontSize:10}},yAxis:{type:'value',name:'%'},series:[{name:'Capital weight',type:'bar',data:active.map(d=>+(d.w*100).toFixed(2))},{name:'Risk contribution',type:'bar',data:active.map(d=>+((d.rc||0)*100).toFixed(2))}]}}/></div></div>
+   <div className="ch-grid2"><div className="ch-card"><h3 className="ch-title">Correlation matrix</h3><ReactECharts opts={chartOpts as any} notMerge style={{height:390}} option={heat}/></div>
+   <div className="ch-card"><h3 className="ch-title">Equity regions and currency exposure</h3><SafeTable><table className="ch-table"><thead><tr><th>Region</th><th>Equity weight</th><th>Currency knowledge</th></tr></thead><tbody>{REG.map((r,i)=><tr key={ids[i]}><td>{names[i]}</td><td>{pct(w[i]||0,2)}</td><td>{'Look-through unavailable'}</td></tr>)}</tbody></table></SafeTable>
     <div className="ch-warn" style={{marginTop:12}}><Info size={15}/><span>Regional weights are known, but constituent currency hedging is not supplied. Treat non-base currency effects as an unknown additional risk.</span></div></div></div>
    <div className="ch-note"><AlertTriangle size={15}/><span>In-sample warning: correlations, frontier, Sharpe and drawdown statistics rely on the same historical or deterministic demo sample used for construction; future regimes may differ.</span></div>
   </div>}
 
   {tab==='Compare' && <div className="ch-stack"><div className="ch-card"><h3 className="ch-title">Peer, benchmark and unrestricted comparison</h3>
    <div className="ch-legend"><span className="ch-tag"><i className="ch-dot" style={{background:'#007e73'}}/>Portfolio</span><span className="ch-tag"><i className="ch-dot" style={{background:'#457b9d'}}/>Peers / benchmark</span><span className="ch-tag"><i className="ch-dot" style={{background:'#b94a33'}}/>Unrestricted reference</span></div>
-   <ReactECharts style={{height:340}} option={{...base,legend:{top:0,type:'scroll'},xAxis:{type:'category',data:['Annual return','Volatility','Max drawdown','CAGR']},yAxis:{type:'value',axisLabel:{formatter:'{value}%'}},series:[m,...peers.filter(x=>x.name!==m.name),bench,ref].filter(Boolean).map((x,i)=>({name:x.name||`Series ${i}`,type:'bar',data:[x.ret*100,x.vol*100,x.dd*100,x.cagr*100],itemStyle:{color:i===0?'#007e73':x===ref?'#b94a33':'#457b9d'}}))}}/>
-   <div className="tablewrap" style={{marginTop:12}}><table className="ch-table"><thead><tr><th>Strategy</th><th>Return</th><th>Vol</th><th>Drawdown</th><th>Sharpe</th><th>Status</th></tr></thead><tbody>
+   <ReactECharts opts={chartOpts as any} notMerge style={{height:340}} option={{...base,legend:{top:0,type:'scroll'},xAxis:{type:'category',axisLabel:{interval:0,fontSize:10,rotate:32},data:['Return','Volatility','Drawdown','CAGR']},yAxis:{type:'value',axisLabel:{formatter:'{value}%'}},series:[m,...peers.filter(x=>x.name!==m.name),bench,ref].filter(Boolean).map((x,i)=>({name:x.name||`Series ${i}`,type:'bar',data:[x.ret*100,x.vol*100,x.dd*100,x.cagr*100],itemStyle:{color:i===0?'#007e73':x===ref?'#b94a33':'#457b9d'}}))}}/>
+   <SafeTable><table className="ch-table"><thead><tr><th>Strategy</th><th>Return</th><th>Vol</th><th>Drawdown</th><th>Sharpe</th><th>Status</th></tr></thead><tbody>
     {[m,...peers.filter(x=>x.name!==m.name),bench,ref].filter(Boolean).map((x,i)=><tr key={i}><td>{x.name||'Portfolio'}</td><td>{pct(x.ret,1)}</td><td>{pct(x.vol,1)}</td><td className="ch-neg">{pct(x.dd,1)}</td><td>{x.sharpe==null?'—':num(x.sharpe,2)}</td><td>{x===ref?'Reference':x===bench?'Benchmark':x===m?'Selected':'Peer'}</td></tr>)}
-   </tbody></table></div></div>
+   </tbody></table></SafeTable></div>
    {!ref && <div className="ch-warn"><AlertTriangle size={15}/><span>An unrestricted reference is omitted because no feasible unrestricted solution was returned under the available data.</span></div>}
    <div className="ch-note"><Info size={15}/><span>Full universe restores excluded sleeves under your risk policy. The 60/40 benchmark is independent of your restrictions. Neither is a recommendation.</span></div></div>}
 
@@ -83,7 +127,7 @@ export function Charts({z,tab}:{z:any;tab:'Summary'|'Analytics'|'Compare'|'Stres
    <div className="ch-card"><h3 className="ch-title">Estimated portfolio impact</h3>
     <div className={`ch-loss ${total<=0?'ch-neg':'ch-pos'}`} style={{marginBottom:6}}>{total<=0?<ArrowDownRight size={22} style={{verticalAlign:'-4px'}}/>:<ArrowUpRight size={22} style={{verticalAlign:'-4px'}}/>}{pct(total,2)}</div>
     <p className="ch-sub">≈ {money(total*z.p.capital,cur)} · equity contribution {pct(curLoss,2)}</p>
-    <ReactECharts style={{height:360}} option={{tooltip:{trigger:'axis',valueFormatter:(v:any)=>`${Number(v).toFixed(2)}%`},grid:{left:70,right:18,top:12,bottom:28},xAxis:{type:'value',axisLabel:{formatter:'{value}%'}},yAxis:{type:'category',data:active.map(d=>d.id)},series:[{type:'bar',data:active.map(d=>+((sh[ids.indexOf(d.id)]||0)*d.w*100).toFixed(3)),itemStyle:{color:(p:any)=>p.value<0?'#b94a33':'#007e73'},label:{show:true,formatter:'{c}%',fontSize:10}}]}}/>
+    <ReactECharts opts={chartOpts as any} notMerge style={{height:360}} option={{tooltip:{confine:true,trigger:'axis',valueFormatter:(v:any)=>`${Number(v).toFixed(2)}%`},grid:{left:48,right:58,top:12,bottom:32},xAxis:{type:'value',splitNumber:3,axisLabel:{hideOverlap:true,formatter:'{value}%'}},yAxis:{type:'category',data:active.map(d=>d.id)},series:[{type:'bar',data:active.map(d=>+((sh[ids.indexOf(d.id)]||0)*d.w*100).toFixed(3)),itemStyle:{color:(p:any)=>p.value<0?'#b94a33':'#007e73'},label:{show:true,position:'right',formatter:(p:any)=>p.value===0?'':p.value.toFixed(2)+'%',color:'#17374b',fontSize:10,backgroundColor:'rgba(255,255,255,.94)',padding:1}}]}}/>
     <div className="ch-warn" style={{marginTop:12}}><AlertTriangle size={15}/><span>Static dot-product stress ignores correlations, rebalancing, liquidity and second-order losses. It is an educational sensitivity test, not a forecast.</span></div></div></div>}
  </div>
 }

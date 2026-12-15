@@ -1,0 +1,11 @@
+{
+  "job": "tablesafe",
+  "worker": "deepseek",
+  "start": "2026-12-15 08:40:24.113546+00:00",
+  "exit": 0,
+  "model": "deepseek-v4-1-flash-261017",
+  "status": "completed",
+  "tokens": 1854,
+  "sha256": "e23a2118e69ac1b1062d70b08a50879da5115465a1e87b474d3e6e0d2afefc83",
+  "end": "2026-12-15 08:40:31.744831+00:00"
+}

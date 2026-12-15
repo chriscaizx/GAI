@@ -13,7 +13,7 @@ export function Strip({ z }: { z: any }) {
 .kg{display:grid;grid-template-columns:repeat(4,1fr)}
 .kc{padding:18px 20px;min-width:0;border-left:1px solid #e7edf1;background:linear-gradient(180deg,#fff,#fbfdfd)}
 .kc:first-child{border-left:0}
-.kl{font:600 11px/1.2 ui-sans-serif,systemum-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6c7d87;margin-bottom:10px}
+.kl{font:600 11px/1.2 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6c7d87;margin-bottom:10px}
 .kv{font:700 clamp(24px,3vw,34px)/1 ui-serif,Georgia,"Times New Roman",serif;color:#102d3c;letter-spacing:-.03em;white-space:nowrap}
 .teal{color:#007e73}.sub{display:flex;gap:8px;align-items:center;margin-top:9px;font:500 12px/1.35 ui-sans-serif,system-ui,sans-serif;color:#566873}
 .pill{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:999px;background:#eef7f5;color:#007e73;font-weight:700}

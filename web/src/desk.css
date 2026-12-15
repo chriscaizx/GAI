@@ -20,3 +20,56 @@
 @media(min-width:900px){.desk{padding:20px}.desk h2{font-size:20px}.reports{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .desk,.desk *{min-width:0}.muted{overflow-wrap:anywhere}details{margin:14px 0;font-size:14px;line-height:1.7}summary{cursor:pointer;color:#006e67;font-weight:600}
 @media print{header,nav,button,.tabs{display:none!important}.panel{break-inside:avoid}body{background:white}}
+
+@media (min-width:521px) and (max-width:1060px){.desk .kg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}.desk .kg>*{min-width:0}}
+@media (max-width:520px){.desk .kg{display:grid;grid-template-columns:minmax(0,1fr);gap:0}.desk .kg>*{min-width:0}}
+.desk .kc .sub{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.desk .kc .sub .pill,.desk .kc .sub .teal{white-space:nowrap}
+@media (max-width:900px){.frx-page .frx-hero-art{display:none!important}.frx-page .frx-hero{min-height:0!important}}
+@media (max-width:639px){.desk>.row>.row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.desk>.row>.row>*{min-width:0}}
+.desk .tabs{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:1099px){.desk .ch-grid2{grid-template-columns:minmax(0,1fr)!important}}
+@media (max-width:639px){.desk .ch-card{padding:10px!important}}
+.desk button.btn:not(.secondary),.desk button.btn:not(.secondary):hover,.desk button.btn:not(.secondary):focus,.desk button.btn:not(.secondary):active{background:#0f766e!important;color:#fff!important;border-color:#0f766e!important}
+.ga-table-wrap{container-type:inline-size;container-name:portfolio;margin-top:12px}
+.ga-table-narrow{display:none}
+.ga-table-wide .ch-table td:first-child,.ga-table-wide .ch-table .ch-swatch{white-space:normal;overflow-wrap:anywhere}
+.ga-table-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:#40535d}
+.ga-table-row{display:grid;grid-template-columns:minmax(0,32%) minmax(0,1fr);margin:0;padding:12px 0;border-bottom:1px solid #d8e1e5;gap:5px 10px;font-size:13px;line-height:1.4}
+.ga-table-row dt{color:#536674}
+.ga-table-row dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ga-table-row dd:first-of-type{font-weight:700}
+.ga-table-row .ch-dot,.ch-warn svg,.ch-note svg{flex:none}
+@container portfolio (max-width:500px){.ga-table-wide{display:none}.ga-table-narrow{display:block}}
+.allocation-head{text-align:center;font-size:13px}
+.allocation-value{font-size:clamp(18px,2vw,26px);font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.desk button,.desk .kc .kv{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.desk .kc .kv{font-size:clamp(24px,2.5vw,32px);line-height:1.2}
+.desk .kc .sub .pill,.desk .kc .sub .teal{flex:none}
+.desk .kc .sub span{overflow-wrap:anywhere}
+.desk .kc .sub{line-height:1.55}
+.desk .tabs button.active{color:white}
+.desk .ch-sub{line-height:1.5;margin:6px 0 12px}
+.desk .ch-card .row button,.desk>.row button{white-space:normal;line-height:1.35}
+.desk .reports .panel{overflow-wrap:anywhere}
+.bd-wrap .bd-check input[type=checkbox]{flex:none;width:16px;height:16px;margin:0}
+.bd-wrap .bd-preview{position:static}
+.bd-wrap .bd-alloc{max-height:none}
+.bd-wrap .bd-bar{grid-template-columns:minmax(0,1.4fr) minmax(26px,1fr) 46px}
+.bd-wrap .bd-bar b{text-align:right}
+.bd-wrap .bd-risk{min-width:0;overflow-wrap:anywhere}
+.bd-wrap .bd-riskgrid{grid-template-columns:repeat(auto-fit,minmax(min(138px,100%),1fr))}
+button.brand{background:transparent;border:none;padding:0;text-align:left}
+@media(max-width:639px){.desk>.row{flex-direction:column;align-items:stretch}.desk>.row>.row{width:100%}.desk .tabs button{flex:1 0 auto}.desk .tabs{gap:5px}.desk button{font-size:12px}.desk .reports{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){nav.mobile-nav{padding-inline:3px;gap:1px;grid-template-columns:1fr .7fr 1.1fr .72fr 1.25fr}nav.mobile-nav button{font-size:10px;padding-inline:1px}}
+@media(max-width:345px){.frx-page .frx-title{font-size:32px}.desk.panel{padding:10px}.bd-wrap .panel{padding:12px}}
+html{scroll-padding-block:84px}
+
+@media (max-width:1060px){.bd-wrap .bd-layout{grid-template-columns:1fr}}
+@media (max-width:520px){.frx-page .frx-section-head .muted{overflow-wrap:anywhere}.frx-page .frx-rank{font-size:13px}.bd-wrap .bd-input{font-size:16px}}
+.desk details,.desk .muted,.app-main details{overflow-wrap:anywhere}
+.desk .reports .panel{line-height:1.6}
+.frx-page .frx-pulse>*{min-width:0}
+.frx-page .frx-pulse .frx-chart{min-width:0;width:100%}
+@media(max-width:900px){.frx-page .frx-pulse{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.bd-wrap .bd-riskgrid{grid-template-columns:1fr}}

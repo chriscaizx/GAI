@@ -8,7 +8,7 @@ import {
   MapPin,
   Sparkles,
 } from 'lucide-react';
-import ReactECharts from 'echarts-for-react';
+import ReactECharts from './ResponsiveChart';
 
 export type PageKey = 'Overview' | 'Build' | 'Workspace' | 'Saved' | 'Methodology';
 
@@ -46,7 +46,7 @@ body{
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.58}
-input,select,textarea{
+input:not([type=checkbox]),select,textarea{
   width:100%;
   color:var(--ink);
   background:#fff;
@@ -196,16 +196,17 @@ td{padding:12px;border-bottom:1px solid #edf2f3;vertical-align:top}
 .local-dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(0,126,115,.12)}
 .mobile-nav{display:none}
 @media (max-width:900px){
+  .topbar{position:static}
   .desktop-nav,.topbar .local-pill{display:none}
   .mobile-nav{
     display:grid;
     grid-template-columns:repeat(5,1fr);
     gap:4px;
-    padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+    padding:8px 10px;
     background:#fff;
     border-top:1px solid var(--line);
     position:sticky;
-    bottom:0;
+    top:0;
     z-index:30;
   }
   .mobile-nav button{
@@ -213,7 +214,7 @@ td{padding:12px;border-bottom:1px solid #edf2f3;vertical-align:top}
     border-radius:8px;padding:7px 4px;font-size:11px;font-weight:750;
   }
   .mobile-nav button.active{background:var(--ice);color:var(--teal)}
-  .app-main{width:min(1220px,calc(100% - 24px));padding:18px 0 34px}
+  .app-main{width:min(1220px,calc(100% - 24px));padding:18px 0 36px}
 }
 @media (max-width:800px){.grid2{grid-template-columns:1fr}}
 @media (max-width:520px){
@@ -268,13 +269,13 @@ export function Frame({ page, go, children }: { page: PageKey; go: (p: PageKey) 
         </div>
       </header>
 
-      <main className="app-main">{children}</main>
 
       <nav className="mobile-nav" aria-label="Mobile primary">
         {NAV.map((n) => (
           <button key={n.key} className={page === n.key ? 'active' : ''} onClick={() => go(n.key)}>{n.label}</button>
         ))}
       </nav>
+      <main className="app-main">{children}</main>
     </div>
   );
 }
@@ -335,10 +336,10 @@ export function Overview({ market, go }: { market: OverviewMarket | null; go: (p
   const laggard = rows[rows.length - 1];
   const pct = (n: number) => `${n >= 0 ? '+' : ''}${(n * 100).toFixed(1)}%`;
   const option = rows.length ? {
-    grid: { left: 8, right: 48, top: 18, bottom: 8, containLabel: true },
+    grid: { left: 8, right: 58, top: 18, bottom: 8, containLabel: true },
     xAxis: { type: 'value', show: false, min: -max, max: max },
-    yAxis: { type: 'category', inverse: true, data: rows.map(r => r.name), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#dce8ea', width: 118, overflow: 'truncate' } },
-    tooltip: { valueFormatter: (v: number) => pct(v), backgroundColor: '#102d3c', borderWidth: 0, textStyle: { color: '#fff' } },
+    yAxis: { type: 'category', inverse: true, data: rows.map(r => r.name), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#dce8ea', width: 105, overflow: 'truncate' } },
+    tooltip: { confine:true, valueFormatter: (v: number) => pct(v), backgroundColor: '#102d3c', borderWidth: 0, textStyle: { color: '#fff' } },
     series: [{
       type: 'bar', data: rows.map(r => ({ value: r.value, itemStyle: { color: r.value >= 0 ? '#43a89d' : '#c96853', borderRadius: 4 } })),
       barWidth: 9, label: { show: true, position: 'right', formatter: (p: { value: number }) => pct(p.value), color: '#eef6f6', fontWeight: 700 }
@@ -353,7 +354,7 @@ export function Overview({ market, go }: { market: OverviewMarket | null; go: (p
 .frx-copy{position:relative;z-index:2;max-width:610px}.frx-kicker{display:flex;align-items:center;gap:8px;color:#9ed8d1;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
 .frx-title{margin:18px 0 18px;font-size:clamp(38px,6vw,66px);line-height:.98;letter-spacing:-.055em;font-weight:780}
 .frx-title em{font-family:Georgia,"Times New Roman",serif;color:#62b7ad;font-weight:500;letter-spacing:-.03em}
-.frx-lede{margin:0 0 28px;color:#c9d8dc;font-size:17px;max-width:540px}.frx-actions{display:flex;gap:12px;flex-wrap:wrap}.frx-ghost{background:transparent;border-color:rgba(255,255,255,.32);color:#fff}.frx-hero-art{position:absolute;right:-18px;top:0;width:58%;height:100%;z-index:1;opacity:.95}
+.frx-lede{margin:0 0 28px;color:#c9d8dc;font-size:17px;max-width:540px}.frx-actions{display:flex;gap:12px;flex-wrap:wrap}.frx-ghost{background:transparent;border-color:rgba(255,255,255,.32);color:#fff}.frx-hero-art{position:absolute;right:0;top:0;width:49%;height:100%;z-index:1;opacity:.95}
 .frx-section{margin-top:26px}.frx-section-head{display:flex;justify-content:space-between;gap:16px;align-items:end;margin-bottom:14px}.frx-section h2{margin:0;font-size:24px;letter-spacing:-.03em}.frx-status{display:inline-flex;gap:8px;align-items:center;color:var(--muted);font-size:13px;font-weight:700}
 .frx-pulse{display:grid;grid-template-columns:1.35fr .65fr;gap:18px}.frx-chart-card{background:#102d3c;border-radius:8px;padding:18px;min-height:390px}.frx-chart-card h3{margin:0 0 4px;color:#fff}.frx-chart-card p{margin:0 0 10px;color:#a9bdc3;font-size:13px}.frx-chart{height:342px}
 .frx-ranklist{display:grid;gap:8px}.frx-rank{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #edf2f3;font-variant-numeric:tabular-nums}.frx-rank:last-child{border-bottom:0}.frx-num{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--ice);color:var(--muted);font-size:12px;font-weight:800}.frx-name{font-weight:750}.frx-pos{color:var(--teal);font-weight:800}.frx-neg{color:var(--coral);font-weight:800}
@@ -383,7 +384,7 @@ export function Overview({ market, go }: { market: OverviewMarket | null; go: (p
               {market ? <><CheckCircle2 size={16} /> {market.meta?.mode==='demo'?'Synthetic snapshot':'Private market snapshot'} · {market.meta?.mode || 'demo'} · {market.meta?.asof || 'date unavailable'}</> : <><Loader2 className="frx-spin" size={16} /> Waiting for local market data</>}
             </div>
           </div>
-          {market?.meta?.source && <span className="muted">Source: {market.meta.source}</span>}
+          {market?.meta?.source && <span className="muted">Source: {market.meta.mode==='demo'?'Synthetic simulation':market.meta.source}</span>}
         </div>
 
         {!market && (

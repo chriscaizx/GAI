@@ -63,3 +63,6 @@ The proof runs in a temporary database. It interrupts before risk and verifies t
 All estimates are illustrative. The historical simulation uses current weights in sample and omits trading costs and taxes. No eligibility check, order execution, complete currency look-through, walk-forward results or guarantee. Labels, AI evidence choices and model assumptions require human review. Desktop and emulated narrow screens were tested. Only synthetic data is included for classroom use.
 
 Before formal submission the founder fills in identity, approves any remote and updates the URL if applicable. Rebuild after changes, commit, then run `python -m scripts.package studentID` with the actual student number. The packager checks offline Git history and includes the complete hidden .git directory. No repository creation, publication or deployment is automatic.
+
+### Display update
+The current build includes [responsive display fixes and validation](docs/evidence/layout-review.md). Use the loopback URL above. Opening web/dist/index.html directly from disk bypasses the API server.

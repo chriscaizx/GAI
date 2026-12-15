@@ -4,7 +4,7 @@ const b=await chromium.launch({channel:"chrome",headless:true})
 try{
  const p=await b.newPage({viewport:{width:1440,height:950},reducedMotion:'reduce'})
  p.setDefaultTimeout(5800)
- const errors=[];p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)})
+ const errors=[];p.on('pageerror',e=>{errors.push(e.message);console.log(e.stack)})
  const click=t=>p.getByRole('button',{name:t,exact:true}).filter({visible:true}).first().click()
  const snap=async n=>{await p.waitForTimeout(1100);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));console.log(n,await p.evaluate(()=>[innerWidth,document.documentElement.scrollWidth,document.querySelectorAll("svg,canvas").length]));await p.screenshot({path:'runtime/'+n+'.png'})}
  await p.goto('http://127.0.0.1:8765')

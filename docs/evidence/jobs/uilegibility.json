@@ -1,0 +1,11 @@
+{
+  "job": "uilegibility",
+  "worker": "doubao",
+  "start": "2026-12-15 08:40:24.113094+00:00",
+  "exit": 0,
+  "model": "doubao-seed-evolving-latest-version",
+  "status": "completed",
+  "tokens": 1715,
+  "sha256": "64f444469213e07234e9630e9fe0c209e7f3d79f0987b252dbe4ff4e785d2359",
+  "end": "2026-12-15 08:40:49.127570+00:00"
+}

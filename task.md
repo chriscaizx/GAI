@@ -7,3 +7,4 @@ Resume from the latest committed checkpoint and inspect git status. Review docs/
 - 4 · React dashboard integrated. TypeScript and Vite build passed. QA corrected correlation scale, effective names and policy labels. Next: replay and browser regression.
 - 5 · 31 tests passed. Browser widths, error path, replay, saved ID and export passed. See docs/evidence/REVIEW.md for rejected claims and bounded publication. Pending release archive.
 - 6 · Source, compiled web build, diagrams, local setup, role contracts, regression evidence and packaging utility prepared. Final release gate is extraction with clean full Git graph. Owner identity and remote approval pending.
+- Display revision · 7 verified model repair receipts, 33 clean layout scans and full interaction pass. See docs/evidence/layout-review.md. No financial or data policy change.

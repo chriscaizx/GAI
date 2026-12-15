@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { AlertTriangle, Check, ChevronDown, ChevronUp, Loader2, Lock, Sparkles } from 'lucide-react';
-import ReactECharts from 'echarts-for-react';
+import ReactECharts from './ResponsiveChart';
 
 const CLASSES = ['Equity','Government','Credit','Gold','Commodities','REITs','Cash'];
 const REGIONS = [
@@ -22,20 +22,20 @@ export function Builder({p,setP,go,preview,error,busy}:Props){
   const valid = p.capital>0 && p.target>=0 && p.target<=1 && p.classes.length>0;
   const toggle=(a:string[],v:string)=>a.includes(v)?a.filter(x=>x!==v):a.concat(v);
   const pct=(x:number)=>`${(x*100).toFixed(1)}%`;
-  const money=(x:number)=>new Intl.NumberFormat(undefined,{style:'currency',currency:z?.meta?.currency||'USD',maximumFractionDigits:0}).format(x||0);
+  const money=(x:number)=>new Intl.NumberFormat('en-US',{style:'currency',currency:z?.meta?.currency||'USD',maximumFractionDigits:0}).format(x||0);
   const chart = useMemo(()=>({
-    tooltip:{trigger:'item',valueFormatter:(v:any)=>(Number(v)*100).toFixed(1)+'%'},
-    legend:{type:'scroll',bottom:0,textStyle:{fontSize:11}},
-    series:[{type:'pie',radius:['48%','72%'],center:['50%','43%'],avoidLabelOverlap:true,
+    tooltip:{confine:true,trigger:'item',valueFormatter:(v:any)=>(Number(v)*100).toFixed(1)+'%'},
+    legend:{show:false},
+    series:[{type:'pie',radius:['48%','72%'],center:['50%','50%'],avoidLabelOverlap:true,
       label:{show:false},data:weights.map((w,i)=>({name:z?.meta?.names?.[i]||NAMES[i],value:w})).filter(d=>d.value>0.001)}],
     color:['#007e73','#102d3c','#3b8f87','#7ab5af','#b94a33','#d48977','#8aa4ad','#5d7782','#2f5f69','#9c6b5f','#c7a27b','#6f8f72','#476a86','#9aa7ad']
   }),[weights]);
   const frontier=z?.frontier||[];
   const line=useMemo(()=>({
-    grid:{left:46,right:14,top:18,bottom:34},
-    tooltip:{formatter:(e:any)=>`Return ${pct(e.data[1])}<br/>Vol ${pct(e.data[0])}`},
-    xAxis:{type:'value',axisLabel:{formatter:(v:number)=>(v*100)+'%',fontSize:10},name:'Volatility',nameLocation:'middle',nameGap:24},
-    yAxis:{type:'value',axisLabel:{formatter:(v:number)=>(v*100)+'%',fontSize:10},name:'Return',nameLocation:'middle',nameGap:34},
+    grid:{left:56,right:24,top:18,bottom:46},
+    tooltip:{confine:true,formatter:(e:any)=>`Return ${pct(e.data[1])}<br/>Vol ${pct(e.data[0])}`},
+    xAxis:{type:'value',splitNumber:3,axisLabel:{hideOverlap:true,formatter:(v:number)=>Number((v*100).toFixed(2))+'%',fontSize:10},name:'Volatility',nameLocation:'middle',nameGap:24},
+    yAxis:{type:'value',axisLabel:{formatter:(v:number)=>Number((v*100).toFixed(2))+'%',fontSize:10},name:'Return',nameLocation:'middle',nameGap:34},
     series:[{type:'line',smooth:false,symbol:'none',data:frontier.map(f=>[f.vol,f.ret]),lineStyle:{color:'#007e73'},areaStyle:{color:'rgba(0,126,115,.08)'}},
       {type:'scatter',symbolSize:12,data:z?.result?[[z.result.vol,z.result.ret]]:[],itemStyle:{color:'#b94a33'}}]
   }),[frontier,z]);
@@ -123,7 +123,7 @@ export function Builder({p,setP,go,preview,error,busy}:Props){
           </div>
           <ReactECharts option={chart} style={{height:245}} opts={{renderer:'svg'}}/>
           <div className="bd-alloc">
-            {weights.map((w,i)=>w>.001&&<div className="bd-bar" key={IDS[i]}><span>{NAMES[i]}</span><div className="bd-track"><div className="bd-fill" style={{width:`${Math.min(100,w*100)}%`}}/></div><b>{pct(w)}</b></div>)}
+            {weights.map((w,i)=>w>.001&&<div className="bd-bar" key={IDS[i]}><span>{z.meta.names[i]||NAMES[i]}</span><div className="bd-track"><div className="bd-fill" style={{width:`${Math.min(100,w*100)}%`}}/></div><b>{pct(w)}</b></div>)}
           </div>
           <div className="row" style={{justifyContent:'space-between',marginTop:10}}><span className="muted">Invested amount</span><b>{money(p.capital)}</b></div>
           {frontier.length>1 && <ReactECharts option={line} style={{height:210,marginTop:8}} opts={{renderer:'svg'}}/>}
