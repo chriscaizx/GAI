@@ -67,7 +67,8 @@ def make_case(country,levels,index,asof,stamp,mode,rate=None,macro=()):
         notes.append(f'{rate_label} · {rate.index[-1].date()} · {rate.iloc[-1]:.2f}% annual. Reference only.')
     clean=lambda v:[None if pd.isna(x) else float(x) for x in v]
     obs=levels.index.max()
-    status='Synthetic' if demo else ('Stale' if (asof-obs).days>4 else 'Verified observations')
+    oldest=min(levels[k].last_valid_index() for k in IDS[:-1])
+    status='Synthetic' if demo else ('Stale' if (asof-oldest).days>5 else 'Verified observations')
     comparison=('All series simulated, including the domestic reference.' if demo else
       f'{label} ({code}) · {basis}. ETF CPS2 requested, reinvestment unverified. Different income conventions. Do not infer excess performance.')
     b='Synthetic factors' if demo else 'ETF adjusted close requested · unconfirmed total return · unremunerated local cash'
@@ -136,6 +137,13 @@ class Daily:
                 self.book=cached
                 ts=cached['retrieval'].index[0]
                 self.cases=derive(cached,ts.normalize(),ts.isoformat()+'Z')
+    def restore(self,country,updated):
+        if not self.store:raise ValueError('No licensed archive')
+        book=self.store.load(updated.removesuffix('Z'))
+        if not book:raise ValueError('Unknown version')
+        ts=book['retrieval'].index[0]
+        if updated!=ts.isoformat()+'Z':raise ValueError('Timestamp mismatch')
+        return derive(book,ts.normalize(),updated)[country]
     def refresh(self):
         if not self.token:raise ValueError('Start private mode with --market')
         if not self.lock.acquire(False):raise ValueError('Update already running')
@@ -161,20 +169,18 @@ class Daily:
         def fetch(k):
             old=self.book.get(k)
             start=start_date(old,end)
-            try:
-                a,b=str(start.date()),str(end.date())
-                if k=='funds': df=c.history(CODES,a,b,adjust=True)
-                elif k.startswith('idx'):df=c.history([BENCH[k[-2:]][1]],a,b)
-                elif k=='bis':return public_rates(end)
-                elif k=='china':return china_rate(end)
-                elif k.startswith('cpi'):
-                    row=wb_inflation(k[-2:])
-                    if not row:raise ValueError('CPI missing')
-                    return pd.DataFrame({'value':[float(row['value'])]},index=[pd.Timestamp(str(row['year'])+'-12-31')])
-                else:df=c.fx(k,a,b)
-                if df.index.max()>end:raise ValueError('Future date')
-                return merge(old,df,k=='funds')
-            finally:pass
+            a,b=str(start.date()),str(end.date())
+            if k=='funds': df=c.history(CODES,a,b,adjust=True)
+            elif k.startswith('idx'):df=c.history([BENCH[k[-2:]][1]],a,b)
+            elif k=='bis':return public_rates(end)
+            elif k=='china':return china_rate(end)
+            elif k.startswith('cpi'):
+                row=wb_inflation(k[-2:])
+                if not row:raise ValueError('CPI missing')
+                return pd.DataFrame({'value':[float(row['value'])]},index=[pd.Timestamp(str(row['year'])+'-12-31')])
+            else:df=c.fx(k,a,b)
+            if df.index.max()>end:raise ValueError('Future date')
+            return merge(old,df,k=='funds')
         keys=['funds','USD','GBP','CNY','idxUS','idxCN','idxGB','bis','china','cpiUS','cpiGB','cpiCN']
         def attempt(k):
             for i in range(2):
@@ -198,11 +204,13 @@ class Daily:
         cases=self.cases
         if country not in cases:raise ValueError(self.error or 'No market snapshot. Start with --market or explicitly choose Demo.')
         return cases[country]
+    def tick(self):
+        if self.day!=today() or (self.error and self.count<3):
+            try:self.refresh()
+            except ValueError:pass
     def loop(self):
         while True:
             time.sleep(900)
-            if self.day!=today() or (self.error and self.count<3):
-                try:self.refresh()
-                except ValueError:pass
+            self.tick()
 
 daily=Daily()

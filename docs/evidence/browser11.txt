@@ -1,0 +1,62 @@
+...................................Policy grid: 917 passed; 226 infeasible
+51 passed, 3 warnings in 4.04s
+demo simulation [ '1Y', '3Y', '5Y', '10Y', 'Max' ] metrics and dates match
+demo walk [ '1Y', '3Y', '5Y', '10Y', 'Max' ] metrics and dates match
+demo simulation [ '1Y', '3Y', '5Y', '10Y', 'Max' ] metrics and dates match
+demo walk [ '1Y', '3Y', '5Y', '10Y', 'Max' ] metrics and dates match
+market simulation [ '1Y', '3Y', 'Max' ] metrics and dates match
+market walk [ '1Y', 'Max' ] metrics and dates match
+market simulation [ '1Y', '3Y', 'Max' ] metrics and dates match
+market walk [ '1Y', 'Max' ] metrics and dates match
+PASS market controls, window calculations, mobile, private gate
+home [ 1440, 1440, 4 ]
+build [ 1440, 1440, 8 ]
+results [ 1440, 1440, 6 ]
+Analytics [ 1440, 1440, 10 ]
+Compare [ 1440, 1440, 5 ]
+Stress [ 1440, 1440, 6 ]
+agents [ 1440, 1440, 2 ]
+Summary1024 [ 1024, 1024, 6 ]
+Analytics1024 [ 1024, 1024, 10 ]
+Stress1024 [ 1024, 1024, 6 ]
+Summary390 [ 390, 390, 6 ]
+Analytics390 [ 390, 390, 10 ]
+Stress390 [ 390, 390, 6 ]
+Summary360 [ 360, 360, 6 ]
+Analytics360 [ 360, 360, 10 ]
+Stress360 [ 360, 360, 6 ]
+smallbuild [ 360, 360, 8 ]
+PASS interaction, local research, failure state
+fixHome320 []
+fixBuild320 []
+fixHome960 []
+fixBuild960 []
+fixHome360 []
+fixBuild360 []
+fixMethod []
+fix360Summary []
+fix360Analytics []
+fix360Compare []
+fix360Stress []
+fix960Summary []
+fix960Analytics []
+fix960Compare []
+fix960Stress []
+fix1440Summary []
+fix1440Analytics []
+fix1440Compare []
+fix1440Stress []
+fix320Summary []
+fix320Analytics []
+fix320Compare []
+fix320Stress []
+fix768Summary []
+fix768Analytics []
+fix768Compare []
+fix768Stress []
+fix1100Summary []
+fix1100Analytics []
+fix1100Compare []
+fix1100Stress []
+fixResearch []
+fixSaved []

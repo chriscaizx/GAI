@@ -42,3 +42,39 @@ def test_demo():
         assert len(s['dates'])==156 and len(s['registry'])==14
         assert all(a['code'] is None for a in s['registry'])
         assert all(len(market[k])==14 for k in ['1W','1M','6M','1Y'])
+
+def test_tick_budget(monkeypatch):
+    import importlib
+    mod=importlib.import_module('gai.daily')
+    day=pd.Timestamp('2026-12-14')
+    monkeypatch.setattr(mod,'today',lambda:day)
+    x=Daily()
+    x.enable('dummy')
+    calls=[]
+    monkeypatch.setattr(x,'_update',lambda:calls.append(day))
+    x.tick(); x.tick()
+    assert calls==[day]
+    day+=pd.Timedelta(days=1)
+    x.last_attempt=0
+    x.tick()
+    assert len(calls)==2 and x.count==1
+    x.count=6
+    x.last_attempt=0
+    with pytest.raises(ValueError,match='budget'): x.refresh()
+
+def test_rebuild_archive(tmp_path):
+    from gai.universe import CODES
+    dates=pd.bdate_range('2021-01-01','2025-12-31')
+    ts=pd.Timestamp('2026-01-02 12:00:00')
+    book=dict(funds=pd.DataFrame(100.,index=dates,columns=CODES),
+              retrieval=pd.DataFrame({'version':[11]},index=[ts]))
+    for c in ['USD','CNY','GBP']:
+        book[c]=pd.DataFrame({'rate':1.},index=dates)
+    x=Daily()
+    x.store=BookStore(tmp_path)
+    x.store.save(ts.isoformat(),book)
+    version=ts.isoformat()+'Z'
+    orig=derive(book,ts.normalize(),version)
+    for country in orig:
+        s,panels=x.restore(country,version)
+        assert s['hash']==orig[country][0]['hash'] and panels==orig[country][1]

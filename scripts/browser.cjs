@@ -23,6 +23,9 @@ try{
  const before=await p.locator('.ch-loss').first().innerText()
  await us.fill('-50');await p.waitForTimeout(240)
  assert.notEqual(await p.locator('.ch-loss').first().innerText(),before)
+ await click('Generate research');await p.getByText(/Status: BLOCKED/).first().waitFor()
+ await click('Edit inputs');await p.getByText('Conservative',{exact:true}).first().click()
+ await p.getByRole('button',{name:/Review run/}).click()
  await click('Generate research');await p.getByText(/Status: COMPLETED/).first().waitFor()
  await snap('agents')
  const file=p.waitForEvent('download');await click('Export JSON');const download=await file

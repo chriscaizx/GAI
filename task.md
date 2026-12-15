@@ -14,3 +14,4 @@ Resume from the latest committed checkpoint and inspect git status. Review docs/
 - 1.1 phase 3 · Monthly estimates decoupled from chart length. Strategic and goal compared across all three bases; tactical shadow bounded. 1.0 direct replay retained.
 - 1.1 phase 4 · Shadow momentum lagged strategic in all three synthetic walks and increased turnover. Research only. Four live synthetic roles completed after injected pause. Removed obsolete offline evidence reference, recorded before/after.
 - 1.1 phase 5 · Profile, daily pulse, two policies, research panels and history controls integrated. TypeScript and build passed. Pending browser QA.
+- 1.1 phase 6 · 51 tests passed, manual private refresh and Chrome checks passed. See docs/evidence/review11.md. Next release gate is packaging.
