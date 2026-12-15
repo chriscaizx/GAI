@@ -1,0 +1,87 @@
+"""Single local operator. Private cases never enter durable storage without permission."""
+import os,uuid,threading,time
+from .store import Store
+from .research import Session,digest,now
+from .graph import graph,STAGES
+from .model import Ark
+from gai.daily import daily
+
+def fresh(p):
+    s,_=daily.case(p['country'],p['mode'])
+    if p['mode']=='market' and (daily.error or s['status']!='Verified observations'):
+        raise ValueError('Refresh private data first')
+    return s
+
+def deliver(r):
+    a=r['artifacts']
+    if not all(k in a for k in STAGES) or not all(a[k]['status']=='PASS' for k in ('committee','risk')):
+        raise ValueError('Incomplete reviews')
+    if r['snapshot']!=fresh(r['profile'])['hash']:raise ValueError('New snapshot. Restart.')
+    if digest(a['portfolio'])!=r['tools'][-1]['digest']:raise ValueError('Candidate changed')
+    if not all(a['portfolio']['checks'].values()):raise ValueError('Financial gate')
+    return {k:a[k] for k in STAGES}
+
+class Service:
+    def __init__(self,store=None,model=None):
+        self.db=store or Store()
+        self.model=model or Ark()
+        self.lock=threading.RLock()
+        self.active={}
+        for r in self.db.all():
+            if r['status']=='RUNNING':
+                r.update(status='PAUSED',error='Process restarted. Resume from checkpoint.')
+                self.db.save(r)
+    def get(self,id):
+        r=self.db.get(id)
+        return {k:v for k,v in r.items() if k not in ('artifacts','digest')}
+    def list(self):
+        return sorted([{k:r[k] for k in ('id','status','created')} for r in self.db.all()],key=lambda x:x['created'],reverse=True)
+    def start(self,p):
+        if not os.getenv('GAI_DEEPSEEK_EP') and isinstance(self.model,Ark):raise ValueError('Configure local DeepSeek endpoint')
+        if 'Cash' not in p['classes'] and max(p['liquidity'],p['reserve']):raise ValueError('Cash required')
+        s=fresh(p)
+        r=dict(id=uuid.uuid4().hex,profile=p,private=p['mode']=='market' and os.getenv('GAI_SAVE_DERIVED')!='1',
+               created=now().isoformat(),snapshot=s['hash'],source=s['source'],asof=s['asof'],methodology='2.0',
+               budget=min(40,int(os.getenv('GAI_MAX_CALLS','24'))),deadline=time.time()+min(3600,int(os.getenv('GAI_SECONDS','1800'))),
+               completed=[],events=[],tools=[],calls=[],repairs=[],artifacts={},stage='plan')
+        return self.launch(r)
+    def launch(self,r):
+        with self.lock:
+            if self.active:raise ValueError('Another study is running')
+            rid=r['id']
+            token=threading.Event()
+            r.update(status='RUNNING',error=None)
+            self.db.save(r)
+            self.active[rid]=token
+            threading.Thread(target=self.work,args=(r,token),daemon=True).start()
+            return self.get(rid)
+    def work(self,r,token):
+        ctx=Session(r,self.db.save,self.model,token)
+        try:
+            graph(ctx)
+            ctx.check()
+            result=deliver(r)
+            r.update(result=result,resultHash=digest(result),status='VERIFIED')
+        except InterruptedError:r['status']='CANCELLED'
+        except ValueError as e:r.update(status='BLOCKED',error=str(e)[:240])
+        except RuntimeError as e:r.update(status='PAUSED',error=str(e)[:140])
+        except Exception as e:r.update(status='FAILED',error='Internal validation error · '+type(e).__name__)
+        finally:
+            with self.lock:
+                if token.is_set():
+                    r.update(status='CANCELLED',error=None)
+                    r.pop('result',None)
+                self.active.pop(r['id'],None)
+                ctx.event(r['status'])
+    def cancel(self,id):
+        with self.lock:
+            if id not in self.active:raise ValueError('Not running')
+            self.active[id].set()
+            return self.get(id)
+    def resume(self,id):
+        with self.lock:
+            r=self.db.get(id)
+            if r['status']!='PAUSED':raise ValueError('Only paused runs can resume')
+            if fresh(r['profile'])['hash']!=r['snapshot']:raise ValueError('New snapshot. Start a fresh study.')
+            return self.launch(r)
+service=Service()
