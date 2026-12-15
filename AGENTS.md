@@ -1,0 +1,3 @@
+# Global Allocation AI
+Founder owns investment policy, eligibility, spending and release. Codex owns contracts, dispatch, independent tests, repairs and local commits. DeepSeek implements finance, data, workflow, functional UI and tests. Doubao owns visual components, charts and CSS. Review generated text before running. Record prompts, hashes, tests and actual failures. Return issues to owners, three repair rounds maximum.
+Never send credentials, account records or restricted market data to models. Never commit private caches. Separate simulated, replayed and licensed sources. Compute weights and enforce constraints in Python. No public deployment, remote creation or push without approval.

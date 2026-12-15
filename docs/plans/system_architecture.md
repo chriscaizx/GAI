@@ -1,0 +1,2 @@
+# Local research architecture
+React + Vite → FastAPI → shared snapshot and constrained analytics → SQLite checkpoints. One local operator. iFinD primary, documented public alternatives where needed, synthetic fixture for reproducible offline operation. Never mix simulated and verified results silently. Track source, units, currency, return basis, cutoff, availability and unknown overlap. No raw query endpoint.
