@@ -1,0 +1,11 @@
+{
+  "job": "v11registry2",
+  "worker": "deepseek",
+  "start": "2026-12-15 13:50:03.044530+00:00",
+  "exit": 0,
+  "model": "deepseek-v4-1-flash-261017",
+  "status": "completed",
+  "tokens": 803,
+  "sha256": "d91c55dbe1c5efba1cfd6ac6c122b2b8cd3b12057df9d226a0228e8570bd4d86",
+  "end": "2026-12-15 13:50:06.821598+00:00"
+}

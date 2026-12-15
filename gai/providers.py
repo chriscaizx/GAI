@@ -15,8 +15,8 @@ Design notes
   latest: table.latest is a list.  EDB: raw tables list only.
 * Budget: 50k cells/request (dates*codes).  Per-request throttle.
 * history(codes,start,end,adjust=False,monthly=False) -> pandas DataFrame
-  with DatetimeIndex and one column per code; validates every (code,date)
-  is reported by the provider (no silent fill).  Raises on gaps.
+  with DatetimeIndex and one column per code; preserves each observed (code,date)
+  without imputing missing dates.
 * convert()  : monthly native prices to base via ECB FX per EUR.
 * ECB URL   : /service/data/EXR/D.{CODE}.EUR.SP00.A  (CODE=USD,GBP,CNY,JPY)
 * asof      : FX date <= requested date, max age 5 days, else reject.
@@ -290,12 +290,7 @@ class IFind:
         all_dates = sorted({d for c in codes for d in idx[c]})
         if not all_dates:
             raise RuntimeError("iFind empty history")
-        # Fill Omit: require every (code,date) present.
-        for c in codes:
-            for d in all_dates:
-                if d not in idx[c]:
-                    raise RuntimeError(f"iFind gap {c}@{d}")
-
+        # Preserve each exchange calendar. No zero fill.
         ts_index = pd.to_datetime(all_dates)
         if ts_index.has_duplicates:
             raise RuntimeError("iFind duplicate dates in index")

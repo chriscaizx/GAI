@@ -7,16 +7,16 @@ import numpy as np
 import calendar
 import datetime
 
-IDS = ["US","CN","GB","EU","JP","DM","EM","UST","GOV","IG","GOLD","CMD","REIT","CASH"]
+from gai.registry import IDS, BASES, EQUITIES
+# Preserve the legacy 84369f4 snapshot names for direct 1.0 replay only.
 NAMES = [
     "US Equity","China Equity","UK Equity","Europe ex UK Equity","Japan Equity",
     "Other Developed Equity","Emerging ex China Equity","US Treasury","Non-US Government",
     "Global Credit","Gold","Broad Commodities","Global REITs","Local Cash",
 ]
-EQUITY = IDS[:7]
+EQUITY = EQUITIES
 COUNTRIES = ("US","CN","GB")
-CURR = {"US":"USD","CN":"CNY","GB":"GBP"}
-BASES = {"US":"USD","CN":"CNY","GB":"GBP"}
+CURR = BASES
 ALLOWED_BASIS = {"total_return","price_return","cash","adjustment_requested"}
 
 def _month_ends(start_y=2021, start_m=1, n=60):
@@ -89,7 +89,7 @@ def _simulate(country, T=60, seed=20210101):
                         0.004,0.005,0.008,0.030,0.030,0.018,0.0001])
     # Separate RNG for idiosyncratic using same seed mix (country-independent)
     rng_idio = np.random.default_rng(seed + 1)
-    idio = rng_idio.normal(0, 1, (T, 14)) * idio_sd
+    idio = rng_idio.normal(0, 1, (T, len(IDS))) * idio_sd
     rets = mu + idio
     mu_ann = np.array([0.075,0.055,0.055,0.055,0.045,0.050,0.065,
                       0.020,0.018,0.030,0.030,0.020,0.045,0.025])
@@ -118,8 +118,8 @@ def _simulate(country, T=60, seed=20210101):
 
 def _validate(returns, dates, meta, sources):
     T = len(dates)
-    if not (36 <= T <= 60):
-        raise ValueError("dates length must be 36..60")
+    if not (36 <= T):
+        raise ValueError("need at least 36 monthly observations")
     now = datetime.date.today()
     parsed = [datetime.date.fromisoformat(d) for d in dates]
     for i, d in enumerate(parsed):
@@ -134,8 +134,8 @@ def _validate(returns, dates, meta, sources):
             if (d.year, d.month) != (ey, em):
                 raise ValueError("dates must be consecutive months")
     arr = np.asarray(returns, dtype=float)
-    if arr.shape != (T, 14):
-        raise ValueError("returns must be T x 14")
+    if arr.shape != (T, len(IDS)):
+        raise ValueError("returns must be aligned to registry")
     if not np.all(np.isfinite(arr)):
         raise ValueError("non-finite returns")
     if np.any(arr <= -1.0):
