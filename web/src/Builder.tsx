@@ -85,7 +85,7 @@ export function Builder({p,setP,go,preview,error,busy}:Props){
           </div>
           <label className={'bd-check '+(p.mode!=='demo'?'bd-disabled':'')} style={{marginTop:12}}>
             <input type="checkbox" checked={p.ai && p.mode==='demo'} disabled={p.mode!=='demo'} onChange={e=>setP({...p,ai:e.target.checked})}/>
-            <span><b>Optional DeepSeek research</b><br/><small className="muted">Demo-only additive report; charged per completed report. No tokens are exposed.</small></span>
+            <span><b>Optional DeepSeek research</b><br/><small className="muted">Synthetic only. Sends study metrics and profile tier to Ark. Calls and retries can incur charges.</small></span>
           </label>
         </section>
 

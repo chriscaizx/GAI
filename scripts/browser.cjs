@@ -9,7 +9,9 @@ try{
  const snap=async n=>{await p.waitForTimeout(1100);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));console.log(n,await p.evaluate(()=>[innerWidth,document.documentElement.scrollWidth,document.querySelectorAll("svg,canvas").length]));await p.screenshot({path:'runtime/'+n+'.png'})}
  await p.goto('http://127.0.0.1:8765')
  await p.getByText(/Synthetic snapshot/).first().waitFor({timeout:20000});await snap('home')
- await click('Build portfolio');await snap('build')
+ await click('Methodology');await p.getByText(/Recorded DeepSeek study/).click()
+ await p.getByText(/Lowest preset outcome/).first().waitFor()
+ await click('Overview');await click('Build portfolio');await snap('build')
  await p.locator('select').first().selectOption('CN')
  await p.getByText('Aggressive',{exact:true}).first().click()
  await p.locator('input[type=number]').first().fill("123456.78")
@@ -23,6 +25,11 @@ try{
  assert.notEqual(await p.locator('.ch-loss').first().innerText(),before)
  await click('Generate research');await p.getByText(/Status: COMPLETED/).first().waitFor()
  await snap('agents')
+ const file=p.waitForEvent('download');await click('Export JSON');const download=await file
+ const study=JSON.parse(require('node:fs').readFileSync(await download.path(),'utf8'))
+ assert.equal(study.z.p.capital,123456.78);assert.equal(study.z.p.country,'CN');assert.equal(Object.keys(study.reports).length,4)
+ await click('Saved');await p.getByText(study.id,{exact:false}).first().waitFor()
+ await click('Workspace')
  for(const width of [1024,390,360]){
  await p.setViewportSize({width,height:880})
  for(const name of ['Summary','Analytics','Stress']){await click(name);await snap(name+width)}

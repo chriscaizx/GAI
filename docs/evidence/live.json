@@ -1,0 +1,97 @@
+{
+  "input": {
+    "country": "CN",
+    "capital": 100000,
+    "target": 0.12,
+    "risk": "Moderate",
+    "classes": [
+      "Equity",
+      "Government",
+      "Credit",
+      "Gold",
+      "REITs",
+      "Cash"
+    ],
+    "exclude": [],
+    "mode": "demo",
+    "ai": true
+  },
+  "id": "run_f8cfe343057f",
+  "paused": [
+    "created run_f8cfe343057f",
+    "snapshot 22036de4587a0cbb1568204833c49bbc1b8138b3e0bdb7ddfea2e894bc60fcff",
+    "weights, bounds and amounts checked",
+    "DeepSeek synthetic study",
+    "execute start",
+    "attempt market #1",
+    "market \u2022 deepseek-v4-1-flash-261017 \u2022 2792 tokens",
+    "role market ok",
+    "attempt strategy #1",
+    "strategy \u2022 deepseek-v4-1-flash-261017 \u2022 2833 tokens",
+    "role strategy ok",
+    "paused: fail_at=risk"
+  ],
+  "final": [
+    "created run_f8cfe343057f",
+    "snapshot 22036de4587a0cbb1568204833c49bbc1b8138b3e0bdb7ddfea2e894bc60fcff",
+    "weights, bounds and amounts checked",
+    "DeepSeek synthetic study",
+    "execute start",
+    "attempt market #1",
+    "market \u2022 deepseek-v4-1-flash-261017 \u2022 2792 tokens",
+    "role market ok",
+    "attempt strategy #1",
+    "strategy \u2022 deepseek-v4-1-flash-261017 \u2022 2833 tokens",
+    "role strategy ok",
+    "paused: fail_at=risk",
+    "resume",
+    "execute start",
+    "skip saved role market",
+    "skip saved role strategy",
+    "attempt risk #1",
+    "risk \u2022 deepseek-v4-1-flash-261017 \u2022 1239 tokens",
+    "role risk ok",
+    "attempt report #1",
+    "report \u2022 deepseek-v4-1-flash-261017 \u2022 2167 tokens",
+    "schema retry report: report evidence keys invalid",
+    "attempt report #2",
+    "report \u2022 deepseek-v4-1-flash-261017 \u2022 2155 tokens",
+    "role report ok",
+    "completed"
+  ],
+  "reports": {
+    "market": {
+      "text": "Emerging ex China Equity posted the strongest recent sleeve, while US Treasury and Non-US Government were the weakest. These figures reflect the stated as-of date and recent performance only.",
+      "evidence": [
+        "recent",
+        "names",
+        "asof"
+      ]
+    },
+    "strategy": {
+      "text": "The Moderate risk result holds the largest sleeve allocations in US Equity, US Treasury and Non-US Government, which keeps concentration moderate while the market note flags emerging ex-China as recent strength and Treasuries as recent weakness. These strategic anchors are fixed by the risk policy rather than timed to the market, and the result shows a shallower drawdown than the benchmark.",
+      "evidence": [
+        "risk",
+        "result",
+        "market_text"
+      ]
+    },
+    "risk": {
+      "text": "The synthetic portfolio shows a moderate risk profile with a notable historical drawdown and a drawdown ratio above one, indicating losses have exceeded the level of annual volatility. Risk concentration is moderate by aggregate measure but highly uneven across holdings: US equity alone accounts for the largest share of overall risk, followed by Europe ex UK equity, while several sleeves contribute only marginally. The largest single weight sits in US equity, so equity beta dominates the profile. Stress scenarios confirm this: a broad global equity crash produces the heaviest loss because most of the portfolio is in equities, while recession and rate shock scenarios also inflict meaningful damage through equity and credit exposure. The inflation scenario is comparatively contained, with gold and commodities offering partial offset. Cash and short-duration government exposure provide only limited cushion. Overall, the portfolio carries meaningful drawdown potential and concentrated equity risk despite the moderate label, and monitoring of the dominant equity positions is warranted.",
+      "evidence": [
+        "result",
+        "scenarios"
+      ],
+      "verdict": "CLEAR"
+    },
+    "report": {
+      "text": "The Moderate portfolio targets a return above the estimated feasible maximum, so the goal itself is the central gap and may need revisiting. One key limitation is a drawdown ratio above one, meaning historical losses exceeded annual volatility, and risk is concentrated in US equity.",
+      "evidence": [
+        "return_goal_check",
+        "handoffs",
+        "result"
+      ]
+    }
+  },
+  "unchanged": "e42191ed7fa8d1aa0dcac47f4e5d9941d87ca070ea0f93adb61c43c9a1e10ec2"
+}

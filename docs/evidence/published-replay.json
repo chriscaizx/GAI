@@ -1,0 +1,93 @@
+{
+  "kind": "Offline replay of live.json drafts against identical synthetic computation. No new calls.",
+  "input": {
+    "country": "CN",
+    "capital": 100000,
+    "target": 0.12,
+    "risk": "Moderate",
+    "classes": [
+      "Equity",
+      "Government",
+      "Credit",
+      "Gold",
+      "REITs",
+      "Cash"
+    ],
+    "exclude": [],
+    "mode": "demo",
+    "ai": true
+  },
+  "id": "run_dc525ced24bd",
+  "paused": [
+    "created run_dc525ced24bd",
+    "snapshot 22036de4587a0cbb1568204833c49bbc1b8138b3e0bdb7ddfea2e894bc60fcff",
+    "weights, bounds and amounts checked",
+    "DeepSeek synthetic study",
+    "execute start",
+    "attempt market #1",
+    "role market ok",
+    "attempt strategy #1",
+    "role strategy ok",
+    "paused: fail_at=risk"
+  ],
+  "final": [
+    "created run_dc525ced24bd",
+    "snapshot 22036de4587a0cbb1568204833c49bbc1b8138b3e0bdb7ddfea2e894bc60fcff",
+    "weights, bounds and amounts checked",
+    "DeepSeek synthetic study",
+    "execute start",
+    "attempt market #1",
+    "role market ok",
+    "attempt strategy #1",
+    "role strategy ok",
+    "paused: fail_at=risk",
+    "resume",
+    "execute start",
+    "skip saved role market",
+    "skip saved role strategy",
+    "attempt risk #1",
+    "role risk ok",
+    "attempt report #1",
+    "role report ok",
+    "completed"
+  ],
+  "reports": {
+    "market": {
+      "text": "Last month in CNY, the strongest sleeve was Emerging ex China Equity (13.2%). The weakest sleeve was US Treasury (-1.2%). Sample ends 2025-12-31.",
+      "evidence": [
+        "recent",
+        "names",
+        "asof"
+      ],
+      "source": "DeepSeek evidence selection \u00b7 rule-rendered facts"
+    },
+    "strategy": {
+      "text": "The Moderate policy starts from strategic weights and respects your basket. The largest allocation is US Equity (20.0%). Largest signed share of variance: US Equity (37.9%). Recent leadership does not change strategic weights.",
+      "evidence": [
+        "risk",
+        "result",
+        "market_text"
+      ],
+      "source": "DeepSeek evidence selection \u00b7 rule-rendered facts"
+    },
+    "risk": {
+      "text": "Historical peak-to-trough change was -24.6%. Estimated annual volatility is 9.6%. Largest signed share of variance: US Equity (37.9%). Lowest preset outcome: recession (-9.4%).",
+      "evidence": [
+        "result",
+        "scenarios"
+      ],
+      "source": "DeepSeek evidence selection \u00b7 rule-rendered facts",
+      "verdict": "CLEAR"
+    },
+    "report": {
+      "text": "Annual estimate 3.9% versus return goal 12.0%. The goal exceeds the estimated feasible maximum. Model ceiling: 6.2%. Review the independent risk check before relying on the allocation. Largest signed share of variance: US Equity (37.9%). In-sample estimates can change. Returns are not guaranteed.",
+      "evidence": [
+        "return_goal_check",
+        "handoffs",
+        "result"
+      ],
+      "source": "DeepSeek evidence selection \u00b7 rule-rendered facts"
+    }
+  },
+  "unchanged": "e42191ed7fa8d1aa0dcac47f4e5d9941d87ca070ea0f93adb61c43c9a1e10ec2"
+}

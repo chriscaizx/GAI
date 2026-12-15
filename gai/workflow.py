@@ -6,6 +6,7 @@ from pathlib import Path
 
 from gai.data import snapshot
 from gai.engine import solve
+from gai.publishing import publish
 
 DB = "runtime/runs.sqlite"
 PROMPT_DIR = Path("prompts")
@@ -64,7 +65,7 @@ def _hash_z(z: dict) -> str:
 
 def _public(run: dict[str, Any]) -> dict[str, Any]:
     return {"id": run["id"], "status": run["status"], "events": run["events"],
-            "reports": run["reports"], "z": run["z"], "error": run["error"]}
+            "reports": {k:publish(k,v,run["z"]) for k,v in run["reports"].items()}, "z": run["z"], "error": run["error"]}
 
 
 # ---------- create / get / list ----------
@@ -172,6 +173,9 @@ def _scoped_facts(z: dict, role: str, prior: dict[str, str]) -> dict[str, Any]:
         base.update({"result": res_safe, "peers": z["peers"],
                      "handoffs": dict(prior), "warnings": z["warnings"]})
 
+    base.pop("target",None)
+    if role=="report":
+        base["return_goal_check"]="above estimated maximum" if p["target"]>z["maxReturn"] else ("above portfolio estimate" if p["target"]>res["ret"] else "at or below estimate")
     return _scrub_private(base)
 
 
@@ -180,7 +184,7 @@ def _ask_agent(role: str, facts: dict[str, Any], z: dict) -> dict[str, Any]:
         try:
             from gai.ark import ask
             prompt = _prompt(role) + "\nFACTS:\n" + json.dumps(facts, sort_keys=True)
-            raw = ask(prompt)
+            raw = ask(prompt+"\nThere is NO drawdown tolerance. Avoid claims about any tolerance or investor suitability. Never quote field names in prose. Only the report may discuss the return goal, per return_goal_check. Use plain language.")
         except Exception as e:
             # Transport failed — surface as transport, not schema.
             raise _Transport(f"{role} transport: {e}")
@@ -218,6 +222,8 @@ def _validate_agent(role: str, data: dict) -> dict[str, Any]:
         raise _SchemaError(f"{role} evidence must be list")
     if re.search(r"\d", text):
         raise _SchemaError(f"{role} text contains digits")
+    if re.search(r"tolerance|loss limit|drawdown (?:cap|limit|target)|target drawdown|certain profit|assured|will (?:earn|gain|return)",text,re.I):
+        raise _SchemaError("unsupported tolerance or assurance")
     for bad in ("guarantee", "promise", "guaranteed", "risk-free", "certain return"):
         if bad in text.lower():
             raise _SchemaError(f"{role} promise word {bad}")

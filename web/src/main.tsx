@@ -1,3 +1,4 @@
+import replay from '../../docs/evidence/published-replay.json';
 import './desk.css';
 import {Strip} from './Strip';
 import React, {useState, useEffect, useRef, useCallback} from 'react';
@@ -142,7 +143,7 @@ function App() {
 
   const generate = async () => {
     cancelPoll(); cancelPreview();
-    const ticket=pollTokenRef.current;setCurrent(null);
+    const ticket=pollTokenRef.current;setCurrent(null);setStatus('');
     setBusy(true); setError(''); setReports({}); setEvents([]); setProgress('starting');
     try {
       const r = await fetch('/api/runs', {
@@ -217,7 +218,7 @@ function App() {
         <Strip z={z}/><details><summary>Data sources &amp; limitations</summary>{z.meta.source} — {z.meta.notes.join(' · ')}
         <p>Research proxies only. Access and hedging unverified. Regional exclusions apply to equity sleeves only. Real estate can overlap with equities, and commodities with gold.</p>
         {z.meta.sources?.map((a:any,i:number)=><div key={i}>{z.meta.names[i]} · {a.code} · {a.basis} · {a.timestamp}</div>)}</details></>}
-        {warnings.length > 0 && (
+        {tab==='Research' && warnings.length > 0 && (
           <div className="notice">{warnings.map((w: string, i: number) => <div key={i}>{w}</div>)}</div>
         )}
         {detail && <div className="notice">Detail: {detail}</div>}
@@ -237,7 +238,7 @@ function App() {
                 {!current && <div className="muted">Preview only. Generate research to run.</div>}
               </div>
             )}
-            {current && <div className="muted">Pending/approved: {current.status==='COMPLETED' ? 'approved' : 'pending'}</div>}
+            {current && <div className="muted">{current.status==='COMPLETED' ? 'Automated checks complete · owner review required' : 'Report withheld until checks pass'}</div>}
             {events.length > 0 && (
               <div className="panel">
                 <div className="muted">Events</div>
@@ -290,6 +291,12 @@ function App() {
   const renderMethodology = () => (
     <div className="panel">
       <h2>Methodology</h2>
+      <details className="panel" style={{overflowWrap:"anywhere"}}>
+        <summary>Recorded DeepSeek study · synthetic CNY example</summary>
+        <p>Offline replay of a prior run, separate from your inputs. Moderate risk · 12% goal. A simulated interruption before risk review tests checkpoint recovery. The controller recomputes facts for the selected evidence.</p>
+        {Object.entries(replay.reports).map(([key,item])=><p key={key}><b>{key.toUpperCase()}</b> · {item.text}<br/><small>Evidence · {item.evidence.join(' · ')}</small></p>)}
+        <details><summary>Replay events</summary>{replay.final.map((x,i)=><div key={i}>{x}</div>)}</details>
+      </details>
       <p>Educational portfolio construction using deterministic demo data or verified market data when available.</p>
       <p>Optimisation selects the portfolio with <strong>minimum squared distance to the strategic anchor</strong> subject to annual volatility ceilings of <strong>8% / 14% / 22%</strong>.</p>
       <p>Covariance estimated with <strong>Ledoit-Wolf shrinkage</strong>. Expected returns use an <strong>arithmetic estimate</strong> of monthly returns multiplied by 12 (not CAGR). Portfolios are <strong>monthly rebalanced</strong> and evaluated in-sample.</p>
