@@ -1,0 +1,2 @@
+### Assets
+**Trigger:** Class or regional valuation review. **Inputs:** Seven classes incl valuation, yield curve, credit, gold, REIT supply, cash. regional equity subviews. **Steps:** Relative value. curve/credit/spread checks. supply-demand. **Official data:** Lookup tool only. **Tools:** Lookup, sensitivity analysis. **Outputs:** Class scores, subview notes, gap list. **Checks:** No invented weights/data. dated observations. **Limitations:** Liquidity and data gaps.

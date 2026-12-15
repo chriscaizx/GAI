@@ -1,0 +1,1 @@
+Python raw only. class Store(root='runtime/desk') thread safe RLock, atomic JSON per run in directory restricted. .save(r) r dict id uuid4().hex, private bool. private records ONLY in RAM. nonprivate wrap in digest to check accidental corruption. .get(id) returns deep copy or raises KeyError. .all() list records. never read arbitrary path. concise under 70 lines.

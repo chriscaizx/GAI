@@ -1,0 +1,11 @@
+{
+  "job": "v20contracts",
+  "worker": "deepseek",
+  "start": "2026-12-15 16:04:35.782855+00:00",
+  "exit": 0,
+  "model": "deepseek-v4-1-flash-261017",
+  "status": "completed",
+  "tokens": 662,
+  "sha256": "08935cb427f1e8a4563f621246c6959928bd3b4f6e98750260812d17958f7916",
+  "end": "2026-12-15 16:04:38.818637+00:00"
+}

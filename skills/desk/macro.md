@@ -1,0 +1,2 @@
+### Macro
+**Trigger:** Regime shift or growth/inflation surprise. **Inputs:** Growth, jobs, prices, fiscal, liquidity, policy, global transmission series. **Steps:** Trend and gap analysis. transmission mapping. scenario flags. **Official data:** Lookup tool only. **Tools:** Lookup, trend comparison. **Outputs:** Regime brief, key gaps, conditional paths. **Checks:** No invented data. cite observations. **Limitations:** Lagged revisions. policy uncertainty.

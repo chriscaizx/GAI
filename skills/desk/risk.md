@@ -1,0 +1,2 @@
+### Risk
+**Trigger:** Proposed scores or weights. **Inputs:** Authorized candidate fields, CIO scores, limits. **Steps:** Independent limit and concentration review. veto if breached. **Official data:** Lookup tool only. **Tools:** Lookup, risk limits. **Outputs:** Veto/clear decision, risk memo. **Checks:** No invented data/weights. independence logged. **Limitations:** Veto only, no optimization.

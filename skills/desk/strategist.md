@@ -1,0 +1,2 @@
+### Strategist
+**Trigger:** Portfolio construction request. **Inputs:** CIO scores, constraints, SAA bands. **Steps:** Run constrained optimizer. test sensitivity. **Official data:** Lookup tool only. **Tools:** Constrained optimizer, lookup. **Outputs:** Intensity and optimization request. **Checks:** No invented weights/data. constraints verified. **Limitations:** Model risk. not approval authority.
