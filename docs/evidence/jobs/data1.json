@@ -1,0 +1,11 @@
+{
+  "job": "data1",
+  "worker": "deepseek",
+  "start": "2026-12-15 08:07:38.955821+00:00",
+  "exit": 0,
+  "model": "deepseek-v4-1-flash-261017",
+  "status": "completed",
+  "tokens": 3591,
+  "sha256": "10afc87df97f83294f4bf7d391ae8723f01cd2b2395f5931a1e28bc0086fd509",
+  "end": "2026-12-15 08:07:50.830587+00:00"
+}

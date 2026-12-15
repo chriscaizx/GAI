@@ -1,0 +1,11 @@
+{
+  "job": "bridge",
+  "worker": "deepseek",
+  "start": "2026-12-15 08:12:48.058514+00:00",
+  "exit": 0,
+  "model": "deepseek-v4-1-flash-261017",
+  "status": "completed",
+  "tokens": 1683,
+  "sha256": "6d3f079f39e8c4f71af014496d75aae1b60c894fc8e3f5c6c6b6efa74f867649",
+  "end": "2026-12-15 08:12:55.242589+00:00"
+}

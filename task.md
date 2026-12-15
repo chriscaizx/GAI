@@ -1,3 +1,4 @@
 # GAI delivery log
 Resume from the latest committed checkpoint and inspect git status. Review docs/evidence for validation. Local delivery only.
 - 0 · Scope approved. iFinD Skill 1.1.0 installed, 18 Python scripts compile. No shell edits. Pending data → finance → workflow → web → review → package.
+- 1 · Skill fund lookup confirmed 13 identifiers. Three-session iFinD batch returned shape (3,13). ECB and World Bank public probes passed. Daily output despite requested monthly sampling triggered local month-end selection. Nine fixture checks passed after correcting wide-frame test contracts.

@@ -1,0 +1,45 @@
+# Python Portfolio Provider — Technical Handbook
+
+## Interface
+- `IFind.history(codes, start, end, adjust, monthly) -> DataFrame`
+  - `codes`: instrument identifiers.
+  - `start`/`end`: date bounds.
+  - `adjust`: price adjustment convention.
+  - `monthly`: resampling flag.
+- `IFind.convert(df, native, base)`: converts `native` currency to `base` using ECB unit-per-EUR rates; uses latest prior rate within ≤5 days.
+- `IFind.edb(ids, start, end)`: returns raw economic tables.
+- `IFind.latest(codes) -> DataFrame`: latest observations.
+- In-memory cache applies to all calls.
+
+## Sources
+- **Synthetic**: generated series for testing, schema validation, and pipeline dry runs. Never treat as market evidence.
+- **Licensed import**: vendor data ingested under license terms; retain provenance and redistribution constraints.
+
+## Data Quality Steps
+1. **Schema check**: verify index type, column names, dtype consistency.
+2. **Coverage**: compare requested vs returned date range; flag gaps and stale tails.
+3. **Duplicates**: detect repeated timestamps per code.
+4. **Missing values**: distinguish non-trading days from data gaps.
+5. **Outliers**: screen returns for implausible jumps; confirm against `edb` context.
+6. **Adjustment audit**: record `adjust` and `monthly` settings with every extract.
+7. **FX audit**: for `convert`, log rate date used; flag if rate older than 5 days.
+8. **Provenance**: tag synthetic vs licensed rows; never blend silently.
+9. **Cache hygiene**: version cache keys by parameters (`codes`, `start`, `end`, `adjust`, `monthly`).
+
+## Distinguishing Yields, Prices, Total Returns
+- **Yields**: quoted as rates (%), not investable levels; do not compound as prices.
+- **Prices**: exclude coupons/dividends; suitable for price-return analysis only.
+- **Total returns**: include reinvested income; required for performance and risk.
+- Check units and naming conventions before aggregation; confirm whether `adjust` encodes split/dividend treatment.
+- When mixing instruments, align on return type; comparing a yield series to a price series is invalid.
+
+## Trading Currency vs Economic Currency
+Treating trading currency as economic exposure is a common error:
+- An instrument traded in USD may derive revenue in EUR, JPY, or EM currencies.
+- FX conversion via `convert` adjusts reporting currency, not economic exposure.
+- Hedged share classes, local-currency debt, and commodity pricing may diverge from trading currency.
+- Document both **trading currency** and **economic currency**; use `edb` to validate macro context.
+
+## Operational Notes
+- Cache improves latency but can mask upstream revisions; refresh deliberately.
+- Log all parameters, source tags, and FX rate dates for reproducibility.

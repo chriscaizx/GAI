@@ -1,0 +1,475 @@
+Repair packet 2. Return only complete corrected single Python file, nothing else. -4318 means quota exhausted, stop category, never print errmsg. WB base query needs ? not &, latest must request latest and parse table.latest, do not persist latest, reject duplicates and nonfinite, use Fill Omit in history, require actual business code, token TTL 1 hour, bounded one retry HTTP401/403. support EUR leg 1. Do not change signatures.
+"""gai.providers - standalone data providers.
+
+IFind class with .history(), .latest(), .edb(), .fx() plus helpers for ECB
+official ECB daily FX (EXR) and World Bank annual CPI inflation.
+
+Design notes
+------------
+* Trustless standalone: only stdlib + requests + pandas.
+* Session: trust_env=False, no redirects, timeouts, no logging of secrets.
+* Auth: memory token via POST get_access_token with refresh_token header.
+  Bounded auth retries only on HTTP 401/403; error -4318 stops.
+* iFinD response shape:
+    tables=[{"thscode":"X","time":["YYYY-MM-DD"],"table":{"close":[123]}}]
+  latest: table.latest is a list.  EDB: raw tables list only.
+* Budget: 50k cells/request (dates*codes).  Per-request throttle.
+* history(codes,start,end,adjust=False,monthly=False) -> pandas DataFrame
+  with DatetimeIndex and one column per code; validates every (code,date)
+  is reported by the provider (no silent fill).  Raises on gaps.
+* convert()  : monthly native prices to base via ECB FX per EUR.
+* ECB URL   : /service/data/EXR/D.{CODE}.EUR.SP00.A  (CODE=USD,GBP,CNY,JPY)
+* asof      : FX date <= requested date, max age 5 days, else reject.
+* wb_inflation(country) -> dict(year,value) | None  (annual, FP.CPI.TOTL.ZG)
+"""
+
+from __future__ import annotations
+
+import csv
+import io
+import json
+import threading
+import time
+from datetime import date, datetime, timedelta
+from typing import Iterable, Sequence
+
+import pandas as pd
+import requests
+
+# --------------------------------------------------------------------------
+# constants
+# --------------------------------------------------------------------------
+_IFIND_BASE = "https://quantapi.51ifind.com/api/v1"
+_TOKEN_ENDPOINT = _IFIND_BASE + "/get_access_token"
+_HISTORY_ENDPOINT = _IFIND_BASE + "/history_data"
+_REALTIME_ENDPOINT = _IFIND_BASE + "/real_time_quotation"
+_EDB_ENDPOINT = _IFIND_BASE + "/edb_service"
+
+_ECB_BASE = "https://data-api.ecb.europa.eu/service/data/EXR"
+_ECB_SERIES = "D.{code}.EUR.SP00.A"
+
+_WB_BASE = "https://api.worldbank.org/v2/country/{c}/indicator/FP.CPI.TOTL.ZG"
+_WB_FORMAT = "&format=json&per_page=200"
+
+_MAX_CELLS = 50_000
+_DEFAULT_TIMEOUT = 20
+_THROTTLE_MIN_GAP = 0.20  # seconds between provider calls
+_FX_MAX_AGE = 5  # days
+
+_ERRCODE_EXPIRED = -4318
+
+
+def _iso(d) -> str:
+    if isinstance(d, str):
+        return d
+    if isinstance(d, (datetime, date)):
+        return d.strftime("%Y-%m-%d")
+    raise ValueError(f"bad date: {d!r}")
+
+
+def _days(start: str, end: str) -> int:
+    return (datetime.strptime(end, "%Y-%m-%d") - datetime.strptime(start, "%Y-%m-%d")).days + 1
+
+
+# --------------------------------------------------------------------------
+# base session
+# --------------------------------------------------------------------------
+class _Session:
+    """Thread-safe requests.Session with throttle and no redirects."""
+
+    def __init__(self) -> None:
+        self._s = requests.Session()
+        self._s.trust_env = False
+        self._s.max_redirects = 0
+        self._lock = threading.Lock()
+        self._last = 0.0
+
+    def request(self, method: str, url: str, **kw) -> requests.Response:
+        kw.setdefault("timeout", _DEFAULT_TIMEOUT)
+        kw.setdefault("allow_redirects", False)
+        with self._lock:
+            wait = _THROTTLE_MIN_GAP - (time.monotonic() - self._last)
+            if wait > 0:
+                time.sleep(wait)
+            self._last = time.monotonic()
+        return self._s.request(method, url, **kw)
+
+    def close(self) -> None:
+        try:
+            self._s.close()
+        except Exception:
+            pass
+
+
+# --------------------------------------------------------------------------
+# IFind
+# --------------------------------------------------------------------------
+class IFind:
+    """Reusable iFind / iFinD client with caching and auth retry."""
+
+    def __init__(self, refresh_token: str | None = None, session: _Session | None = None) -> None:
+        import os
+        self._refresh = refresh_token or os.environ.get("IFIND_REFRESH_TOKEN")
+        if not self._refresh:
+            raise ValueError("IFIND_REFRESH_TOKEN is required")
+        self._http = session or _Session()
+        self._token: str | None = None
+        self._token_lock = threading.Lock()
+        self._cache: dict[tuple, object] = {}
+        self._cache_lock = threading.Lock()
+
+    # ---- auth ----
+    def _login(self) -> str:
+        resp = self._http.request(
+            "POST",
+            _TOKEN_ENDPOINT,
+            headers={"refresh_token": self._refresh, "Content-Type": "application/json"},
+            json={},
+        )
+        if resp.status_code in (401, 403):
+            raise RuntimeError("iFind auth rejected")
+        if resp.status_code != 200:
+            raise RuntimeError(f"iFind auth HTTP {resp.status_code}")
+        try:
+            body = resp.json()
+        except Exception as exc:  # pragma: no cover
+            raise RuntimeError("iFind auth non-JSON") from exc
+        if int(body.get("errorcode", -1)) != 0:
+            raise RuntimeError("iFind auth failed")
+        tok = (body.get("data") or {}).get("access_token")
+        if not tok:
+            raise RuntimeError("iFind auth missing token")
+        return tok
+
+    def _token_get(self) -> str:
+        with self._token_lock:
+            if self._token is None:
+                self._token = self._login()
+            return self._token
+
+    def _invalidate(self) -> None:
+        with self._token_lock:
+            self._token = None
+
+    def _post(self, url: str, payload: dict) -> dict:
+        """POST JSON with bounded auth retry on 401/403."""
+        attempts = 0
+        while True:
+            tok = self._token_get()
+            resp = self._http.request(
+                "POST",
+                url,
+                headers={
+                    "access_token": tok,
+                    "Content-Type": "application/json;charset=utf-8",
+                    "Accept": "application/json",
+                },
+                data=json.dumps(payload, separators=(",", ":")),
+            )
+            if resp.status_code in (401, 403):
+                attempts += 1
+                self._invalidate()
+                if attempts > 2:
+                    raise RuntimeError(f"iFind auth retry exhausted ({resp.status_code})")
+                continue
+            if resp.status_code != 200:
+                raise RuntimeError(f"iFind HTTP {resp.status_code}")
+            try:
+                body = resp.json()
+            except Exception as exc:
+                raise RuntimeError("iFind non-JSON response") from exc
+            code = int(body.get("errorcode", 0))
+            if code == _ERRCODE_EXPIRED:
+                raise RuntimeError("iFind token expired")
+            if code != 0:
+                msg = body.get("errmsg") or "iFind error"
+                raise RuntimeError(str(msg))
+            return body
+
+    # ---- cache ----
+    def _cache_get(self, key):
+        with self._cache_lock:
+            return self._cache.get(key)
+
+    def _cache_set(self, key, val):
+        with self._cache_lock:
+            self._cache[key] = val
+
+    # ---- public API ----
+    def history(
+        self,
+        codes: Sequence[str],
+        start: str,
+        end: str,
+        adjust: bool = False,
+        monthly: bool = False,
+    ) -> pd.DataFrame:
+        codes = [str(c) for c in codes]
+        if not codes:
+            raise ValueError("codes empty")
+        start, end = _iso(start), _iso(end)
+        cells = len(codes) * _days(start, end)
+        if cells > _MAX_CELLS:
+            raise ValueError(f"budget exceeded: {cells} cells > {_MAX_CELLS}")
+        key = ("hist", tuple(codes), start, end, bool(adjust), bool(monthly))
+        cached = self._cache_get(key)
+        if isinstance(cached, pd.DataFrame):
+            return cached.copy()
+
+        para: dict[str, str] = {}
+        if adjust:
+            para["CPS"] = "2"
+        if monthly:
+            para["SampleInterval"] = "M"
+        payload = {
+            "reqBody": {
+                "codes": ",".join(codes),
+                "indicators": "close",
+                "startdate": start,
+                "enddate": end,
+                "functionpara": para,
+            }
+        }
+        body = self._post(_HISTORY_ENDPOINT, payload)
+        tables = body.get("tables") or []
+        idx: dict[str, dict[str, float]] = {}
+        for t in tables:
+            thscode = str(t.get("thscode") or "")
+            times = t.get("time") or []
+            table = t.get("table") or {}
+            closes = table.get("close")
+            if closes is None:
+                continue
+            if thscode not in codes:
+                continue
+            if len(times) != len(closes):
+                raise RuntimeError(f"iFind length mismatch for {thscode}")
+            col = idx.setdefault(thscode, {})
+            for ts, v in zip(times, closes):
+                if v is None:
+                    raise RuntimeError(f"iFind null value for {thscode}@{ts}")
+                d = str(ts)[:10]
+                try:
+                    f = float(v)
+                except (TypeError, ValueError):
+                    raise RuntimeError(f"iFind non-numeric for {thscode}@{ts}")
+                if f <= 0:
+                    raise RuntimeError(f"iFind non-positive for {thscode}@{ts}")
+                col[d] = f
+
+        missing = [c for c in codes if c not in idx or not idx[c]]
+        if missing:
+            raise RuntimeError(f"iFind missing codes: {', '.join(missing)}")
+
+        # Build a full calendar of month-ends (or trading days) and verify
+        # every requested code reports every date.  No silent fill.
+        all_dates = sorted({d for c in codes for d in idx[c]})
+        if not all_dates:
+            raise RuntimeError("iFind empty history")
+        for c in codes:
+            for d in all_dates:
+                if d not in idx[c]:
+                    raise RuntimeError(f"iFind gap {c}@{d}")
+
+        df = pd.DataFrame(index=pd.to_datetime(all_dates), columns=codes, dtype=float)
+        for c in codes:
+            for d, v in idx[c].items():
+                df.at[pd.Timestamp(d), c] = v
+        df.index.name = "date"
+        df = df.sort_index()
+        self._cache_set(key, df.copy())
+        return df
+
+    def latest(self, codes: Sequence[str]) -> pd.DataFrame:
+        codes = [str(c) for c in codes]
+        if not codes:
+            raise ValueError("codes empty")
+        key = ("latest", tuple(codes))
+        cached = self._cache_get(key)
+        if isinstance(cached, pd.DataFrame):
+            return cached.copy()
+        payload = {"codes": ",".join(codes), "indicators": "close"}
+        body = self._post(_REALTIME_ENDPOINT, payload)
+        tables = body.get("tables") or []
+        out: dict[str, dict[str, float]] = {}
+        for t in tables:
+            thscode = str(t.get("thscode") or "")
+            if thscode not in codes:
+                continue
+            table = t.get("table") or {}
+            vals = table.get("latest")
+            if isinstance(vals, list):
+                if not vals:
+                    continue
+                try:
+                    v = float(vals[0])
+                except (TypeError, ValueError):
+                    raise RuntimeError(f"iFind bad latest for {thscode}")
+            else:
+                try:
+                    v = float(vals)  # type: ignore[arg-type]
+                except (TypeError, ValueError):
+                    raise RuntimeError(f"iFind bad latest for {thscode}")
+            if v <= 0:
+                raise RuntimeError(f"iFind non-positive latest {thscode}")
+            out[thscode] = {"date": str(t.get("time") or [""])[:10] if isinstance(t.get("time"), list) else str(t.get("time") or "")[:10], "close": v}
+        missing = [c for c in codes if c not in out]
+        if missing:
+            raise RuntimeError(f"iFind missing latest: {', '.join(missing)}")
+        df = pd.DataFrame(
+            {"close": [out[c]["close"] for c in codes]},
+            index=pd.Index(codes, name="code"),
+        )
+        self._cache_set(key, df.copy())
+        return df
+
+    def edb(self, ids: Sequence[str], start: str, end: str):
+        ids = [str(i) for i in ids]
+        if not ids:
+            raise ValueError("ids empty")
+        start, end = _iso(start), _iso(end)
+        cells = len(ids) * _days(start, end)
+        if cells > _MAX_CELLS:
+            raise ValueError(f"budget exceeded: {cells} cells > {_MAX_CELLS}")
+        key = ("edb", tuple(ids), start, end)
+        cached = self._cache_get(key)
+        if isinstance(cached, list):
+            return list(cached)
+        payload = {"indicators": ",".join(ids), "startdate": start, "enddate": end}
+        body = self._post(_EDB_ENDPOINT, payload)
+        tables = body.get("tables")
+        if not isinstance(tables, list):
+            raise RuntimeError("EDB missing tables")
+        self._cache_set(key, list(tables))
+        return tables
+
+    # ---- ECB FX ----
+    def fx(self, code: str, start: str, end: str) -> pd.DataFrame:
+        """Daily EUR per unit of `code` (USD,GBP,CNY,JPY)."""
+        code = code.upper()
+        start, end = _iso(start), _iso(end)
+        key = ("fx", code, start, end)
+        cached = self._cache_get(key)
+        if isinstance(cached, pd.DataFrame):
+            return cached.copy()
+        series = _ECB_SERIES.format(code=code)
+        url = f"{_ECB_BASE}/{series}?startPeriod={start}&endPeriod={end}&format=csvdata"
+        resp = self._http.request("GET", url, headers={"Accept": "text/csv"})
+        if resp.status_code != 200:
+            raise RuntimeError(f"ECB HTTP {resp.status_code}")
+        text = resp.text
+        if not text.strip():
+            raise RuntimeError("ECB empty response")
+        reader = csv.DictReader(io.StringIO(text))
+        rows: dict[str, float] = {}
+        for row in reader:
+            d = row.get("TIME_PERIOD") or row.get("TIME_PERIOD".lower())
+            v = row.get("OBS_VALUE")
+            if not d or v in (None, ""):
+                continue
+            try:
+                f = float(v)
+            except (TypeError, ValueError):
+                raise RuntimeError(f"ECB non-numeric {d}")
+            if f <= 0:
+                raise RuntimeError(f"ECB non-positive {d}")
+            rows[d] = f
+        if not rows:
+            raise RuntimeError("ECB no observations")
+        df = pd.DataFrame({"rate": list(rows.values())}, index=pd.to_datetime(list(rows.keys())))
+        df.index.name = "date"
+        df = df.sort_index()
+        self._cache_set(key, df.copy())
+        return df
+
+    def fx_asof(self, code: str, asof: str) -> float:
+        """FX rate on or before `asof`, max age 5 days, else reject."""
+        asof_d = datetime.strptime(_iso(asof), "%Y-%m-%d").date()
+        start = (asof_d - timedelta(days=30)).isoformat()
+        end = asof_d.isoformat()
+        df = self.fx(code, start, end)
+        eligible = df[df.index.date <= asof_d]
+        if eligible.empty:
+            raise RuntimeError(f"no FX {code} <= {asof}")
+        last_date = eligible.index[-1].date()
+        age = (asof_d - last_date).days
+        if age > _FX_MAX_AGE:
+            raise RuntimeError(f"FX {code} stale by {age} days")
+        return float(eligible["rate"].iloc[-1])
+
+    # ---- convert monthly native to base ----
+    def convert(self, df: pd.DataFrame, native: str, base: str = "EUR") -> pd.DataFrame:
+        """Convert native-currency monthly prices to base currency (per EUR).
+
+        FX is defined per EUR (units of native per EUR).  Price_in_eur = price / fx(native)
+        Price_in_base = price_in_eur * fx(base).  When native == base, returns df.
+        """
+        native, base = native.upper(), base.upper()
+        if native == base:
+            return df.copy()
+        if df.empty:
+            return df.copy()
+        start = df.index[0].date() - timedelta(days=7)
+        end = df.index[-1].date() + timedelta(days=7)
+        fx_native = self.fx(native, start.isoformat(), end.isoformat())
+        fx_base = self.fx(base, start.isoformat(), end.isoformat())
+        out = df.copy().astype(float)
+        for ts in df.index:
+            n_rate = _asof_rate(fx_native, ts.date(), native, _FX_MAX_AGE)
+            b_rate = _asof_rate(fx_base, ts.date(), base, _FX_MAX_AGE)
+            out.loc[ts, :] = df.loc[ts, :].astype(float) / n_rate * b_rate
+        return out
+
+    # ---- cleanup ----
+    def close(self) -> None:
+        self._http.close()
+
+
+def _asof_rate(df: pd.DataFrame, d: date, code: str, max_age: int) -> float:
+    eligible = df[df.index.date <= d]
+    if eligible.empty:
+        raise RuntimeError(f"FX {code} no data <= {d}")
+    last_date = eligible.index[-1].date()
+    if (d - last_date).days > max_age:
+        raise RuntimeError(f"FX {code} stale at {d}")
+    return float(eligible["rate"].iloc[-1])
+
+
+# --------------------------------------------------------------------------
+# World Bank inflation
+# --------------------------------------------------------------------------
+def wb_inflation(country: str, session: _Session | None = None) -> dict | None:
+    """Latest annual FP.CPI.TOTL.ZG → {'year':int,'value':float} or None."""
+    http = session
+    own = False
+    if http is None:
+        http = _Session()
+        own = True
+    try:
+        url = _WB_BASE.format(c=country.upper()) + _WB_FORMAT
+        resp = http.request("GET", url, headers={"Accept": "application/json"})
+        if resp.status_code != 200:
+            return None
+        try:
+            body = resp.json()
+        except Exception:
+            return None
+        if not isinstance(body, list) or len(body) < 2 or not body[1]:
+            return None
+        best = None
+        for row in body[1]:
+            v = row.get("value")
+            y = row.get("date")
+            if v is None or y is None:
+                continue
+            try:
+                v = float(v)
+                y = int(y)
+            except (TypeError, ValueError):
+                continue
+            if best is None or y > best["year"]:
+                best = {"year": y, "value": v}
+        return best
+    finally:
+        if own:
+            http.close()

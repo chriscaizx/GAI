@@ -1,0 +1,210 @@
+Repair packet 2. Return only complete corrected single Python file, nothing else. Fix month ends (December off by year!), require consecutive strict month ends, monthly FX multiplier must be 1+r not cumulative. Same seed for all USD returns, local cash rates country specific. Market source code is real instrument code not ID, reject duplicate codes, keep sanitized sources in snapshot hash/body and ISO tz timestamp. No change to interface.
+# gai/data.py
+"""Deterministic synthetic market data and verified market-data import factory."""
+from __future__ import annotations
+import json, hashlib
+from pathlib import Path
+import numpy as np
+
+IDS = ["US","CN","GB","EU","JP","DM","EM","UST","GOV","IG","GOLD","CMD","REIT","CASH"]
+NAMES = [
+    "US Equity","China Equity","UK Equity","Europe ex UK Equity","Japan Equity",
+    "Other Developed Equity","Emerging ex China Equity","US Treasury","Non-US Government",
+    "Global Credit","Gold","Broad Commodities","Global REITs","Local Cash",
+]
+EQUITY = IDS[:7]
+COUNTRIES = ("US","CN","GB")
+CURR = {"US":"USD","CN":"CNY","GB":"GBP"}
+BASES = {"US":"USD","CN":"CNY","GB":"GBP"}
+ALLOWED_BASIS = {"total_return","price_return","cash"}
+
+def _month_ends(start_y=2021, start_m=1, n=60):
+    out = []
+    y, m = start_y, start_m
+    for _ in range(n):
+        m += 1
+        if m > 12: m = 1; y += 1
+        nm_y, nm_m = (y, m) if m > 1 else (y+1, 1)
+        import calendar, datetime
+        last = calendar.monthrange(y if m>1 else y, m-1 if m>1 else 12)[1]
+        yy = y if m>1 else y
+        mm = m-1 if m>1 else 12
+        out.append(datetime.date(yy, mm, calendar.monthrange(yy, mm)[1]).isoformat())
+    return out
+
+def _canonical_hash(obj):
+    return hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(",",":")).encode()).hexdigest()
+
+def _cumprod_nav(r):
+    nav = [1.0]
+    for x in r: nav.append(nav[-1] * (1.0 + x))
+    return nav
+
+def _draw(nav):
+    d = [0.0]
+    peak = nav[0]
+    for v in nav[1:]:
+        peak = max(peak, v)
+        d.append(v/peak - 1.0)
+    return d
+
+def _fx_multiplier(country, T, rng):
+    """Simulated FX path: convert foreign-currency (USD) asset into base currency."""
+    base = CURR[country]
+    if base == "USD":
+        return np.ones(T)
+    # correlated vol around 1.0 with slow drift
+    vol = {"CNY":0.006,"GBP":0.008}[base]
+    drift = rng.normal(0, 0.0015, T)
+    rets = drift + rng.normal(0, vol, T)
+    path = np.cumprod(1.0 + rets)
+    return path
+
+STRESS_MONTHS = {8: -0.9, 9: -1.1, 22: -0.85, 33: -1.0, 46: -0.7}  # extra SD shock
+
+def _simulate(country, T=60, seed=20210101):
+    rng = np.random.default_rng(seed + sum(map(ord, country)))
+    # latent factors
+    f = rng.normal(0, 1, (T, 4))
+    # loading matrix 14 x 4 (equity-mkt, rates, credit, commodity)
+    sep = 0.3 if country != "US" else 0.0
+    W = np.array([
+        [0.055,0.00,0.00,0.002],   # US
+        [0.060,0.00,0.00,0.003],   # CN
+        [0.052,0.00,0.00,0.002],   # GB
+        [0.055,0.00,0.00,0.002],   # EU
+        [0.055,0.00,0.00,0.002],   # JP
+        [0.055,0.00,0.00,0.002],   # DM
+        [0.070,0.00,0.00,0.003],   # EM
+        [0.000,0.020,0.00,0.00],   # UST
+        [0.000,0.022,0.00,0.00],   # GOV
+        [0.010,0.008,0.015,0.00],  # IG
+        [0.000,0.000,0.00,0.045],  # GOLD
+        [0.010,0.00,0.00,0.040],   # CMD
+        [0.045,0.010,0.005,0.005], # REIT
+        [0.000,0.00,0.00,0.00],    # CASH
+    ])
+    mu = W @ f.T  # (14, T)
+    mu = mu.T
+    # idiosyncratic
+    idio_sd = np.array([0.012,0.016,0.012,0.012,0.012,0.010,0.020,
+                        0.004,0.005,0.008,0.030,0.030,0.018,0.0001])
+    idio = rng.normal(0, 1, (T, 14)) * idio_sd
+    rets = mu + idio
+    # mean shifts (annualized ~)
+    mu_ann = np.array([0.075,0.055,0.055,0.055,0.045,0.050,0.065,
+                      0.020,0.018,0.030,0.030,0.020,0.045,0.025])
+    rets += mu_ann/12.0
+    # stress
+    for t, s in STRESS_MONTHS.items():
+        if t < T:
+            rets[t] += np.array([s*0.012]*7 + [-s*0.001,-s*0.001, s*0.005, s*0.01, s*0.01, s*0.01, 0.0])
+    # cash: slight positive drift with tiny noise
+    rets[:, 13] = 0.002 + rng.normal(0, 0.0002, T)
+    # FX multiply USD-computed returns into base, EXCEPT local CASH stays local
+    fx = _fx_multiplier(country, T, rng)
+    returns = []
+    for t in range(T):
+        row = []
+        for i, r in enumerate(rets[t]):
+            if i == 13:
+                row.append(float(r))
+            else:
+                row.append(float((1.0 + r) * fx[t] - 1.0))
+        returns.append(row)
+    return np.array(returns)
+
+def _validate(returns, dates, meta, sources):
+    T = len(dates)
+    if not (36 <= T <= 60):
+        raise ValueError("dates length must be 36..60")
+    import datetime
+    now = datetime.date.today()
+    parsed = [datetime.date.fromisoformat(d) for d in dates]
+    for i, d in enumerate(parsed):
+        if d >= now:
+            raise ValueError("dates must be strictly in past")
+        if d.day < 25:
+            raise ValueError("dates must be month ends")
+        if i > 0 and (parsed[i-1].year, parsed[i-1].month) >= (d.year, d.month):
+            raise ValueError("dates must be consecutive months")
+    arr = np.asarray(returns, dtype=float)
+    if arr.shape != (T, 14):
+        raise ValueError("returns must be T x 14")
+    if not np.all(np.isfinite(arr)):
+        raise ValueError("non-finite returns")
+    if np.any(arr <= -1.0):
+        raise ValueError("returns must be > -1")
+    if np.any(np.abs(arr) > 0.5):
+        raise ValueError("extreme return > 50%")
+    for col in meta:
+        if col["code"] not in IDS: raise ValueError("bad code")
+        if col["basis"] not in ALLOWED_BASIS: raise ValueError("bad basis")
+        if col["provider"] not in sources: raise ValueError("provider not in sources")
+        if "timestamp" not in col: raise ValueError("timestamp required")
+    return arr
+
+def make_snapshot(country, dates, returns, sources):
+    """Factory for pre-converted local imports. sources: {provider: {...}} with
+    fields code, provider, base, basis, timestamp for each column. No disk/network."""
+    if country not in COUNTRIES:
+        raise ValueError("country must be US, CN, or GB")
+    if not isinstance(dates, list) or not isinstance(returns, list):
+        raise ValueError("dates and returns must be lists")
+    if not isinstance(sources, dict):
+        raise ValueError("sources must be dict")
+    meta_cols = []
+    for col in IDS:
+        key = f"{country}:{col}"
+        if key not in sources:
+            raise ValueError(f"missing source metadata for {key}")
+        s = sources[key]
+        for f in ("code","provider","base","basis","timestamp"):
+            if f not in s: raise ValueError(f"source {key} missing {f}")
+        if s["base"] != BASES[country]:
+            raise ValueError(f"source {key} base mismatch")
+        meta_cols.append({
+            "code": s["code"], "provider": s["provider"],
+            "base": s["base"], "basis": s["basis"],
+            "timestamp": s["timestamp"],
+        })
+    arr = _validate(returns, dates, meta_cols, set(s["provider"] for s in sources.values()))
+    body = {
+        "ids": IDS, "names": NAMES, "dates": list(dates),
+        "returns": arr.tolist(), "source": "imported_verified",
+        "asof": dates[-1], "currency": BASES[country],
+        "mode": "market", "notes": ["verified local import"],
+    }
+    h = _canonical_hash(body)
+    return {**body, "hash": h}
+
+def snapshot(country, mode):
+    if country not in COUNTRIES:
+        raise ValueError("country must be US, CN, or GB")
+    if mode not in ("demo","market"):
+        raise ValueError("mode must be demo or market")
+    if mode == "market":
+        p = Path("runtime/private") / f"{country.lower()}.json"
+        if not p.exists():
+            raise ValueError("market data unavailable; verified import required")
+        with open(p, "r", encoding="utf-8") as f:
+            raw = json.load(f)
+        sources = raw.get("sources") if isinstance(raw, dict) else None
+        dates = raw.get("dates") if isinstance(raw, dict) else None
+        returns = raw.get("returns") if isinstance(raw, dict) else None
+        if not (sources and dates and returns):
+            raise ValueError("import file malformed")
+        return make_snapshot(country, dates, returns, sources)
+    dates = _month_ends(2021, 1, 60)
+    returns = _simulate(country, 60).tolist()
+    body = {
+        "ids": IDS, "names": NAMES, "dates": dates,
+        "returns": returns, "source": "synthetic_deterministic",
+        "asof": dates[-1], "currency": BASES[country],
+        "mode": "demo",
+        "notes": ["deterministic correlated synthetic factors",
+                  "FX applied to foreign-currency assets except local cash",
+                  "fixed stress months applied"],
+    }
+    h = _canonical_hash(body)
+    return {**body, "hash": h}
