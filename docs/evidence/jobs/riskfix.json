@@ -1,0 +1,11 @@
+{
+  "job": "riskfix",
+  "worker": "deepseek",
+  "start": "2026-12-15 08:18:48.294753+00:00",
+  "exit": 0,
+  "model": "deepseek-v4-1-flash-261017",
+  "status": "completed",
+  "tokens": 224,
+  "sha256": "a0609d7feb739e6d0eca95fd465725034af1a42ffd669917067823be90e3f32d",
+  "end": "2026-12-15 08:18:50.463338+00:00"
+}

@@ -1,0 +1,92 @@
+{
+  "input": {
+    "country": "CN",
+    "capital": 100000,
+    "target": 0.12,
+    "risk": "Moderate",
+    "classes": [
+      "Equity",
+      "Government",
+      "Credit",
+      "Gold",
+      "REITs",
+      "Cash"
+    ],
+    "exclude": [],
+    "mode": "demo",
+    "ai": false
+  },
+  "id": "run_8083dd9f7987",
+  "paused": [
+    "created run_8083dd9f7987",
+    "snapshot 22036de4587a0cbb1568204833c49bbc1b8138b3e0bdb7ddfea2e894bc60fcff",
+    "weights, bounds and amounts checked",
+    "deterministic local templates",
+    "execute start",
+    "attempt market #1",
+    "role market ok",
+    "attempt strategy #1",
+    "role strategy ok",
+    "paused: fail_at=risk"
+  ],
+  "final": [
+    "created run_8083dd9f7987",
+    "snapshot 22036de4587a0cbb1568204833c49bbc1b8138b3e0bdb7ddfea2e894bc60fcff",
+    "weights, bounds and amounts checked",
+    "deterministic local templates",
+    "execute start",
+    "attempt market #1",
+    "role market ok",
+    "attempt strategy #1",
+    "role strategy ok",
+    "paused: fail_at=risk",
+    "resume",
+    "execute start",
+    "skip saved role market",
+    "skip saved role strategy",
+    "attempt risk #1",
+    "role risk ok",
+    "attempt report #1",
+    "role report ok",
+    "completed"
+  ],
+  "reports": {
+    "market": {
+      "text": "[Local analysis] Market environment for CN in 2025-12-31. Source synthetic_deterministic. Laggards last month: US Treasury, Global Credit, Non-US Government. Scenario shocks are illustrative only.",
+      "evidence": [
+        "asof",
+        "source",
+        "recent"
+      ]
+    },
+    "strategy": {
+      "text": "[Local analysis] Strategy for a Moderate investor targeting 12.0%. Largest allocations: US Equity, US Treasury, Non-US Government, Global Credit. Compare against the benchmark and unrestricted peers shown in the peer table.",
+      "evidence": [
+        "result.weights",
+        "result.ret",
+        "peers",
+        "benchmark"
+      ]
+    },
+    "risk": {
+      "text": "[Local analysis] Independent risk view. Verdict CLEAR. Monthly drawdowns may miss intramonth losses. Concentration drivers: US Equity, Europe ex UK Equity, China Equity.",
+      "evidence": [
+        "result.dd",
+        "result.vol",
+        "result.rc",
+        "result.hhi"
+      ],
+      "verdict": "CLEAR"
+    },
+    "report": {
+      "text": "[Local analysis] Portfolio summary for CN (Moderate). Annualized return estimate and volatility are in the metrics table. Top holdings: US Equity, US Treasury, Non-US Government, Global Credit, Gold. Risk context and strategy handoff are summarized above.",
+      "evidence": [
+        "result.ret",
+        "result.vol",
+        "result.weights",
+        "handoffs"
+      ]
+    }
+  },
+  "unchanged": "9bc91cd23dc684c8586ce4257a2761a1673cf3922f4a3c1299f29c1a2f305ee9"
+}

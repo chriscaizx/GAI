@@ -1,0 +1,97 @@
+{
+  "input": {
+    "country": "CN",
+    "capital": 100000,
+    "target": 0.12,
+    "risk": "Moderate",
+    "classes": [
+      "Equity",
+      "Government",
+      "Credit",
+      "Gold",
+      "REITs",
+      "Cash"
+    ],
+    "exclude": [],
+    "mode": "demo",
+    "ai": true
+  },
+  "id": "run_4d5e953d067e",
+  "paused": [
+    "created run_4d5e953d067e",
+    "snapshot 22036de4587a0cbb1568204833c49bbc1b8138b3e0bdb7ddfea2e894bc60fcff",
+    "weights, bounds and amounts checked",
+    "DeepSeek synthetic study",
+    "execute start",
+    "attempt market #1",
+    "market \u2022 deepseek-v4-1-flash-261017 \u2022 2766 tokens",
+    "role market ok",
+    "attempt strategy #1",
+    "strategy \u2022 deepseek-v4-1-flash-261017 \u2022 2802 tokens",
+    "role strategy ok",
+    "paused: fail_at=risk"
+  ],
+  "final": [
+    "created run_4d5e953d067e",
+    "snapshot 22036de4587a0cbb1568204833c49bbc1b8138b3e0bdb7ddfea2e894bc60fcff",
+    "weights, bounds and amounts checked",
+    "DeepSeek synthetic study",
+    "execute start",
+    "attempt market #1",
+    "market \u2022 deepseek-v4-1-flash-261017 \u2022 2766 tokens",
+    "role market ok",
+    "attempt strategy #1",
+    "strategy \u2022 deepseek-v4-1-flash-261017 \u2022 2802 tokens",
+    "role strategy ok",
+    "paused: fail_at=risk",
+    "resume",
+    "execute start",
+    "skip saved role market",
+    "skip saved role strategy",
+    "attempt risk #1",
+    "risk \u2022 deepseek-v4-1-flash-261017 \u2022 1089 tokens",
+    "role risk ok",
+    "attempt report #1",
+    "report \u2022 deepseek-v4-1-flash-261017 \u2022 1996 tokens",
+    "role report ok",
+    "completed"
+  ],
+  "reports": {
+    "market": {
+      "text": "Emerging ex China Equity is the strongest recent sleeve, while US Treasury is the weakest. The correlation matrix shows equity sleeves moving tightly together and Treasuries inversely, with asof at year end.",
+      "evidence": [
+        "recent",
+        "names",
+        "asof",
+        "corr"
+      ]
+    },
+    "strategy": {
+      "text": "The Moderate risk policy constrains strategic anchors to a balanced mix rather than timing the market, holding the largest sleeves in US Equity, Treasuries and non-US government bonds. Market_text highlights crowded equity correlations and weak Treasuries, so the result's lower concentration and drawdown versus the aggressive peer reflect policy-driven diversification rather than tactical positioning.",
+      "evidence": [
+        "risk",
+        "result",
+        "market_text",
+        "peers"
+      ]
+    },
+    "risk": {
+      "text": "This synthetic moderate-risk portfolio shows a historical drawdown that is deeper than the stated target tolerance, alongside a reasonable diversification profile and concentrated equity risk. Scenario analysis indicates the largest vulnerabilities are a global equity crash and a recession, with inflation and rate shocks having a more muted effect. The policy verdict from the controller is carried through unchanged.",
+      "evidence": [
+        "result",
+        "scenarios"
+      ],
+      "verdict": "CLEAR"
+    },
+    "report": {
+      "text": "This moderate portfolio posts a deeper historical drawdown than its stated target tolerance despite reasonable diversification and a policy-driven balanced anchor. The key limitation is that the stated return goal sits outside the estimated feasible range, so the shortfall reflects an unmet target rather than a tactical miss.",
+      "evidence": [
+        "target",
+        "warnings",
+        "result",
+        "handoffs"
+      ]
+    }
+  },
+  "unchanged": "e42191ed7fa8d1aa0dcac47f4e5d9941d87ca070ea0f93adb61c43c9a1e10ec2"
+}
