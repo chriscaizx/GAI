@@ -9,18 +9,18 @@
 - `IFind.convert(df, native, base)`: converts `native` currency to `base` using ECB unit-per-EUR rates; uses latest prior rate within ≤5 days.
 - `IFind.edb(ids, start, end)`: returns raw economic tables.
 - `IFind.latest(codes) -> DataFrame`: latest observations.
-- In-memory cache applies to all calls.
+- Process-local cache for history, EDB tables and FX. Latest observations should be treated as uncached.
 
 ## Sources
 - **Synthetic**: generated series for testing, schema validation, and pipeline dry runs. Never treat as market evidence.
 - **Licensed import**: vendor data ingested under license terms; retain provenance and redistribution constraints.
 
-## Data Quality Steps
+## Review checklist (includes manual controls)
 1. **Schema check**: verify index type, column names, dtype consistency.
 2. **Coverage**: compare requested vs returned date range; flag gaps and stale tails.
 3. **Duplicates**: detect repeated timestamps per code.
 4. **Missing values**: distinguish non-trading days from data gaps.
-5. **Outliers**: screen returns for implausible jumps; confirm against `edb` context.
+5. **Outliers**: screen returns for implausible jumps; review manually when EDB is unavailable.
 6. **Adjustment audit**: record `adjust` and `monthly` settings with every extract.
 7. **FX audit**: for `convert`, log rate date used; flag if rate older than 5 days.
 8. **Provenance**: tag synthetic vs licensed rows; never blend silently.
@@ -38,8 +38,8 @@ Treating trading currency as economic exposure is a common error:
 - An instrument traded in USD may derive revenue in EUR, JPY, or EM currencies.
 - FX conversion via `convert` adjusts reporting currency, not economic exposure.
 - Hedged share classes, local-currency debt, and commodity pricing may diverge from trading currency.
-- Document both **trading currency** and **economic currency**; use `edb` to validate macro context.
+- Document both **trading currency** and **economic currency**; use World Bank CPI as dated background when EDB is unavailable.
 
 ## Operational Notes
 - Cache improves latency but can mask upstream revisions; refresh deliberately.
-- Log all parameters, source tags, and FX rate dates for reproducibility.
+- Record non-sensitive provenance only. The snapshot retains observation dates and source tags. Exact FX fixing dates require a separate authorized audit.
