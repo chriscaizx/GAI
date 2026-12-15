@@ -14,7 +14,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from gai import workflow as wf
-from gai.data import snapshot
+from gai.daily import daily
+from gai.registry import IDS, CLASS, EQUITIES, registry
 from gai.engine import solve
 
 COUNTRY = Literal["US", "CN", "GB"]
@@ -23,19 +24,17 @@ MODE = Literal["demo", "market"]
 
 ALLOWED_HOSTS = {"localhost", "127.0.0.1", "testserver"}
 
-EQUITY_IDS = ["US", "CN", "GB", "EU", "JP", "DM", "EM"]
-ALL_IDS = EQUITY_IDS + ["UST", "GOV", "IG", "GOLD", "CMD", "REIT", "CASH"]
-
-CLASS_DEFAULT = ["Equity", "Government", "Credit", "Gold", "REITs", "Cash"]
-VALID_CLASSES = {"Equity", "Government", "Credit", "Gold", "Commodities", "REITs", "Cash"}
-
-
+EQUITY_IDS = EQUITIES
+VALID_CLASSES = set(CLASS)
 class PortfolioParams(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     country: COUNTRY
     capital: float = Field(..., gt=0, le=1e10)
-    target: float
+    method: Literal["strategic","goal"]="strategic"
+    estimator: Literal["shrink","mean"]="shrink"
+    horizon: Literal[1,3,5,10]=5
+    target: float = Field(ge=0,le=1)
     risk: RISK
     classes: list[str]
     exclude: list[str]
@@ -83,6 +82,8 @@ class PortfolioParams(BaseModel):
 
     @model_validator(mode="after")
     def _check(self):
+        if self.mode=='market' and self.ai:
+            raise ValueError('Private studies are local only')
         if not self.classes:
             raise ValueError("classes must be non-empty")
         return self
@@ -94,7 +95,7 @@ def _params_from_dict(p: dict[str, Any]) -> PortfolioParams:
 
 def _z_from_params(p: PortfolioParams) -> dict[str, Any]:
     try:
-        s = snapshot(p.country, p.mode)
+        s,_ = daily.case(p.country,p.mode)
         z = solve(p.model_dump(), s, frontier=True)
     except ValueError:
         raise
@@ -173,9 +174,12 @@ def api_preview(body: PortfolioParams) -> dict[str, Any]:
 
 
 @app.post("/api/runs")
-def api_create_run(body: PortfolioParams, background: BackgroundTasks) -> dict[str, Any]:
+def api_create_run(body: PortfolioParams, background: BackgroundTasks, request: Request) -> dict[str, Any]:
     z = _z_from_params(body)
-    if body.mode=="market" and os.getenv("GAI_SAVE_DERIVED")!="1":
+    requested=request.headers.get('x-snapshot')
+    if requested and requested!=z['meta']['hash']:
+        raise ValueError('Market updated. Review a fresh preview before saving.')
+    if body.mode=="market"  and os.getenv("GAI_SAVE_DERIVED")!="1":
         raise ValueError("Private preview only. Saving derived analysis requires local license approval.")
     run = wf.create(z)
     run_id = run["id"] if isinstance(run, dict) else run.id
@@ -202,24 +206,23 @@ def api_list_runs() -> list[dict[str, Any]]:
 
 @app.get("/api/market")
 def api_market(country: COUNTRY, mode: MODE) -> dict[str, Any]:
-    s = snapshot(country, mode)
-    meta = {k: v for k, v in s.items() if k != "returns"}
-    returns = s.get("returns") or []
-    recent = returns[-1] if returns else [0.0] * 14
-    from gai.bridge import MACRO
-    macro = MACRO.get(country,[]) if mode=="market" else []
-    path = Path("runtime") / "public_macro.json"
-    if path.is_file():
-        try:
-            data = json.loads(path.read_text(encoding="utf-8"))
-            if isinstance(data, dict):
-                val = data.get(country)
-                if isinstance(val, list):
-                    macro = [str(x) for x in val]
-        except Exception:
-            macro = []
-    return {"meta": meta, "recent": recent, "macro": macro}
+    s,periods=daily.case(country,mode)
+    meta={k:v for k,v in s.items() if k not in ('returns','domestic','rf','dates','sources')}
+    if mode=='market':
+        if daily.error:meta['status']=daily.error
+        if daily.failed:meta['status']+=' · check '+', '.join(daily.failed)
+    return dict(meta=meta,periods=periods,macro=s['macro'])
 
+@app.get('/api/config')
+def config():
+    return dict(mode='market' if daily.token else 'demo',
+                registry=registry('US','demo'),savePrivate=os.getenv('GAI_SAVE_DERIVED')=='1',
+                versions={k:v[0]['hash'] for k,v in daily.cases.items()})
+
+@app.post('/api/refresh')
+def refresh():
+    daily.refresh()
+    return config()
 
 # ---------- Static frontend (served AFTER routes) ----------
 

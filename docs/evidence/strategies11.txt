@@ -1,0 +1,10 @@
+Synthetic only | gross prior-36m walk | monthly rebalance | average turnover after initial purchase
+CN strategic 120 cagr=1.356% vol=10.968% dd=-42.023% turnover=1.432%
+CN goal 120 cagr=1.831% vol=9.875% dd=-37.458% turnover=7.996%
+CN tactical 120 cagr=1.060% vol=11.186% dd=-43.310% turnover=5.488%
+US strategic 120 cagr=1.657% vol=10.856% dd=-40.436% turnover=1.432%
+US goal 120 cagr=1.971% vol=9.687% dd=-35.741% turnover=8.230%
+US tactical 120 cagr=1.227% vol=11.134% dd=-42.152% turnover=5.462%
+GB strategic 120 cagr=1.974% vol=10.954% dd=-41.515% turnover=1.432%
+GB goal 120 cagr=1.851% vol=9.565% dd=-37.066% turnover=8.485%
+GB tactical 120 cagr=1.590% vol=11.211% dd=-43.152% turnover=5.654%

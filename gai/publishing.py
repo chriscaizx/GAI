@@ -26,8 +26,17 @@ def publish(role, draft, z):
         'return_goal_check': f"Model ceiling: {z['maxReturn']:.1%}.",
         'warnings': ' '.join(z['warnings'])
     }
+    if 'rationale' in z:
+        advice=z['rationale']
+        cards.update(top_deviations_pp=advice[2],max_risk_driver=advice[5],
+          suitability_note=advice[3],horizon=advice[3],
+          evidence_recent_breadth=f"{sum(x>0 for x in z['recent'][:-1])} of {len(weights)-1} non-cash sleeves rose.")
+        if role=='strategy':intro[role]+=' '+advice[2]
+        if role=='market':intro[role]+=' '+advice[0]
+        if role=='risk':intro[role]+=' '+advice[5]
+        if role=='report':intro[role]+=' '+advice[3]
     keys = list(dict.fromkeys(e.split('.')[0] for e in draft['evidence']))
-    parts = [intro[role]] + [cards[k] for k in keys if cards.get(k)]
+    parts = [intro[role]] + [cards[k] for k in keys if cards.get(k) and cards[k] not in intro[role]]
     if role == 'report':
         parts.append("In-sample estimates can change. Returns are not guaranteed.")
     return dict(text=' '.join(parts), evidence=draft['evidence'],

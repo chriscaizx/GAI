@@ -1,0 +1,87 @@
+{
+  "input": {
+    "country": "CN",
+    "capital": 100000.0,
+    "target": 0.08,
+    "horizon": 5,
+    "estimator": "shrink",
+    "method": "goal",
+    "classes": [
+      "Equity",
+      "Government",
+      "Credit",
+      "Gold",
+      "REITs",
+      "Cash"
+    ],
+    "risk": "Conservative",
+    "exclude": [],
+    "mode": "demo",
+    "ai": false
+  },
+  "status": "COMPLETED",
+  "events": [
+    "created run_a6f509283d9b",
+    "snapshot 120caca2d3c4f6ae7841fb0d0f28c4307806565b3b91bd9ec1f31976f339197d",
+    "weights, bounds and amounts checked",
+    "deterministic local templates",
+    "execute start",
+    "attempt market #1",
+    "role market ok",
+    "attempt strategy #1",
+    "role strategy ok",
+    "paused: fail_at=risk",
+    "resume",
+    "execute start",
+    "skip saved role market",
+    "skip saved role strategy",
+    "attempt risk #1",
+    "role risk ok",
+    "attempt report #1",
+    "role report ok",
+    "completed"
+  ],
+  "reports": {
+    "market": {
+      "text": "Last month in CNY, the strongest sleeve was Gold (4.9%). No current macro signal. Strategic policy remains the reference. Sample ends 2025-12-31. Synthetic. The weakest sleeve was Euro area (-8.7%).",
+      "evidence": [
+        "asof",
+        "source",
+        "recent"
+      ],
+      "source": "Offline rules"
+    },
+    "strategy": {
+      "text": "The Conservative policy starts from strategic weights and respects your basket. The largest allocation is USD IG credit (21.3%). Largest change vs strategic: USD IG credit +6.3pp. Largest signed share of variance: US equity (23.5%). The reference portfolio experienced a drawdown of -48.9%.",
+      "evidence": [
+        "result.weights",
+        "result.ret",
+        "top_deviations_pp",
+        "benchmark"
+      ],
+      "source": "Offline rules"
+    },
+    "risk": {
+      "text": "Historical peak-to-trough change was -33.1%. Estimated annual volatility is 8.0%. Largest risk contributor: US equity; review if rates or correlations shift, risk tier changes, or horizon shortens. Largest signed share of variance: US equity (23.5%).",
+      "evidence": [
+        "result.dd",
+        "result.vol",
+        "result.rc",
+        "result.hhi"
+      ],
+      "source": "Offline rules",
+      "verdict": "CAUTION"
+    },
+    "report": {
+      "text": "Annual estimate 5.3% versus return goal 8.0%. The goal exceeds the estimated feasible maximum. Conservative volatility cap 8%, 5y horizon. Month-end drawdown -33.1%. Largest signed share of variance: US equity (23.5%). Review the independent risk check before relying on the allocation. In-sample estimates can change. Returns are not guaranteed.",
+      "evidence": [
+        "result.ret",
+        "result.vol",
+        "result.weights",
+        "handoffs"
+      ],
+      "source": "Offline rules"
+    }
+  },
+  "hash": "d2474b29ce5758874b62d7943d086178d6020ea2ed938f7e38bdcefeadec4a36"
+}

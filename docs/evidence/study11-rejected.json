@@ -1,0 +1,49 @@
+{
+  "input": {
+    "country": "CN",
+    "capital": 100000.0,
+    "target": 0.08,
+    "horizon": 5,
+    "estimator": "shrink",
+    "method": "goal",
+    "classes": [
+      "Equity",
+      "Government",
+      "Credit",
+      "Gold",
+      "REITs",
+      "Cash"
+    ],
+    "risk": "Conservative",
+    "exclude": [],
+    "mode": "demo",
+    "ai": false
+  },
+  "status": "BLOCKED",
+  "events": [
+    "created run_d0c033f324c3",
+    "snapshot 120caca2d3c4f6ae7841fb0d0f28c4307806565b3b91bd9ec1f31976f339197d",
+    "weights, bounds and amounts checked",
+    "deterministic local templates",
+    "execute start",
+    "attempt market #1",
+    "role market ok",
+    "attempt strategy #1",
+    "schema retry strategy: strategy evidence keys invalid",
+    "attempt strategy #2",
+    "schema retry strategy: strategy evidence keys invalid",
+    "blocked: strategy schema retries exhausted"
+  ],
+  "reports": {
+    "market": {
+      "text": "Last month in CNY, the strongest sleeve was Gold (4.9%). No current macro signal. Strategic policy remains the reference. Sample ends 2025-12-31. Synthetic. The weakest sleeve was Euro area (-8.7%).",
+      "evidence": [
+        "asof",
+        "source",
+        "recent"
+      ],
+      "source": "Offline rules"
+    }
+  },
+  "hash": "0cf537605ce1b7e5189236281b4e8908e9a15a5bc015e82f3de3804a883758bd"
+}

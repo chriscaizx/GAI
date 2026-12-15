@@ -176,6 +176,11 @@ def _scoped_facts(z: dict, role: str, prior: dict[str, str]) -> dict[str, Any]:
     base.pop("target",None)
     if role=="report":
         base["return_goal_check"]="above estimated maximum" if p["target"]>z["maxReturn"] else ("above portfolio estimate" if p["target"]>res["ret"] else "at or below estimate")
+    if 'strategic' in z:
+        from gai.research import focus
+        base=focus(base,role,z)
+        if role=='strategy':
+            for key in ('peers','unrestricted','frontier'):base.pop(key,None)
     return _scrub_private(base)
 
 
@@ -253,7 +258,7 @@ def _local_agent(role: str, facts: dict[str, Any], z: dict) -> dict[str, Any]:
         txt = (f"[Local analysis] Strategy for a {p['risk']} investor targeting {p['target']:.1%}. "
                f"Largest allocations: " + ", ".join(f"{n}" for n, _ in top)
                + ". Compare against the benchmark and unrestricted peers shown in the peer table.")
-        ev = ["result.weights", "result.ret", "peers", "benchmark"]
+        ev = ["result.weights", "result.ret", "top_deviations_pp" if "top_deviations_pp" in facts else "peers", "benchmark"]
     elif role == "risk":
         rc = res["rc"]; names = facts["names"]
         top = sorted(zip(names, rc), key=lambda t: -t[1])[:3]

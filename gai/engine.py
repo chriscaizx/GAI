@@ -184,4 +184,6 @@ def solve(p, s, frontier=True):
         if None in s['rf']:warns.append('Incomplete local rate series. Affected Sharpe ratios are unavailable.')
         z.update(version="1.1",strategic=strategic,goal=goal,riskCap=_class_sleeves(p)['eq_sigma'],
                  history=history(p,s,w,np.array(bm['weights'])))
+        from gai.research import explain
+        z['rationale']=explain(z)
     return z
