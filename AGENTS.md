@@ -3,3 +3,5 @@ Founder owns investment policy, eligibility, spending and release. Codex owns co
 Never send credentials, account records or restricted market data to models. Never commit private caches. Separate simulated, replayed and licensed sources. Compute weights and enforce constraints in Python. No public deployment, remote creation or push without approval.
 
 1.1 retains 84369f4 as baseline. Separate monthly estimation, simulation, and prior-only testing. Record daily cutoff, stale state and benchmark basis. Preserve local-only market mode, explicit licensed persistence and synthetic replay evidence. No current macro backfill.
+
+Release gate for 1.1: verify all date windows, Max chart vertices, rate gaps, private isolation and restored study versions. Keep screenshots synthetic. Run clean archive extraction and Git fsck after the last commit.

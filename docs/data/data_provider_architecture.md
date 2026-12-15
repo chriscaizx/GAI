@@ -43,3 +43,8 @@ Treating trading currency as economic exposure is a common error:
 ## Operational Notes
 - Cache improves latency but can mask upstream revisions; refresh deliberately.
 - Record non-sensitive provenance only. The snapshot retains observation dates and source tags. Exact FX fixing dates require a separate authorized audit.
+
+## 1.1 daily flow
+run.py removes the credential from inherited environment and passes it only to the local private refresher. Startup, UTC date change checked every 15 minutes, or JSON POST /api/refresh share one writer. One-minute cooldown, six refresh attempts per process per UTC day, scheduled retries up to three attempts. Restart resets counters. Fetch funds and domestic series separately, FX by currency. Start ten days before the oldest column tail per batch when available. Public macro series are fetched separately and can be revised. Overlap rebasing uses per-column medians and rejects inconsistent scales. Upstream revisions beyond overlap may require authorized cold reload.
+
+Each month takes the last available observation within five days, without future observations. Failed core refresh retains prior state with a warning. Optional sources can be missing or retained with earlier dates. Licensed SQLite archives store versioned daily books transactionally with digest validation. Daily.restore(country, updated) recreates a case under the same code. Saved study output is frozen independently. Without storage permission only in-memory market data survives during the process. The fixture is deterministic, synthetic and separate.

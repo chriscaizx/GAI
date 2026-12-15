@@ -30,11 +30,11 @@ Each role uses its own prompt in prompts/, a separate DeepSeek call for opt-in s
 flowchart TD
  A[Profile] -->|validate request| B{Source choice}
  B -->|Demo| C[Fixed synthetic factors]
- B -->|Authorized market| D[iFinD month ends and ECB FX]
+ B -->|Authorized market| D[Daily iFinD and ECB FX to month ends]
  D -->|gap| X[Stop with reason]
  C --> E[Validate dated base returns and hash]
  D --> E
- E --> F[Compute allocation, analytics and limits]
+ E --> F[Estimate 36 months, solve policy and replay history]
  F -->|invalid| X
  F -->|preview accepted by user| G[Freeze result and save run]
  G --> H[Market then strategy then isolated risk then report]
@@ -49,7 +49,7 @@ flowchart TD
 ```
 
 ## Controller and contracts
-A single FastAPI process serves the compiled UI and handles POST /api/preview and /api/runs. Both accept country US/CN/GB, capital in local units, target as a decimal, risk tier, classes, excluded equity IDs in exclude, mode demo/market and ai boolean. Preview is stateless. Run creation recomputes the case and checkpoints before background execution. GET /api/market returns the recent vector and metadata. GET /api/runs lists local history. GET /api/runs/{id} returns status, events, reports, frozen analysis z and error. POST /api/runs/{id}/resume continues a paused study.
+A single FastAPI process serves the compiled UI and handles POST /api/preview and /api/runs. Both accept country US/CN/GB, capital in local units, target as a decimal, risk tier, classes, excluded equity IDs in exclude, mode demo/market and ai boolean, with method strategic/goal, estimator shrink/mean and horizon 1/3/5/10. Preview is stateless. Run creation recomputes the case and checkpoints before background execution. GET /api/market returns the four rolling returns per asset and metadata. POST /api/refresh requests a bounded private update. Dashboard previews include current-weight simulations and rolling decisions against local and global comparisons. GET /api/runs lists local history. GET /api/runs/{id} returns status, events, reports, frozen analysis z and error. POST /api/runs/{id}/resume continues a paused study.
 
 Weights pass numerical gates before AI. Fresh role contexts prevent the strategist from steering the risk verdict. Drawdown below −40% blocks, below −25% or annual volatility above 18% triggers caution, otherwise clear. These prototype thresholds and all policy changes belong to the owner. The harness checks paths and structure, limits replies to 350 output tokens, times out calls after 60 seconds and checks a 600-second run budget before attempts. Two attempts per role, global ceiling 12, effectively at most eight calls. The budget persists across resume. Role failures never override financial constraints. Hash comparison detects accidental changes and does not authenticate a malicious database.
 

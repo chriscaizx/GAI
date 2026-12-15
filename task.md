@@ -15,3 +15,4 @@ Resume from the latest committed checkpoint and inspect git status. Review docs/
 - 1.1 phase 4 · Shadow momentum lagged strategic in all three synthetic walks and increased turnover. Research only. Four live synthetic roles completed after injected pause. Removed obsolete offline evidence reference, recorded before/after.
 - 1.1 phase 5 · Profile, daily pulse, two policies, research panels and history controls integrated. TypeScript and build passed. Pending browser QA.
 - 1.1 phase 6 · 51 tests passed, manual private refresh and Chrome checks passed. See docs/evidence/review11.md. Next release gate is packaging.
+- 1.1 phase 7 · Updated delivery documentation. Preserve 1.0 separately. Package after this commit and verify from extraction. Owner identity, redistribution, remote and deployment still pending.
