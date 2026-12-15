@@ -8,7 +8,7 @@ import {
   MapPin,
   Sparkles,
 } from 'lucide-react';
-import ReactECharts from './ResponsiveChart';
+import {Pulse} from './Pulse';
 
 export type PageKey = 'Overview' | 'Build' | 'Workspace' | 'Saved' | 'Methodology';
 
@@ -323,29 +323,7 @@ function HeroArt() {
   );
 }
 
-export function Overview({ market, go }: { market: OverviewMarket | null; go: (p: PageKey) => void }) {
-  const rows = useMemo(() => {
-    const recent = market?.recent;
-    if (!Array.isArray(recent) || recent.length !== 14) return [];
-    return recent.map((v, i) => ({ id: IDS[i], name: (market?.meta as any)?.names?.[i]||NAMES[i], value: Number(v) || 0 }))
-      .sort((a, b) => b.value - a.value);
-  }, [market]);
-
-  const max = rows.length ? Math.max(...rows.map(r => Math.abs(r.value)), .001) : 1;
-  const leader = rows[0];
-  const laggard = rows[rows.length - 1];
-  const pct = (n: number) => `${n >= 0 ? '+' : ''}${(n * 100).toFixed(1)}%`;
-  const option = rows.length ? {
-    grid: { left: 8, right: 58, top: 18, bottom: 8, containLabel: true },
-    xAxis: { type: 'value', show: false, min: -max, max: max },
-    yAxis: { type: 'category', inverse: true, data: rows.map(r => r.name), axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#dce8ea', width: 105, overflow: 'truncate' } },
-    tooltip: { confine:true, valueFormatter: (v: number) => pct(v), backgroundColor: '#102d3c', borderWidth: 0, textStyle: { color: '#fff' } },
-    series: [{
-      type: 'bar', data: rows.map(r => ({ value: r.value, itemStyle: { color: r.value >= 0 ? '#43a89d' : '#c96853', borderRadius: 4 } })),
-      barWidth: 9, label: { show: true, position: 'right', formatter: (p: { value: number }) => pct(p.value), color: '#eef6f6', fontWeight: 700 }
-    }]
-  } : null;
-
+export function Overview({market,go,refresh,busy,marketError}:any) {
   return (
     <div className="frx-page">
       <style>{`
@@ -376,76 +354,8 @@ export function Overview({ market, go }: { market: OverviewMarket | null; go: (p
         </div>
       </section>
 
-      <section className="frx-section">
-        <div className="frx-section-head">
-          <div>
-            <h2>Market pulse</h2>
-            <div className="frx-status">
-              {market ? <><CheckCircle2 size={16} /> {market.meta?.mode==='demo'?'Synthetic snapshot':'Private market snapshot'} · {market.meta?.mode || 'demo'} · {market.meta?.asof || 'date unavailable'}</> : <><Loader2 className="frx-spin" size={16} /> Waiting for local market data</>}
-            </div>
-          </div>
-          {market?.meta?.source && <span className="muted">Source: {market.meta.mode==='demo'?'Synthetic simulation':market.meta.source}</span>}
-        </div>
-
-        {!market && (
-          <div className="error"><CircleAlert size={18} /><div><strong>Market data unavailable.</strong><div className="muted">Loading or offline. No prices, performance, or source status are fabricated.</div></div></div>
-        )}
-
-        {market && !rows.length && (
-          <div className="notice"><Activity size={18} /><div>The connected snapshot does not include a complete 14-asset recent-month return vector.</div></div>
-        )}
-
-        {market && rows.length > 0 && (
-          <div className="frx-pulse">
-            <div className="frx-chart-card">
-              <h3>Recent month performance</h3>
-              <p>Ranked simple returns in {market.meta?.currency || 'base currency'}; zero line centered on observed range.</p>
-              <ReactECharts key={market.meta?.hash || 'pulse'} option={option} opts={{ renderer: 'svg' }} style={{ height: 342 }} className="frx-chart" />
-            </div>
-
-            <div className="panel">
-              <span className="label">Ranked asset moves</span>
-              <div className="frx-ranklist">
-                {rows.slice(0, 8).map((r, i) => (
-                  <div className="frx-rank" key={r.id}>
-                    <span className="frx-num">{i + 1}</span>
-                    <span className="frx-name">{r.name}</span>
-                    <span className={r.value >= 0 ? 'frx-pos' : 'frx-neg'}>{pct(r.value)}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-      </section>
-
-      <section className="grid2 frx-section">
-        <div className="panel">
-          <span className="label">Macro context</span>
-          {market?.macro?.length ? (
-            <div className="frx-macro">{market.macro.map((m, i) => <div key={i}>{m}</div>)}</div>
-          ) : (
-            <p className="muted">Macro indicators are omitted in offline simulations.</p>
-          )}
-          {market?.meta?.notes?.map((n, i) => <p className="muted" key={`n${i}`}>{n}</p>)}
-        </div>
-        <div className="panel">
-          <span className="label">Desk insight</span>
-          {leader && laggard ? (
-            <div className="frx-insight">
-              <MapPin size={19} color="#007e73" />
-              <div>
-                <strong>{leader.name} leads the latest month at {pct(leader.value)}.</strong>
-                <span className="muted">{laggard.name} trails at {pct(laggard.value)}. Use this as a starting point for diversification review, not as a return forecast.</span>
-              </div>
-            </div>
-          ) : <p className="muted">Insight will appear once recent returns are available.</p>}
-          <div className="row" style={{ marginTop: 18 }}>
-            <button className="btn" onClick={() => go('Methodology')}>Review methodology</button>
-            <button className="secondary" onClick={() => go('Saved')}>View saved work</button>
-          </div>
-        </div>
-      </section>
+      {marketError && <p className="error">{marketError}</p>}
+      {market ? <><p className="frx-status">{market.meta.mode==='demo'?'Synthetic snapshot':'Private market snapshot'} · {market.meta.currency} · {market.meta.observation}</p><Pulse market={market} busy={busy} refresh={refresh}/></> : !marketError && <p>Loading market data…</p>}
     </div>
-  );
+  )
 }

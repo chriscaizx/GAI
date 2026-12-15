@@ -1,0 +1,11 @@
+{
+  "job": "ui11insights",
+  "worker": "doubao",
+  "start": "2026-12-15 13:53:09.854611+00:00",
+  "exit": 0,
+  "model": "doubao-seed-evolving-latest-version",
+  "status": "completed",
+  "tokens": 2066,
+  "sha256": "e94dc7afb884bfa1748a5b5f7c4bbec99389f368747387225acb66dfb0d0496a",
+  "end": "2026-12-15 13:53:38.864115+00:00"
+}

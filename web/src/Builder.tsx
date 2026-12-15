@@ -1,3 +1,4 @@
+import {PolicyFields} from './PolicyFields';
 import React, { useMemo, useState } from 'react';
 import { AlertTriangle, Check, ChevronDown, ChevronUp, Loader2, Lock, Sparkles } from 'lucide-react';
 import ReactECharts from './ResponsiveChart';
@@ -11,15 +12,15 @@ const IDS = ['US','CN','GB','EU','JP','DM','EM','UST','GOV','IG','GOLD','CMD','R
 const NAMES = REGIONS.map(x=>x[1]).concat(['US Treasuries','Non-US Government','Global Investment Grade','Gold','Broad Commodities','Global REITs','Local Cash']);
 const RISKS = ['Conservative','Moderate','Aggressive'];
 
-type P = { country:'US'|'CN'|'GB'; capital:number; target:number; risk:string; classes:string[]; exclude:string[]; mode:'demo'|'market'; ai:boolean };
-type Props = { p:P; setP:(q:P)=>void; go:(s:string)=>void; preview:any; error:string; busy:boolean };
+type P = { horizon:number; method:string; estimator:string; country:'US'|'CN'|'GB'; capital:number; target:number; risk:string; classes:string[]; exclude:string[]; mode:'demo'|'market'; ai:boolean };
+type Props = { p:P; setP:(q:P)=>void; go:(s:string)=>void; preview:any; error:string; busy:boolean; registry:any[] };
 
-export function Builder({p,setP,go,preview,error,busy}:Props){
+export function Builder({p,setP,go,preview,error,busy,registry}:Props){
   const [open,setOpen]=useState(false);
   const z = preview || null;
   const weights:number[] = z?.result?.weights || Array(14).fill(0);
   const estimate = z?.result?.ret ?? null;
-  const valid = p.capital>0 && p.target>=0 && p.target<=1 && p.classes.length>0;
+  const valid = p.capital>=.01 && p.capital<=1e10 && Math.abs(p.capital*100-Math.round(p.capital*100))<=1e-6 && p.target>=0 && p.target<=1 && p.classes.length>0;
   const toggle=(a:string[],v:string)=>a.includes(v)?a.filter(x=>x!==v):a.concat(v);
   const pct=(x:number)=>`${(x*100).toFixed(1)}%`;
   const money=(x:number)=>new Intl.NumberFormat('en-US',{style:'currency',currency:z?.meta?.currency||'USD',maximumFractionDigits:0}).format(x||0);
@@ -57,7 +58,7 @@ export function Builder({p,setP,go,preview,error,busy}:Props){
     `}</style>
     <header className="bd-head">
       <h1>Institutional Portfolio Builder</h1>
-      <p>Five-year strategic allocation · reporting currency basis · distribution channels are not independently verified.</p>
+      <p>Strategic and goal-aware allocation · reporting currency basis · distribution channels are not independently verified.</p>
     </header>
 
     <div className="bd-layout">
@@ -77,10 +78,10 @@ export function Builder({p,setP,go,preview,error,busy}:Props){
               </div>
             </label>
             <label className="label">Principal amount
-              <input className="bd-input" type="number" min={1} step={1000} value={p.capital} onChange={e=>setP({...p,capital:Number(e.target.value)})}/>
+              <input className="bd-input" type="number" min={0.01} max={1e10} step={0.01} value={p.capital} onChange={e=>setP({...p,capital:Number(e.target.value)})}/>
             </label>
             <label className="label">Target annual return (%)
-              <input className="bd-input" type="number" min={0} max={100} step={0.1} value={+(p.target*100).toFixed(2)} onChange={e=>setP({...p,target:Number(e.target.value)/100})}/>
+              <input className="bd-input" type="number" min={0} max={100} step={0.01} value={+(p.target*100).toFixed(2)} onChange={e=>setP({...p,target:Number(e.target.value)/100})}/>
             </label>
           </div>
           <label className={'bd-check '+(p.mode!=='demo'?'bd-disabled':'')} style={{marginTop:12}}>
@@ -90,7 +91,7 @@ export function Builder({p,setP,go,preview,error,busy}:Props){
         </section>
 
         <section className="panel" style={{marginBottom:18}}>
-          <h2 className="bd-section-title">Risk policy <span className="muted" style={{fontWeight:500}}>choose one</span></h2>
+          <PolicyFields p={p} setP={setP}/><h2 className="bd-section-title">Risk policy <span className="muted" style={{fontWeight:500}}>choose one</span></h2>
           <div className="bd-riskgrid" role="radiogroup">
             {RISKS.map(r=><button key={r} type="button" className="bd-risk" aria-pressed={p.risk===r} onClick={()=>setP({...p,risk:r})}>
               <b>{r}</b><small>{r==='Conservative'?'Capital stability and lower drawdown':r==='Moderate'?'Balanced return and drawdown budget':'Higher equity and volatility budget'}</small>
@@ -101,20 +102,20 @@ export function Builder({p,setP,go,preview,error,busy}:Props){
         <section className="panel" style={{marginBottom:18}}>
           <h2 className="bd-section-title">Asset-class limits</h2>
           <div className="bd-classgrid">
-            {CLASSES.map(c=><label key={c} className="bd-check"><input type="checkbox" checked={p.classes.includes(c)} onChange={()=>setP({...p,classes:toggle(p.classes,c)})}/><span>{c}{c==='Commodities'&&<small className="muted"> · off by default</small>}</span></label>)}
+            {CLASSES.map(c=><label key={c} className="bd-check"><input type="checkbox" checked={p.classes.includes(c)} onChange={()=>setP({...p,classes:toggle(p.classes,c)})}/><span>{{Government:'Government bonds',Credit:'Corporate bonds'}[c]||c}{c==='Commodities'&&<small className="muted"> · off by default</small>}</span></label>)}
           </div>
           <button type="button" className="bd-exhead" style={{marginTop:14}} aria-expanded={open} onClick={()=>setOpen(!open)}>
-            Equity regional exclusions {open?<ChevronUp size={17}/>:<ChevronDown size={17}/>}
+            Advanced · included equity markets {open?<ChevronUp size={17}/>:<ChevronDown size={17}/>}
           </button>
           {open && <div className="bd-exbody">
-            {REGIONS.map(([id,n])=><label key={id} className="bd-check"><input type="checkbox" checked={!p.exclude.includes(id)} onChange={()=>setP({...p,exclude:toggle(p.exclude,id)})}/><span>{n} <small className="muted">({id})</small></span></label>)}
+            {registry.filter(x=>x.assetClass==="Equity").map(({id,name:n})=><label key={id} className="bd-check"><input type="checkbox" checked={!p.exclude.includes(id)} onChange={()=>setP({...p,exclude:toggle(p.exclude,id)})}/><span>{n} <small className="muted">({id})</small></span></label>)}
           </div>}
         </section>
         {error && <div className="error" role="alert"><AlertTriangle size={16}/>{error}</div>}
       </main>
 
       <aside className="panel bd-preview" aria-live="polite">
-        <h2 className="bd-section-title">Live preview {busy&&<Loader2 className="muted" size={16}/>}</h2>
+        <h2 className="bd-section-title">Calculated preview {busy&&<Loader2 className="muted" size={16}/>}</h2>
         {!z ? <div className="notice">Enter a valid profile to generate a constrained preview.</div> : <>
           <div className="bd-kpis">
             <div className="bd-kpi"><span>Estimate</span><b className={estimate!=null&&Math.abs(estimate-p.target)<=.01?'bd-targetok':'bd-targetbad'}>{pct(estimate||0)}</b></div>
@@ -131,7 +132,7 @@ export function Builder({p,setP,go,preview,error,busy}:Props){
           <button type="button" className="btn" style={{width:'100%',marginTop:12}} disabled={!valid||busy} onClick={()=>valid&&go('Workspace')}>
             {busy?<Loader2 size={16}/>:<Check size={16}/>} Review run in Workspace
           </button>
-          <p className="bd-foot">Base is reporting only. Market imports require a verified approved local source; horizon is five years and estimates are not guarantees.</p>
+          <p className="bd-foot">Base is reporting only. Market imports require a verified approved local source; estimates are not guarantees.</p>
         </>}
       </aside>
     </div>

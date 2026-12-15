@@ -1,3 +1,5 @@
+import {useMarket} from './useMarket';
+import {Insights} from './Insights';
 import replay from '../../docs/evidence/published-replay.json';
 import './desk.css';
 import {Strip} from './Strip';
@@ -8,16 +10,26 @@ import {Builder} from './Builder';
 import {Charts} from './Charts';
 
 const defaultP: any = {
-  country: 'US', capital: 100000, target: 0.08, risk: 'Moderate',
+  country: 'US', capital: 100000, target: 0.08, risk: 'Conservative', horizon:5, method:'strategic', estimator:'shrink',
   classes: ['Equity','Government','Credit','Gold','REITs','Cash'],
   exclude: [], mode: 'demo', ai: false,
 };
 
-function App() {
+function App({config}:{config:any}) {
   const [page, setPage] = useState<any>('Overview');
-  const [p, setP] = useState<any>(defaultP);
+  const [p, setP] = useState<any>({...defaultP,mode:config.mode});
   const [z, setZ] = useState<any>(null);
-  const [market, setMarket] = useState<any>(null);
+  const [generation,setGeneration]=useState(0)
+  const {market,marketError,busy:refreshing,refresh,version}=useMarket(p.country,p.mode,generation);
+  const [changed,setChanged]=useState(false)
+  useEffect(()=>{
+    if(p.mode!=='market'||!version)return
+    const id=setInterval(async()=>{try{
+      const data=await (await fetch('/api/config')).json()
+      if(data.versions?.[p.country]!==version)setGeneration(g=>g+1)
+    }catch{}},60000)
+    return ()=>clearInterval(id)
+  },[p.country,p.mode,version])
   const [error, setError] = useState<string>('');
   const [busy, setBusy] = useState<boolean>(false);
   const [tab, setTab] = useState<any>('Summary');
@@ -34,7 +46,7 @@ function App() {
   const pollTokenRef = useRef<number>(0);
   const mountedRef = useRef<boolean>(true);
 
-  const marketVersion=useRef(0), opening=useRef(false);
+  const opening=useRef(false);
   React.useLayoutEffect(()=>{window.scrollTo(0,0)},[page]);
   const go = useCallback((pg: string) => setPage(pg), []);
 
@@ -52,16 +64,6 @@ function App() {
     previewRef.current += 1;
     if (abortRef.current) { abortRef.current.abort(); abortRef.current = null; }
     if (timerRef.current) { clearTimeout(timerRef.current); timerRef.current = null; }
-  }, []);
-
-  const loadMarket = useCallback(async (country: string, mode: string) => {
-    const ver=++marketVersion.current;setMarket(null);
-    try {
-      const r = await fetch(`/api/market?country=${country}&mode=${mode}`);
-      if (!r.ok) throw new Error(`market ${r.status}`);
-      const data = await r.json();
-      if (mountedRef.current && ver===marketVersion.current) setMarket(data);
-    } catch (e: any) { if (mountedRef.current) setError(String(e.message || e)); }
   }, []);
 
   const runPreview = useCallback(async (pp: any) => {
@@ -89,8 +91,8 @@ function App() {
   }, [cancelPreview]);
 
   useEffect(() => {
-    loadMarket(p.country, p.mode || 'demo');
-  }, [p.country, p.mode, loadMarket]);
+    setChanged(Boolean(version && z && z.meta.hash!==version))
+  }, [version,z]);
 
   useEffect(() => {
     if(opening.current){opening.current=false;return;}
@@ -103,7 +105,7 @@ function App() {
     cancelPreview();
     cancelPoll();
     setZ(null); setReports({}); setEvents([]); setStatus(''); setProgress('');
-    setCurrent(null); setError('');
+    setCurrent(null); setError(''); setBusy(true);
     setP((prev: any) => ({...prev, ...patch}));
   };
 
@@ -126,7 +128,7 @@ function App() {
         const run = await r.json();
         if (token !== pollTokenRef.current || !mountedRef.current) return;
         setCurrent(run); setStatus(run.status); setEvents(run.events || []);
-        setReports(run.reports || {}); if (run.z) {setZ(run.z); if(JSON.stringify(run.z.p)!==JSON.stringify(p)){opening.current=true;setP({...run.z.p})}}
+        setReports(run.reports || {}); if (run.z) {setZ(run.z); if(JSON.stringify(run.z.p)!==JSON.stringify(p)){opening.current=true;setP({...defaultP,...run.z.p})}}
         if (run.error) setError(run.error);
         if (run.status === 'RUNNING') {
           pollRef.current = setTimeout(tick, 1200);
@@ -148,7 +150,7 @@ function App() {
     setBusy(true); setError(''); setReports({}); setEvents([]); setProgress('starting');
     try {
       const r = await fetch('/api/runs', {
-        method: 'POST', headers: {'Content-Type': 'application/json'},
+        method: 'POST', headers: {'Content-Type': 'application/json','X-Snapshot':z.meta.hash},
         body: JSON.stringify(p),
       });
       if(!r.ok){const b=await r.json();throw new Error(typeof b.detail==='string'? b.detail:'Check your inputs and data availability.')}
@@ -158,7 +160,7 @@ function App() {
       setReports(run.reports || {}); setProgress('running');
       setPage('Workspace'); setTab('Research');
       poll(run.id);
-    } catch (e: any) { if (mountedRef.current) { setError(String(e.message || e)); setBusy(false); } }
+    } catch (e: any) { if (mountedRef.current && ticket===pollTokenRef.current) { setError(String(e.message || e)); setBusy(false); } }
   };
 
   const resume = async () => {
@@ -190,12 +192,13 @@ function App() {
   };
 
   const validZ = !!(z && z.result && typeof z.result.ret === 'number');
-  const researchDisabled = busy || !validZ;
+  const privatePreview=p.mode==='market'&&!config.savePrivate
+  const researchDisabled = busy || !validZ || changed || privatePreview || refreshing;
 
-  const renderOverview = () => (<Overview market={market} go={go} />);
+  const renderOverview = () => (<Overview market={market} go={go} refresh={refresh} busy={refreshing} marketError={marketError} />);
 
   const renderBuilder = () => (
-    <Builder p={p} setP={onEdit} go={go} preview={z} error={error} busy={busy} />
+    <Builder registry={config.registry} p={p} setP={onEdit} go={go} preview={z} error={error} busy={busy} />
   );
 
   const renderWorkspace = () => {
@@ -213,10 +216,14 @@ function App() {
             <button className="btn secondary" onClick={() => window.print()}>Print</button>
           </div>
         </div>
+        {changed&&<div className="notice">Earlier snapshot · preserved for review. <button onClick={()=>onEdit({})}>Recalculate latest</button></div>}
+        {privatePreview&&<p className="notice">Private preview · local analysis only. Saving requires data rights. No market data is sent to AI.</p>}
         {status && <div className="muted">Status: {status} {progress && `· ${progress}`}</div>}
         {!validZ && <div className="notice">Preview pending or invalid. Edit inputs to refresh.</div>}
         {res && <><div className="muted">{z.p.risk} · {z.meta.currency} · {z.meta.mode==='demo'?'Synthetic demo':'Private market study'} · {z.meta.asof} · {status||'Preview · not yet reviewed'}</div>
-        <Strip z={z}/><details><summary>Data sources &amp; limitations</summary>{z.meta.mode==='demo'?'Synthetic simulation':z.meta.source} — {z.meta.notes.join(' · ')}
+        <Strip z={z}/>
+        {z.version&&<p className="muted">{z.p.method==='goal'?'Goal-aware':'Strategic'} · {z.p.horizon===10?'10+':z.p.horizon} years · {z.p.estimator==='shrink'?'Median shrinkage':'Historical mean'} · 36 months · annual volatility cap {(z.riskCap*100).toFixed(0)}% · month-end drawdown</p>}
+        <details><summary>Data sources &amp; limitations</summary>{z.meta.mode==='demo'?'Synthetic simulation':z.meta.source} — {z.meta.notes.join(' · ')}
         <p>Research proxies only. Access and hedging unverified. Regional exclusions apply to equity sleeves only. Real estate can overlap with equities, and commodities with gold.</p>
         {z.meta.sources?.map((a:any,i:number)=><div key={i}>{z.meta.names[i]} · {a.code} · {a.basis} · {a.timestamp}</div>)}</details></>}
         {tab==='Research' && warnings.length > 0 && (
@@ -229,9 +236,10 @@ function App() {
           ))}
         </div>
         {tab !== 'Research' && z && <Charts z={z} tab={tab} />}
+        {z && (tab==='Summary'||tab==='Research') && <Insights z={z}/>}
         {tab === 'Research' && (
           <div>
-            {!current && <p>Generate research to run market, strategy, risk and report checks. {p.ai?'DeepSeek · synthetic study only':'Offline · deterministic local reports'}</p>}
+            {!current && !privatePreview && <p>Generate research to run market, strategy, risk and report checks. {p.ai?'DeepSeek · synthetic study only':'Offline · deterministic local reports'}</p>}
             {status && status !== 'COMPLETED' && status !== 'EXHAUSTED' && (
               <div className="row">
                 <div className="muted">Progress: {status}</div>
@@ -242,8 +250,8 @@ function App() {
             {current && <div className="muted">{current.status==='COMPLETED' ? 'Automated checks complete · owner review required' : 'Report withheld until checks pass'}</div>}
             {events.length > 0 && (
               <div className="panel">
-                <div className="muted">Events</div>
-                {events.map((ev, i) => <div key={i} className="muted">· {ev.startsWith('snapshot ') ? 'Data snapshot recorded' : ev}</div>)}
+                <details><summary>Events and audit</summary>
+                {events.map((ev, i) => <div key={i} className="muted">· {ev.startsWith('snapshot ') ? 'Data snapshot recorded' : ev}</div>)}</details>
               </div>
             )}
             {Object.keys(reports).length > 0 && (
@@ -300,8 +308,9 @@ function App() {
       </details>
       <p>Educational portfolio construction using deterministic demo data or verified market data when available.</p>
       <p>Optimisation selects the portfolio with <strong>minimum squared distance to the strategic anchor</strong> subject to annual volatility ceilings of <strong>8% / 14% / 22%</strong>.</p>
-      <p>Covariance estimated with <strong>Ledoit-Wolf shrinkage</strong>. Expected returns use an <strong>arithmetic estimate</strong> of monthly returns multiplied by 12 (not CAGR). Portfolios are <strong>monthly rebalanced</strong> and evaluated in-sample.</p>
-      <p>API rates use decimals. The benchmark holds 60% global equities and 40% government bonds. Sharpe uses excess returns over local cash. KPIs include annualised return, volatility, max drawdown, Sharpe.</p>
+      <p>Covariance estimated with <strong>Ledoit-Wolf shrinkage</strong>. Estimates use the last 36 completed months. Annual arithmetic means are optionally shrunk halfway to the non-cash median and bounded between −20% and +25%. Cash is separate. The goal-aware variant penalises squared shortfalls without relaxing limits. A short horizon triggers a suitability review.</p>
+      <p>Current-weight simulation applies the selected weights retrospectively. Walk-forward recomputes weights monthly from the prior 36 returns. Both exclude fees and taxes. Month-end drawdown misses intramonth losses. Benchmarks follow the investor base plus global 60/40. The synthetic study spans 2013–2025 and uses simulated domestic proxies. The recorded example below is archived v1.0.</p><p></p>
+      <p>API rates use decimals. The benchmark holds 60% global equities and 40% government bonds. Sharpe uses excess over simulated cash or a lagged local rate reference. Calmar divides CAGR by absolute maximum drawdown. Missing inputs remain unavailable. KPIs include annualised return, volatility, max drawdown, Sharpe.</p>
       <p>DeepSeek can review synthetic data only. Agents select evidence and pass research notes to one another. The controller renders verified facts and withholds free-form drafts. Offline runs use deterministic rules. Completion carries no human approval.</p>
     </div>
   );
@@ -329,5 +338,8 @@ function App() {
 }
 
 const el = document.getElementById('root');
-if (el) createRoot(el).render(<React.StrictMode><App /></React.StrictMode>);
+if(el){
+ const root=createRoot(el)
+ fetch('/api/config').then(r=>{if(!r.ok)throw Error();return r.json()}).then(config=>root.render(<App config={config}/>)).catch(()=>root.render(<p role="alert">Service unavailable. Check the local server and reload.</p>))
+}
 export default App;

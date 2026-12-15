@@ -1,0 +1,11 @@
+{
+  "job": "ui11market",
+  "worker": "doubao",
+  "start": "2026-12-15 13:51:22.947831+00:00",
+  "exit": 0,
+  "model": "doubao-seed-evolving-latest-version",
+  "status": "completed",
+  "tokens": 2486,
+  "sha256": "28eeb2ad828aa3482a4a5eedd184b636a8ec53e4c29c4ebedefc76dd5e7c17ff",
+  "end": "2026-12-15 13:52:01.219476+00:00"
+}
