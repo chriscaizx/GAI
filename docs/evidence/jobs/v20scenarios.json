@@ -1,0 +1,11 @@
+{
+  "job": "v20scenarios",
+  "worker": "deepseek",
+  "start": "2026-12-15 16:03:43.613348+00:00",
+  "exit": 0,
+  "model": "deepseek-v4-1-flash-261017",
+  "status": "completed",
+  "tokens": 751,
+  "sha256": "49bc5b7d90ec527dc7f4e83eeff3c6cc0be845cfe8dd61f5d9a80d72068f8702",
+  "end": "2026-12-15 16:03:48.236994+00:00"
+}

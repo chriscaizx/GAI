@@ -20,3 +20,4 @@ Resume from the latest committed checkpoint and inspect git status. Review docs/
 - 2.0 phase 1 · Strict role contracts, independent skills, native Ark adapter, repair graph and atomic store. Employee drafts corrected for CLI, skipped stages and invalidation.
 - 2.0 phase 2 · Native lookup probe returned a function call. All ten public series passed the date/schema pilot. Restricted inputs stay local.
 - 2.0 phase 3 · Research artifacts precede optimization. Five skill scopes, native requests in parallel, sequential macro reconciliation, owner-routed invalidation and isolated veto. Pending live acceptance.
+- 2.0 phase 4 · Three bases tested at 1y and 5y. Added risk headroom for cent rounding, separately verify implemented cap. Eight rating and scenario tests passed.

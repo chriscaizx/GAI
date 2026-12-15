@@ -1,0 +1,11 @@
+{
+  "job": "v20balancefix",
+  "worker": "deepseek",
+  "start": "2026-12-15 16:06:03.679479+00:00",
+  "exit": 0,
+  "model": "deepseek-v4-1-flash-261017",
+  "status": "completed",
+  "tokens": 510,
+  "sha256": "19af2e12e6a6153e24e2bda2e3b725a8ce48ef4f6b0e6fb343da9f600ef3cf04",
+  "end": "2026-12-15 16:06:06.538534+00:00"
+}
