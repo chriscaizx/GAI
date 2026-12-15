@@ -10,12 +10,13 @@ import {
 } from 'lucide-react';
 import {Pulse} from './Pulse';
 
-export type PageKey = 'Overview' | 'Build' | 'Workspace' | 'Saved' | 'Methodology';
+export type PageKey = 'Desk' | 'Overview' | 'Build' | 'Workspace' | 'Saved' | 'Methodology';
 
 type NavItem = { key: PageKey; label: string };
 const NAV: NavItem[] = [
   { key: 'Overview', label: 'Overview' },
   { key: 'Build', label: 'Build' },
+  { key:'Desk', label:'AI Desk' },
   { key: 'Workspace', label: 'Workspace' },
   { key: 'Saved', label: 'Saved' },
   { key: 'Methodology', label: 'Methodology' },
@@ -200,7 +201,7 @@ td{padding:12px;border-bottom:1px solid #edf2f3;vertical-align:top}
   .desktop-nav,.topbar .local-pill{display:none}
   .mobile-nav{
     display:grid;
-    grid-template-columns:repeat(5,1fr);
+    grid-template-columns:repeat(3,1fr);
     gap:4px;
     padding:8px 10px;
     background:#fff;
@@ -255,7 +256,7 @@ export function Frame({ page, go, children }: { page: PageKey; go: (p: PageKey) 
             <GaiMark />
             <span>
               <span className="brand-name">Global Allocation AI</span>
-              <span className="brand-sub">Local research desk</span>
+              <span className="brand-sub">Research desk · 2.0</span>
             </span>
           </button>
           <nav className="desktop-nav" aria-label="Primary">

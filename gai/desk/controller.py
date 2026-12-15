@@ -19,7 +19,12 @@ def deliver(r):
     if r['snapshot']!=fresh(r['profile'])['hash']:raise ValueError('New snapshot. Restart.')
     if digest(a['portfolio'])!=r['tools'][-1]['digest']:raise ValueError('Candidate changed')
     if not all(a['portfolio']['checks'].values()):raise ValueError('Financial gate')
-    return {k:a[k] for k in STAGES}
+    from .finance import confidence
+    from datetime import timedelta
+    result={k:a[k] for k in STAGES}
+    result['ratings']=[dict(v,confidence=confidence(v),approved=True,asof=r['created'][:10],
+                       expiry=(now().date()+timedelta(days=30)).isoformat()) for v in a['assets']['views']]
+    return result
 
 class Service:
     def __init__(self,store=None,model=None):

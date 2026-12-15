@@ -2,6 +2,7 @@
 import hashlib, json, threading, os, re, time
 from datetime import datetime, timezone, timedelta
 from concurrent.futures import ThreadPoolExecutor
+from pydantic import ValidationError
 from .roles import ROOT,system,SCHEMA,ROLES,Book
 from .contracts import View
 from .graph import packet
@@ -103,6 +104,13 @@ class Session:
             payload['scope']='Licensed portfolio details withheld. Audit public research, proposed directions and mandate only. Local gates exclusively handle private financial risks.' if p['mode']=='market' else 'Simulated risk panel, no claim of current performance.'
             if p['mode']=='demo':payload['simulation']=a['portfolio']['audit']
         if self.r['repairs']:payload['repair']=self.r['repairs'][-1]
+        payload['format']='Replace field types with content. Only keys in requiredFields, no extra keys. Enum arrays mean choose ONE literal. Evidence must always be a list of exact indicator IDs, not a single string. Use 3-350 chars per text field.'
+        if stage=='plan':
+            payload['format']='Exactly {"focus":"brief mandate","macro":"assign a macro question","assets":"assign an asset question"}. Three strings only, no additional keys.'
+        if stage=='assets':
+            payload['format']+=' One object per coverage key in views. asset is the exact key. evidence is list of codes. score is an integer. Use 3 to 9 words per string except asset and evidence.'
+        if stage=='committee':payload['format']+=' scores is an object mapping every coverage key to the integer proposed in views. If inconsistent request REVISE.'
+        if stage in ('committee','risk'):payload['format']+=' owner is always one of macro, assets, strategist even on PASS. repair string "none" for PASS.'
         for attempt in range(2):
             try:
                 x=validate(stage,self.ask(stage,payload),{v['id'] for v in facts},self.keys)
@@ -111,8 +119,11 @@ class Session:
                         raise ValueError('PASS must confirm proposed scores and cycle exactly. Otherwise REVISE.')
                 return x
             except (RuntimeError,ValueError) as err:
-                if attempt:raise RuntimeError('Handoff failed at '+stage+' · review or resume') from None
+
                 reason=str(err)[:155] if type(err)==ValueError else 'Model or schema failure. Return complete JSON.'
+                if isinstance(err,ValidationError):
+                    reason=str([(e['loc'],e['type']) for e in err.errors()[:4]])[:190]
+                if attempt:raise RuntimeError('Handoff '+stage+' · '+reason) from None
                 payload['correction']=reason
                 self.event('Retry · '+reason)
     def call(self,stage):

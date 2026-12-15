@@ -1,0 +1,11 @@
+{
+  "job": "ui20flow",
+  "worker": "doubao",
+  "start": "2026-12-15 16:04:59.596277+00:00",
+  "exit": 0,
+  "model": "doubao-seed-evolving-latest-version",
+  "status": "completed",
+  "tokens": 2589,
+  "sha256": "e7fa574dcc39a48d43a11aa809f308b266120cba11e6c81964a9bcc3c8e82f17",
+  "end": "2026-12-15 16:05:37.574285+00:00"
+}

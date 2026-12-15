@@ -215,7 +215,7 @@ def api_market(country: COUNTRY, mode: MODE) -> dict[str, Any]:
 
 @app.get('/api/config')
 def config():
-    return dict(mode='market' if daily.token else 'demo',
+    return dict(research=bool(os.getenv("GAI_DEEPSEEK_EP")),mode='market' if daily.token else 'demo',
                 registry=registry('US','demo'),savePrivate=os.getenv('GAI_SAVE_DERIVED')=='1',
                 versions={k:v[0]['hash'] for k,v in daily.cases.items()})
 
@@ -223,6 +223,9 @@ def config():
 def refresh():
     daily.refresh()
     return config()
+
+from gai.desk.routes import router as research_router
+app.include_router(research_router)
 
 # ---------- Static frontend (served AFTER routes) ----------
 

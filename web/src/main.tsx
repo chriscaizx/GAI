@@ -1,3 +1,4 @@
+import {Desk} from './Desk'
 import {useMarket} from './useMarket';
 import {Insights} from './Insights';
 import replay from '../../docs/evidence/published-replay.json';
@@ -16,7 +17,7 @@ const defaultP: any = {
 };
 
 function App({config}:{config:any}) {
-  const [page, setPage] = useState<any>('Overview');
+  const [page, setPage] = useState<any>(sessionStorage.getItem('desk.page')==='Desk'?'Desk':'Overview');
   const [p, setP] = useState<any>({...defaultP,mode:config.mode});
   const [z, setZ] = useState<any>(null);
   const [generation,setGeneration]=useState(0)
@@ -48,7 +49,7 @@ function App({config}:{config:any}) {
 
   const opening=useRef(false);
   React.useLayoutEffect(()=>{window.scrollTo(0,0)},[page]);
-  const go = useCallback((pg: string) => setPage(pg), []);
+  const go = useCallback((pg: string) => {sessionStorage.setItem("desk.page",pg);setPage(pg)}, []);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -198,7 +199,7 @@ function App({config}:{config:any}) {
   const renderOverview = () => (<Overview market={market} go={go} refresh={refresh} busy={refreshing} marketError={marketError} />);
 
   const renderBuilder = () => (
-    <Builder registry={config.registry} p={p} setP={onEdit} go={go} preview={z} error={error} busy={busy} />
+    <><div className="panel"><button className="btn" onClick={()=>go('Desk')}>AI research desk →</button> <span>Use the mandate below for a new study. Preview shows quantitative baseline only.</span></div><Builder registry={config.registry} p={p} setP={onEdit} go={go} preview={z} error={error} busy={busy} /></>
   );
 
   const renderWorkspace = () => {
@@ -311,7 +312,7 @@ function App({config}:{config:any}) {
       <p>Covariance estimated with <strong>Ledoit-Wolf shrinkage</strong>. Estimates use the last 36 completed months. Annual arithmetic means are optionally shrunk halfway to the non-cash median and bounded between −20% and +25%. Cash is separate. The goal-aware variant penalises squared shortfalls without relaxing limits. A short horizon triggers a suitability review.</p>
       <p>Current-weight simulation applies the selected weights retrospectively. Walk-forward recomputes weights monthly from the prior 36 returns. Both exclude fees and taxes. Month-end drawdown misses intramonth losses. Benchmarks follow the investor base plus global 60/40. The synthetic study spans 2013–2025 and uses simulated domestic proxies. The recorded example below is archived v1.0.</p><p></p>
       <p>API rates use decimals. The benchmark holds 60% global equities and 40% government bonds. Sharpe uses excess over simulated cash or a lagged local rate reference. Calmar divides CAGR by absolute maximum drawdown. Missing inputs remain unavailable. KPIs include annualised return, volatility, max drawdown, Sharpe.</p>
-      <p>DeepSeek can review synthetic data only. Agents select evidence and pass research notes to one another. The controller renders verified facts and withholds free-form drafts. Offline runs use deterministic rules. Completion carries no human approval.</p>
+      <p>The original four-role workspace only sends synthetic studies. The AI Desk uses public indicators and local risk calculations. Agents select evidence and pass research notes to one another. The controller renders verified facts and withholds free-form drafts. Offline runs use deterministic rules. Completion carries no human approval.</p>
     </div>
   );
 
@@ -322,6 +323,7 @@ function App({config}:{config:any}) {
   const renderPage = () => {
     switch (page) {
       case 'Overview': return renderOverview();
+      case 'Desk': return <Desk p={p} go={go} available={config.research}/>
       case 'Build': return renderBuilder();
       case 'Workspace': return renderWorkspace();
       case 'Saved': return renderSaved();
