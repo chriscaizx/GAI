@@ -49,3 +49,29 @@ def test_asset_with_invalid_return_cannot_receive_trend():
     snapshot, mandate = fixture()
     snapshot['returns'][-1][IDS.index('GOLD')] = float('nan')
     assert set(market_trends(snapshot, mandate)) == {'Equity'}
+
+
+def test_delivery_keeps_trend_local_and_never_creates_a_formal_score(monkeypatch):
+    from gai.desk import controller, guard
+    from gai.desk.graph import STAGES
+
+    snapshot, profile = fixture()
+    monkeypatch.setattr(controller, 'fresh', lambda _: snapshot)
+    monkeypatch.setattr(guard, 'check_evidence', lambda *_: None)
+    monkeypatch.setattr(guard, 'check_macro', lambda *_: None)
+    keys, _ = controller.split_coverage(controller.coverage(profile))
+    portfolio = {'checks': {'budget': True, 'volatility': True}}
+    assets = {'views': [dict(asset=k, score=None, evidence=[], quality={'confidence':'Low'})
+                        for k in keys]}
+    artifacts = dict.fromkeys(STAGES, {})
+    artifacts.update(assets=assets, committee={'status':'PASS','scores':dict.fromkeys(keys)},
+                     risk={'status':'PASS'}, portfolio=portfolio)
+    run = dict(artifacts=artifacts, profile=profile, snapshot=snapshot['hash'], private=True,
+               created='2026-12-16T00:00:00Z', tools=[{'digest':controller.digest(portfolio)}])
+    verified = controller.deliver(run)
+    assert set(verified['marketTrends']) == {'Equity','Gold'}
+    assert all(r['score'] is None for r in verified['ratings'])
+    assert 'marketTrends' not in controller.deliver({**run, 'private': False})
+    artifacts['risk'] = {'status':'BLOCKED'}
+    with pytest.raises(ValueError, match='Incomplete reviews'):
+        controller.deliver(run)

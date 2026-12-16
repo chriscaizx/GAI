@@ -11,3 +11,5 @@ Kimi accepted the implementation task but the response hit its output cap. The l
 Browser checks with a synthetic rated trend and an unrated fundamental view passed at 390 and 1440 pixels. The page displays both decisions, the two returns and the source. The formal score scale stays blank for that row.
 
 A private integrated test using a synthetic investor profile reproduced a second defect. The reviewer assigned Cash Neutral without sufficient corroboration, and the whole research run paused at the assets stage after bounded retries. Unsupported numeric proposals are now withheld individually before committee review. The original proposed score and reason remain in rating quality metadata. Review still checks every narrative and cannot approve a substituted score. Five added regression cases cover valid and unsupported Neutral, out-of-scope signals and valid directional views. The total is 125 Python tests.
+
+A delivery regression verifies that the trend does not change the formal score, disappears from non-private deliveries and is never issued when risk approval is missing. The total is 126 Python tests.
