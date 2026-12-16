@@ -48,3 +48,22 @@ def check_evidence(rows, now):
             raise ValueError("retrieval stale")
         observed.add(rid)
     return observed
+
+def derived(rows):
+    q={r['id']:r for r in rows if r['status']=='observed'}
+    facts={k:('up' if v['value']>v['previous'] else 'down' if v['value']<v['previous'] else 'flat')
+           for k,v in q.items()}
+    if {'DGS10','DGS2'}<=q.keys() and q['DGS10']['date']==q['DGS2']['date']:
+        for field in ['value','previous']:
+            facts['tenMinusTwoBp_'+field]=round(100*(q['DGS10'][field]-q['DGS2'][field]),3)
+    return facts
+
+def check_macro(macro,rows):
+    import re
+    facts=derived(rows)
+    text=' '.join(macro[k] for k in ['summary','regime','drivers','countries','policy']).lower()
+    if facts.get('tenMinusTwoBp_value',-1)>0 and facts.get('tenMinusTwoBp_previous',-1)>0:
+        if re.search(r'less inverted|still inverted|remains inverted|inversion eased|inversion narrowed|inverted curve',text):
+            raise ValueError('The US ten minus two spread was positive on both dates. Describe flattening or steepening only.')
+    if facts.get('UNRATE')=='down' and re.search(r'softer (?:labor|jobs)|unemployment (?:up|rose|higher)|weakening labor',text):
+        raise ValueError('Unemployment fell. Jobs or growth weakness needs independent data. Label hypotheses.')

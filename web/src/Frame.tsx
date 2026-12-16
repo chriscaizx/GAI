@@ -196,7 +196,7 @@ td{padding:12px;border-bottom:1px solid #edf2f3;vertical-align:top}
 }
 .local-dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(0,126,115,.12)}
 .mobile-nav{display:none}
-@media (max-width:900px){
+@media (max-width:1020px){
   .topbar{position:static}
   .desktop-nav,.topbar .local-pill{display:none}
   .mobile-nav{
@@ -345,18 +345,18 @@ export function Overview({market,go,refresh,busy,marketError}:any) {
       <section className="frx-hero">
         <HeroArt />
         <div className="frx-copy">
-          <div className="frx-kicker"><Sparkles size={15} /> Institutional allocation, local data</div>
+          <div className="frx-kicker"><Sparkles size={15} /> Research committee · Global multi-asset</div>
           <h1 className="frx-title">Global allocation,<br /><em>in focus.</em></h1>
-          <p className="frx-lede">Translate verified market snapshots into diversified multi-asset weights, risk contributions, and scenario-aware portfolio research—without hidden assumptions.</p>
+          <p className="frx-lede">Compare a quantitative baseline with an allocation informed by public research, committee ratings and independent risk review.</p>
           <div className="frx-actions">
             <button className="btn" onClick={() => go('Build')}>Build portfolio <ArrowRight size={17} /></button>
-            <button className="secondary frx-ghost" onClick={() => go('Workspace')}>Open workspace</button>
+            <button className="secondary frx-ghost" onClick={() => go('Desk')}>AI research desk</button>
           </div>
         </div>
       </section>
 
       {marketError && <p className="error">{marketError}</p>}
-      {market ? <><p className="frx-status">{market.meta.mode==='demo'?'Synthetic snapshot':'Private market snapshot'} · {market.meta.currency} · {market.meta.observation}</p><Pulse market={market} busy={busy} refresh={refresh}/></> : !marketError && <p>Loading market data…</p>}
+      {market ? <><p className="frx-status">{market.meta.mode==='demo'?'Synthetic snapshot':'Private market snapshot'} · {market.meta.currency} · {market.meta.observation}</p>{market.macro?.length>0&&<details className="panel"><summary>Macro context · rates and inflation</summary>{market.macro.map((text:string)=><p key={text}>{text}</p>)}<p>Review changes in real yields, currency risk and financing conditions in AI Desk.</p></details>}<Pulse market={market} busy={busy} refresh={refresh}/></> : !marketError && <p>Loading market data…</p>}
     </div>
   )
 }

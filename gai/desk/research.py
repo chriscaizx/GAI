@@ -6,7 +6,7 @@ from pydantic import ValidationError
 from .roles import ROOT,system,SCHEMA,ROLES,Book
 from .contracts import View
 from .graph import packet
-from .guard import check_evidence
+from .guard import check_evidence,derived,check_macro
 from .feeds import collect, CAT
 from gai.registry import CLASS, EQUITIES
 
@@ -95,7 +95,7 @@ class Session:
                for x in a.get('lookup',[]) if x['status']=='observed']
         payload=dict(date=self.r['created'][:10],profile={k:p[k] for k in ('country','risk','horizon','classes','exclude','method')},
                      liquidityRequired=bool(p['reserve'] or p['liquidity']),goalBand='higher' if p['target']>.08 else 'standard',lossScreen=p['loss'] is not None,
-                     coverage=self.keys,observations=facts,requiredFields=spec(SCHEMA[stage]),
+                     coverage=self.keys,observations=facts,observedChanges=derived(a.get("lookup",[])),requiredFields=spec(SCHEMA[stage]),
                      format='All fields required. Text strings 3-350 chars. evidence arrays of exact indicator codes. scores object keyed by coverage. Keep each asset text under twelve words. No numerical claims.')
         for k in dict(plan=[],macro=['plan'],assets=['plan','macro'],committee=['plan','macro','assets'],
                       strategist=['macro','assets','committee'],risk=['macro','assets','committee','strategist'],
@@ -103,9 +103,17 @@ class Session:
             payload[k]=a[k]
         if stage=='strategist':
             payload['format']+=' No digits, percent signs or numbers in rationale. Acknowledge risk, mandate cash floor, possible shortfall and any requested remediation qualitatively. If score evidence is weak reduce intensity. Never claim a guaranteed outcome.'
-        if stage in ('risk','report'):
+        if stage=='report':
+            payload['format']+=' No numerical or percentage claims or weights. Only qualitative conclusions. See local table for facts.'
+        if stage in ('risk','strategist','report'):
+            payload['mandateRules']='The ceiling applies ONLY to model annual portfolio volatility. Never apply it to individual position sizes or historical drawdown. Review concentrations separately. Investor may request a high cash reserve. Goal is a feasibility question. Identify significant adverse risk independently.'
             payload['scope']='Licensed portfolio details withheld. Audit public research, proposed directions and mandate only. Local gates exclusively handle private financial risks.' if p['mode']=='market' else 'Simulated risk panel, no claim of current performance.'
-            if p['mode']=='demo':payload['simulation']=a['portfolio']['audit']
+            if p['mode']=='demo':
+                payload['requestedCashFloor']=max(p['liquidity'],p['reserve'])
+                if stage!='strategist':
+                    audit=dict(a['portfolio']['audit'])
+                    audit['annualVolatilityCeiling']=audit.pop('cap')
+                    payload['simulation']=audit
         if stage in ('macro','committee'):
             payload['format']+=' cycle MUST be exactly one lowercase string: growth, slowdown, balanced.'
         if self.r['repairs'] and stage not in ('committee','risk','report'):
@@ -113,15 +121,18 @@ class Session:
         payload['format']='Replace field types with content. Only keys in requiredFields, no extra keys. Enum arrays mean choose ONE literal. Evidence must always be a list of exact indicator IDs, not a single string. Use 3-350 chars per text field.'
         if stage=='plan':
             payload['format']='Exactly {"focus":"brief mandate","macro":"assign a macro question","assets":"assign an asset question"}. Three strings only, no additional keys.'
+        if stage=='strategist':
+            payload['format']+=' Output ONLY {"tool":"optimize","intensity":"half","rationale":"brief English reason"}. intensity must be full or half or neutral. Explain in fewer than fifty words. Address any prior finding based on actual mandate rules.'
         if stage=='assets':
-            payload['format']+=' One object per coverage key in views. asset is the exact key. evidence is list of codes. score is an integer. Use 3 to 9 words per string except asset and evidence. Keep regions neutral absent local fundamental evidence. DM means Canada, EU euro area, EM emerging ex China.'
+            payload['format']+=' One object per coverage key in views. asset is the exact key. evidence is list of codes. score is an integer. Use 3 to 9 words per string except asset and evidence. Regional views need direct evidence. Treat FX transmission as tentative. DM means Canada, EU euro area, EM emerging ex China.'
         if stage=='committee':payload['format']+=' scores is an object mapping every coverage key to the integer proposed in views. If inconsistent request REVISE.'
-        if stage in ('committee','risk'):payload['format']+=' owner is always one of macro, assets, strategist even on PASS. repair string "none" for PASS.'
+        if stage in ('committee','risk'):payload['format']+=' owner is always one of macro, assets, strategist even on PASS. Prioritize the actual responsible author. repair string "none" for PASS.'
         if stage in ('committee','risk') and self.r['repairs']:
             payload['review']='Fresh re-review. Evaluate only current artifacts. The older version was discarded.'
         for attempt in range(2):
             try:
                 x=validate(stage,self.ask(stage,payload),{v['id'] for v in facts},self.keys)
+                if stage=='macro':check_macro(x,a['lookup'])
                 if stage=='committee' and x['status']=='PASS':
                     if x['scores']!={v['asset']:v['score'] for v in a['assets']['views']} or x['cycle']!=a['macro']['cycle']:
                         raise ValueError('PASS must confirm proposed scores and cycle exactly. Otherwise REVISE.')

@@ -1,1 +1,1968 @@
-{}
+{
+  "id": "0848714c35ba4935b2b24dadbeecd04d",
+  "profile": {
+    "country": "US",
+    "capital": 100000.0,
+    "method": "strategic",
+    "estimator": "shrink",
+    "horizon": 5,
+    "target": 0.02,
+    "risk": "Conservative",
+    "classes": [
+      "Equity",
+      "Government",
+      "Credit",
+      "Gold",
+      "REITs",
+      "Cash"
+    ],
+    "exclude": [],
+    "mode": "demo",
+    "ai": false,
+    "liquidity": 0.0,
+    "reserve": 0.4,
+    "loss": null
+  },
+  "private": false,
+  "created": "2026-12-16T02:16:37.759597+00:00",
+  "snapshot": "ffa8aad87770fc7d59e48e136a195f97b6a08392903b4b03162db495549f6db5",
+  "source": "Synthetic",
+  "asof": "2025-12-31",
+  "methodology": "2.0",
+  "budget": 24,
+  "deadline": 1797389197.7596412,
+  "completed": [
+    "plan",
+    "lookup",
+    "macro",
+    "assets",
+    "committee",
+    "strategist",
+    "portfolio",
+    "risk",
+    "report"
+  ],
+  "events": [
+    {
+      "time": "2026-12-16T02:16:37.761358+00:00",
+      "stage": "plan",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-16T02:16:37.766501+00:00",
+      "stage": "plan",
+      "message": "cio \u00b7 research submitted"
+    },
+    {
+      "time": "2026-12-16T02:16:40.735040+00:00",
+      "stage": "plan",
+      "message": "Checkpoint \u00b7 accepted"
+    },
+    {
+      "time": "2026-12-16T02:16:40.735922+00:00",
+      "stage": "lookup",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-16T02:16:40.737468+00:00",
+      "stage": "lookup",
+      "message": "assets \u00b7 function submitted"
+    },
+    {
+      "time": "2026-12-16T02:16:40.738280+00:00",
+      "stage": "lookup",
+      "message": "macro \u00b7 function submitted"
+    },
+    {
+      "time": "2026-12-16T02:16:43.130560+00:00",
+      "stage": "lookup",
+      "message": "macro selected UNRATE, CPIAUCSL, FEDFUNDS, DEXUSUK, DEXCHUS"
+    },
+    {
+      "time": "2026-12-16T02:16:43.225294+00:00",
+      "stage": "lookup",
+      "message": "assets selected DGS10, DGS2, DFII10, DCOILWTICO, DTWEXBGS"
+    },
+    {
+      "time": "2026-12-16T02:17:11.847583+00:00",
+      "stage": "lookup",
+      "message": "Checkpoint \u00b7 observations checked"
+    },
+    {
+      "time": "2026-12-16T02:17:11.848820+00:00",
+      "stage": "macro",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-16T02:17:11.851653+00:00",
+      "stage": "macro",
+      "message": "macro \u00b7 research submitted"
+    },
+    {
+      "time": "2026-12-16T02:17:16.293931+00:00",
+      "stage": "macro",
+      "message": "Checkpoint \u00b7 accepted"
+    },
+    {
+      "time": "2026-12-16T02:17:16.295778+00:00",
+      "stage": "assets",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-16T02:17:16.301137+00:00",
+      "stage": "assets",
+      "message": "assets \u00b7 research submitted"
+    },
+    {
+      "time": "2026-12-16T02:17:26.561252+00:00",
+      "stage": "assets",
+      "message": "Checkpoint \u00b7 accepted"
+    },
+    {
+      "time": "2026-12-16T02:17:26.563683+00:00",
+      "stage": "committee",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-16T02:17:26.568166+00:00",
+      "stage": "committee",
+      "message": "cio \u00b7 research submitted"
+    },
+    {
+      "time": "2026-12-16T02:17:29.399365+00:00",
+      "stage": "committee",
+      "message": "Checkpoint \u00b7 PASS"
+    },
+    {
+      "time": "2026-12-16T02:17:29.402025+00:00",
+      "stage": "strategist",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-16T02:17:29.407115+00:00",
+      "stage": "strategist",
+      "message": "strategist \u00b7 research submitted"
+    },
+    {
+      "time": "2026-12-16T02:17:32.164461+00:00",
+      "stage": "strategist",
+      "message": "Checkpoint \u00b7 accepted"
+    },
+    {
+      "time": "2026-12-16T02:17:32.166987+00:00",
+      "stage": "portfolio",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-16T02:17:32.180680+00:00",
+      "stage": "portfolio",
+      "message": "Checkpoint \u00b7 accepted"
+    },
+    {
+      "time": "2026-12-16T02:17:32.182664+00:00",
+      "stage": "risk",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-16T02:17:32.185569+00:00",
+      "stage": "risk",
+      "message": "risk \u00b7 research submitted"
+    },
+    {
+      "time": "2026-12-16T02:17:34.894166+00:00",
+      "stage": "risk",
+      "message": "Checkpoint \u00b7 REVISE"
+    },
+    {
+      "time": "2026-12-16T02:17:34.898113+00:00",
+      "stage": "risk",
+      "message": "Revision required \u00b7 strategist"
+    },
+    {
+      "time": "2026-12-16T02:17:34.900373+00:00",
+      "stage": "strategist",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-16T02:17:34.903695+00:00",
+      "stage": "strategist",
+      "message": "strategist \u00b7 research submitted"
+    },
+    {
+      "time": "2026-12-16T02:17:37.553243+00:00",
+      "stage": "strategist",
+      "message": "Retry \u00b7 [(('rationale',), 'string_too_long')]"
+    },
+    {
+      "time": "2026-12-16T02:17:37.556343+00:00",
+      "stage": "strategist",
+      "message": "strategist \u00b7 research submitted"
+    },
+    {
+      "time": "2026-12-16T02:17:40.570991+00:00",
+      "stage": "strategist",
+      "message": "PAUSED"
+    },
+    {
+      "time": "2026-12-16T02:18:20.089117+00:00",
+      "stage": "strategist",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-16T02:18:20.093051+00:00",
+      "stage": "strategist",
+      "message": "strategist \u00b7 research submitted"
+    },
+    {
+      "time": "2026-12-16T02:18:22.542424+00:00",
+      "stage": "strategist",
+      "message": "Checkpoint \u00b7 accepted"
+    },
+    {
+      "time": "2026-12-16T02:18:22.544606+00:00",
+      "stage": "portfolio",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-16T02:18:23.989396+00:00",
+      "stage": "portfolio",
+      "message": "Checkpoint \u00b7 accepted"
+    },
+    {
+      "time": "2026-12-16T02:18:23.991186+00:00",
+      "stage": "risk",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-16T02:18:23.993722+00:00",
+      "stage": "risk",
+      "message": "risk \u00b7 research submitted"
+    },
+    {
+      "time": "2026-12-16T02:18:26.918673+00:00",
+      "stage": "risk",
+      "message": "Checkpoint \u00b7 REVISE"
+    },
+    {
+      "time": "2026-12-16T02:18:26.922464+00:00",
+      "stage": "risk",
+      "message": "Revision required \u00b7 strategist"
+    },
+    {
+      "time": "2026-12-16T02:18:26.924607+00:00",
+      "stage": "strategist",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-16T02:18:26.927956+00:00",
+      "stage": "strategist",
+      "message": "strategist \u00b7 research submitted"
+    },
+    {
+      "time": "2026-12-16T02:18:29.453212+00:00",
+      "stage": "strategist",
+      "message": "Checkpoint \u00b7 accepted"
+    },
+    {
+      "time": "2026-12-16T02:18:29.457848+00:00",
+      "stage": "portfolio",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-16T02:18:29.471239+00:00",
+      "stage": "portfolio",
+      "message": "Checkpoint \u00b7 accepted"
+    },
+    {
+      "time": "2026-12-16T02:18:29.474586+00:00",
+      "stage": "risk",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-16T02:18:29.479391+00:00",
+      "stage": "risk",
+      "message": "risk \u00b7 research submitted"
+    },
+    {
+      "time": "2026-12-16T02:18:31.949108+00:00",
+      "stage": "risk",
+      "message": "Checkpoint \u00b7 PASS"
+    },
+    {
+      "time": "2026-12-16T02:18:31.953371+00:00",
+      "stage": "report",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-16T02:18:31.958355+00:00",
+      "stage": "report",
+      "message": "cio \u00b7 research submitted"
+    },
+    {
+      "time": "2026-12-16T02:18:35.276407+00:00",
+      "stage": "report",
+      "message": "Retry \u00b7 Remove all numbers, percentages, URLs and guarantees from prose."
+    },
+    {
+      "time": "2026-12-16T02:18:35.281351+00:00",
+      "stage": "report",
+      "message": "cio \u00b7 research submitted"
+    },
+    {
+      "time": "2026-12-16T02:18:38.416534+00:00",
+      "stage": "report",
+      "message": "Checkpoint \u00b7 accepted"
+    },
+    {
+      "time": "2026-12-16T02:18:38.423835+00:00",
+      "stage": "report",
+      "message": "VERIFIED"
+    },
+    {
+      "time": "2026-12-16T02:19:26.876989+00:00",
+      "stage": "report",
+      "message": "Revision required \u00b7 macro"
+    },
+    {
+      "time": "2026-12-16T02:19:26.879822+00:00",
+      "stage": "macro",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-16T02:19:26.883661+00:00",
+      "stage": "macro",
+      "message": "macro \u00b7 research submitted"
+    },
+    {
+      "time": "2026-12-16T02:19:31.370781+00:00",
+      "stage": "macro",
+      "message": "Checkpoint \u00b7 accepted"
+    },
+    {
+      "time": "2026-12-16T02:19:31.373450+00:00",
+      "stage": "assets",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-16T02:19:31.378123+00:00",
+      "stage": "assets",
+      "message": "assets \u00b7 research submitted"
+    },
+    {
+      "time": "2026-12-16T02:19:41.690881+00:00",
+      "stage": "assets",
+      "message": "Checkpoint \u00b7 accepted"
+    },
+    {
+      "time": "2026-12-16T02:19:41.695160+00:00",
+      "stage": "committee",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-16T02:19:41.701181+00:00",
+      "stage": "committee",
+      "message": "cio \u00b7 research submitted"
+    },
+    {
+      "time": "2026-12-16T02:19:44.374801+00:00",
+      "stage": "committee",
+      "message": "Checkpoint \u00b7 PASS"
+    },
+    {
+      "time": "2026-12-16T02:19:44.378088+00:00",
+      "stage": "strategist",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-16T02:19:44.382589+00:00",
+      "stage": "strategist",
+      "message": "strategist \u00b7 research submitted"
+    },
+    {
+      "time": "2026-12-16T02:19:46.676577+00:00",
+      "stage": "strategist",
+      "message": "Checkpoint \u00b7 accepted"
+    },
+    {
+      "time": "2026-12-16T02:19:46.681078+00:00",
+      "stage": "portfolio",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-16T02:19:48.165829+00:00",
+      "stage": "portfolio",
+      "message": "Checkpoint \u00b7 accepted"
+    },
+    {
+      "time": "2026-12-16T02:19:48.167986+00:00",
+      "stage": "risk",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-16T02:19:48.170733+00:00",
+      "stage": "risk",
+      "message": "risk \u00b7 research submitted"
+    },
+    {
+      "time": "2026-12-16T02:19:50.505062+00:00",
+      "stage": "risk",
+      "message": "Checkpoint \u00b7 PASS"
+    },
+    {
+      "time": "2026-12-16T02:19:50.511490+00:00",
+      "stage": "report",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-16T02:19:50.517480+00:00",
+      "stage": "report",
+      "message": "cio \u00b7 research submitted"
+    },
+    {
+      "time": "2026-12-16T02:19:53.803947+00:00",
+      "stage": "report",
+      "message": "Checkpoint \u00b7 accepted"
+    },
+    {
+      "time": "2026-12-16T02:19:53.810513+00:00",
+      "stage": "report",
+      "message": "VERIFIED"
+    }
+  ],
+  "tools": [
+    {
+      "tool": "lookup",
+      "requested": [
+        [
+          "UNRATE",
+          "CPIAUCSL",
+          "FEDFUNDS",
+          "DEXUSUK",
+          "DEXCHUS"
+        ],
+        [
+          "DGS10",
+          "DGS2",
+          "DFII10",
+          "DCOILWTICO",
+          "DTWEXBGS"
+        ]
+      ],
+      "returned": [
+        "CPIAUCSL",
+        "DCOILWTICO",
+        "DEXCHUS",
+        "DEXUSUK",
+        "DFII10",
+        "DGS10",
+        "DGS2",
+        "DTWEXBGS",
+        "FEDFUNDS",
+        "UNRATE"
+      ],
+      "time": "2026-12-16T02:17:11.847494+00:00"
+    },
+    {
+      "tool": "optimize",
+      "time": "2026-12-16T02:17:32.180397+00:00",
+      "digest": "18374a3d0b39724afbb2d24f14a7a42fbff2fcfb5eb158081bbb4db50f2e6fc8"
+    },
+    {
+      "tool": "optimize",
+      "time": "2026-12-16T02:18:23.989182+00:00",
+      "digest": "18374a3d0b39724afbb2d24f14a7a42fbff2fcfb5eb158081bbb4db50f2e6fc8"
+    },
+    {
+      "tool": "optimize",
+      "time": "2026-12-16T02:18:29.470905+00:00",
+      "digest": "18374a3d0b39724afbb2d24f14a7a42fbff2fcfb5eb158081bbb4db50f2e6fc8"
+    },
+    {
+      "tool": "optimize",
+      "time": "2026-12-16T02:19:48.165627+00:00",
+      "digest": "c76703d9708d125d89b333c88a4e3be1809737b96d7aaaffe4d0668f179b4c7b"
+    }
+  ],
+  "calls": [
+    {
+      "role": "cio",
+      "stage": "plan",
+      "kind": "research",
+      "inputHash": "cc6f2e94d4a18b33cbc518dc2b55bc64df8cafc968a0ff44562569d88eb1e6d4",
+      "promptHash": "70bf47c0157e353a403fcca059d34dc5cc57af69c5fcb306564991a0ba2f4591",
+      "time": "2026-12-16T02:16:37.766459+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 554,
+      "sha256": "830a1a0efc6d6217dc9d12c4e948e065a3248b7a91f38e08f92e48872acc6075"
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "function",
+      "inputHash": "54cf3820707145caeb6f847625775674bfc15b419b99f04d79d47e8345e61d64",
+      "promptHash": "c041f0898065f907326697cefba448fcab18d36dd29f1e5f61bae84e9bae7e3d",
+      "time": "2026-12-16T02:16:40.737456+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 640,
+      "sha256": "8e3198502ad0adb0ee33c37e36a5b272d33df38e5dd9e023325aefa0988efa8d"
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "function",
+      "inputHash": "54d5cb12f454219dd779a692730a1d47fe106665809e1dc48b8768acd45595c3",
+      "promptHash": "b46207d81303ccc477d9cee29ef8d7bc86719f316cd39455bb3093c946b4ef72",
+      "time": "2026-12-16T02:16:40.738269+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 643,
+      "sha256": "8035fddbbb417c93f2bb132fc79d4bf563d45dc3be6f3c30b0248cda55638161"
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "research",
+      "inputHash": "d3201c9c14ad7604de398ecf32b825e36df273987985f62bbc2774d781886a12",
+      "promptHash": "35c72c8049c4f424e54c454ed54f45146f74b4a705c64dfa882f531da731d57d",
+      "time": "2026-12-16T02:17:11.851636+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 1704,
+      "sha256": "0ca45e8e9bc2e362e72787eb79bca983d3d878727ff2048b7460fc3d9370bd8c"
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "research",
+      "inputHash": "668e5b6a999efa521a8af9239a7abdf3b655f5c388f1fcc4bdbad26f24abbe97",
+      "promptHash": "a616b914db4b18956e2a0d7c6e2a26b6f51e63c88d425917e0d9f7193d17e8f4",
+      "time": "2026-12-16T02:17:16.301110+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 3429,
+      "sha256": "e5b55e0ece47dfc52341e4b9af7387a047c4f0f6eb48aa1c6a0aea134db2cb0c"
+    },
+    {
+      "role": "cio",
+      "stage": "committee",
+      "kind": "research",
+      "inputHash": "70e28956e833d6eeecb954b1e24c2b876e962e0342d59a26f6fa67a4366fffad",
+      "promptHash": "fdd0bc13be76fbf09838f3e6a7caa4d159a3ceb344c9110185092d61a8f2f32a",
+      "time": "2026-12-16T02:17:26.568146+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 3843,
+      "sha256": "224150cb942e5b5b912893a832132f553370ad6650027e88a72394862915b757"
+    },
+    {
+      "role": "strategist",
+      "stage": "strategist",
+      "kind": "research",
+      "inputHash": "1a6d96ceb96c23fc96000a0548d0cba9a918e84ab4db079134b1a97fee4d3a0c",
+      "promptHash": "266754329c9e4f1c7535fcef2c8ed09aee5c182da70c0c926fbc7869b73710e8",
+      "time": "2026-12-16T02:17:29.407097+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 3708,
+      "sha256": "81c4acb6fa36b6ce11023c383a8db28394aaf05431e37a6ceb8973c23526bb00"
+    },
+    {
+      "role": "risk",
+      "stage": "risk",
+      "kind": "research",
+      "inputHash": "4e7bcf2ef8e346a9f3b2befbcbcf04535db380d9fde3613fc296c1fa11cd5810",
+      "promptHash": "5819b8e04edf7423cb24c30f1388d06b9dea4b817eb5eca68e6f0dcaf648b519",
+      "time": "2026-12-16T02:17:32.185548+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 4175,
+      "sha256": "c74847abbd92e755d215b1ff863a3fdf6e6d268012b3810544f45769787910de"
+    },
+    {
+      "role": "strategist",
+      "stage": "strategist",
+      "kind": "research",
+      "inputHash": "c3735599790318f4308cb093bace2143684008b44e7b55dccfcd9d3c86b86d45",
+      "promptHash": "266754329c9e4f1c7535fcef2c8ed09aee5c182da70c0c926fbc7869b73710e8",
+      "time": "2026-12-16T02:17:34.903680+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 3866,
+      "sha256": "0194c57a56cecb077d03df2c017f31026e8453a5118bfca9c77b8c70abbb8eaf"
+    },
+    {
+      "role": "strategist",
+      "stage": "strategist",
+      "kind": "research",
+      "inputHash": "4aa09acf7c22d38b88f9eec7ba35b1cae1d0027a498901623ae1981619e15c49",
+      "promptHash": "266754329c9e4f1c7535fcef2c8ed09aee5c182da70c0c926fbc7869b73710e8",
+      "time": "2026-12-16T02:17:37.556326+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 3899,
+      "sha256": "3e2dd12140420e91384fff994378723546dddf8905a753974192ef7c77eced01"
+    },
+    {
+      "role": "strategist",
+      "stage": "strategist",
+      "kind": "research",
+      "inputHash": "43c170ab98dc42c6ccf8722e618208bec7b7b945fdb435238f4fe754b714b66b",
+      "promptHash": "266754329c9e4f1c7535fcef2c8ed09aee5c182da70c0c926fbc7869b73710e8",
+      "time": "2026-12-16T02:18:20.093042+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 3912,
+      "sha256": "2e1a51c1e8e2b50d048fb8fb8b5acb06753da87b694d7c5147869341f2a09041"
+    },
+    {
+      "role": "risk",
+      "stage": "risk",
+      "kind": "research",
+      "inputHash": "5fa715009525e26c149f04d37b774ad5df2b349c4b3fc0be13d61bef7fe6b562",
+      "promptHash": "5819b8e04edf7423cb24c30f1388d06b9dea4b817eb5eca68e6f0dcaf648b519",
+      "time": "2026-12-16T02:18:23.993716+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 4273,
+      "sha256": "9b8555ad395fbd6a21f6d3c83d2d99e5043ca3192153952d810964870c062e73"
+    },
+    {
+      "role": "strategist",
+      "stage": "strategist",
+      "kind": "research",
+      "inputHash": "647964a64c3842654c0a1ddeb2185d873465a960869417a17c5e77a1b3bd02ed",
+      "promptHash": "266754329c9e4f1c7535fcef2c8ed09aee5c182da70c0c926fbc7869b73710e8",
+      "time": "2026-12-16T02:18:26.927942+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 3996,
+      "sha256": "d72161aec353dcbdbc38021f41399eb84394b81d669f6a35e6b8710d19094402"
+    },
+    {
+      "role": "risk",
+      "stage": "risk",
+      "kind": "research",
+      "inputHash": "8b3a32671dc10c9c6d861ba5ab4281ca51628fb9a839db9b003d00249ed58605",
+      "promptHash": "5819b8e04edf7423cb24c30f1388d06b9dea4b817eb5eca68e6f0dcaf648b519",
+      "time": "2026-12-16T02:18:29.479363+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 4231,
+      "sha256": "bb5aa16deac71edc386211257c848e76b18edd752103ac64c3cea110bbfbfc05"
+    },
+    {
+      "role": "cio",
+      "stage": "report",
+      "kind": "research",
+      "inputHash": "81af7fd47683e9698f1b34878f0faae008c11e93ba73fc3a3f5f3a1691313db2",
+      "promptHash": "64d78ea7493f6a7656507ead2e53c361fea2c10dde2ab990649631ffbcc6f2fb",
+      "time": "2026-12-16T02:18:31.958336+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 4395,
+      "sha256": "6a76e0436f3e79dbc51b773093a9c11101369a24b046486c79d737b9693fb59f"
+    },
+    {
+      "role": "cio",
+      "stage": "report",
+      "kind": "research",
+      "inputHash": "72536490bcf3f07f3f5dd339f9ea18d6b295f7c05decafa7669b67c960759630",
+      "promptHash": "64d78ea7493f6a7656507ead2e53c361fea2c10dde2ab990649631ffbcc6f2fb",
+      "time": "2026-12-16T02:18:35.281321+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 4360,
+      "sha256": "6b09c6dca523d5cf0e5898ad644a76092c61ab37479491ac9b61c5ac259df46d"
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "research",
+      "inputHash": "562f3ae95db403be4926d4e3e92a1ccaa8b9b05ca321fbc62828c803e0b92110",
+      "promptHash": "35c72c8049c4f424e54c454ed54f45146f74b4a705c64dfa882f531da731d57d",
+      "time": "2026-12-16T02:19:26.883653+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 1928,
+      "sha256": "9e9689e058d227097528f0d81e9c74a2ae79aae9b318c14e39822d90f09be112"
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "research",
+      "inputHash": "151ddb90ce4291e2ecf5111d7eead4a38bb4ea08d991dbfdd0981cbf70985666",
+      "promptHash": "a616b914db4b18956e2a0d7c6e2a26b6f51e63c88d425917e0d9f7193d17e8f4",
+      "time": "2026-12-16T02:19:31.378100+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 3640,
+      "sha256": "628c6b4e3a2cd507250e1be4e6bf44a076deaed81dde7ecf19f285aeec0c611a"
+    },
+    {
+      "role": "cio",
+      "stage": "committee",
+      "kind": "research",
+      "inputHash": "1d2a912125d2080a05d5881728fe2db85b10d31bacc495eb4104b74b5079cd00",
+      "promptHash": "fdd0bc13be76fbf09838f3e6a7caa4d159a3ceb344c9110185092d61a8f2f32a",
+      "time": "2026-12-16T02:19:41.701159+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 3963,
+      "sha256": "774ae146d0f573329f5750f962157f0313edfee9a1f7992d008423c4940dc035"
+    },
+    {
+      "role": "strategist",
+      "stage": "strategist",
+      "kind": "research",
+      "inputHash": "9f5a7cafc0bdb1c1fe590a759ce59dd2dae20b2d83bd9034f57c03af67ca6056",
+      "promptHash": "266754329c9e4f1c7535fcef2c8ed09aee5c182da70c0c926fbc7869b73710e8",
+      "time": "2026-12-16T02:19:44.382563+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 3938,
+      "sha256": "c271c8fd9480175bb0432a4e411b6f46b80f1642684190f5a1a8f19e39f01577"
+    },
+    {
+      "role": "risk",
+      "stage": "risk",
+      "kind": "research",
+      "inputHash": "5bf1094185e4faba1f9ce348f6251fc25858d40d7e079ee60772c51b309506c8",
+      "promptHash": "5819b8e04edf7423cb24c30f1388d06b9dea4b817eb5eca68e6f0dcaf648b519",
+      "time": "2026-12-16T02:19:48.170725+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 4269,
+      "sha256": "873eef4aa24dcaf15b9b71ae664143571358e98a9358f77258fb5bf5ba434ffb"
+    },
+    {
+      "role": "cio",
+      "stage": "report",
+      "kind": "research",
+      "inputHash": "88d4d4b0f8cd6ebdadbe1f5fe55b1d843052d325daa9bcfc577220371270d032",
+      "promptHash": "64d78ea7493f6a7656507ead2e53c361fea2c10dde2ab990649631ffbcc6f2fb",
+      "time": "2026-12-16T02:19:50.517437+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 4416,
+      "sha256": "bc55b168e8305174ae63b099de08870f17e82e2b5ba91806b10da03f51c7fcf6"
+    }
+  ],
+  "repairs": [
+    {
+      "requestId": "6ac647aea5ef4bfaa693cb97d78f165d",
+      "findingId": "f-0",
+      "round": 1,
+      "owner": "strategist",
+      "artifactId": "strategist",
+      "problem": "Simulated weights breach the stated 0.08 cap (UST, GOV, IG, CASH) and cash share is very high; risk memo cannot clear as submitted.",
+      "evidence": [
+        "DFII10",
+        "DGS10",
+        "DTWEXBGS",
+        "CPIAUCSL",
+        "UNRATE"
+      ],
+      "requiredRepair": "Re-run sizing against the cap and conservative loss tolerance; document unobserved spreads, core inflation, and EU/JP/DM/EM gaps before resubmitting.",
+      "acceptance": "Cited update and fresh reviewer pass",
+      "reviewStage": "risk",
+      "superseded": {
+        "strategist": "81c4acb6fa36b6ce11023c383a8db28394aaf05431e37a6ceb8973c23526bb00",
+        "portfolio": "18374a3d0b39724afbb2d24f14a7a42fbff2fcfb5eb158081bbb4db50f2e6fc8",
+        "risk": "c74847abbd92e755d215b1ff863a3fdf6e6d268012b3810544f45769787910de"
+      }
+    },
+    {
+      "requestId": "6ac647aea5ef4bfaa693cb97d78f165d",
+      "findingId": "f-1",
+      "round": 2,
+      "owner": "strategist",
+      "artifactId": "strategist",
+      "problem": "Cycle label, composite views, and some evidence links are unsupported by the observed set. No falsified scores found, but mislabeled facts and weak evidence requirement must be corrected before PASS.",
+      "evidence": [
+        "CPIAUCSL",
+        "UNRATE",
+        "DFII10",
+        "DGS10",
+        "DTWEXBGS",
+        "DEXCHUS",
+        "DEXUSUK"
+      ],
+      "requiredRepair": "Relabel cycle from 'slowdown' to a data-supported description, and either supplement investments of US, EU, JP, DM, GB, credit spreads, and cap rates with observations, or downgrade to unobserved and mark as data gap. Remove unrelated evidence ties such as DGS10 under JP and DTWEXBGS under EU. Keep score integrity but record limitations explicitly.",
+      "acceptance": "Cited update and fresh reviewer pass",
+      "reviewStage": "risk",
+      "superseded": {
+        "strategist": "2e1a51c1e8e2b50d048fb8fb8b5acb06753da87b694d7c5147869341f2a09041",
+        "portfolio": "18374a3d0b39724afbb2d24f14a7a42fbff2fcfb5eb158081bbb4db50f2e6fc8",
+        "risk": "9b8555ad395fbd6a21f6d3c83d2d99e5043ca3192153952d810964870c062e73"
+      }
+    },
+    {
+      "requestId": "0848714c35ba4935b2b24dadbeecd04d",
+      "findingId": "f-2",
+      "round": 1,
+      "owner": "macro",
+      "artifactId": "macro",
+      "problem": "Independent QA: positive curve misclassified and unemployment decline misread.",
+      "evidence": [
+        "UNRATE",
+        "DGS10",
+        "DGS2"
+      ],
+      "requiredRepair": "Use computed yield slope, distinguish jobs data and unobserved growth. Reassess current views.",
+      "acceptance": "Cited update and fresh reviewer pass",
+      "reviewStage": "committee",
+      "superseded": {
+        "macro": "0ca45e8e9bc2e362e72787eb79bca983d3d878727ff2048b7460fc3d9370bd8c",
+        "assets": "e5b55e0ece47dfc52341e4b9af7387a047c4f0f6eb48aa1c6a0aea134db2cb0c",
+        "committee": "224150cb942e5b5b912893a832132f553370ad6650027e88a72394862915b757",
+        "strategist": "d72161aec353dcbdbc38021f41399eb84394b81d669f6a35e6b8710d19094402",
+        "portfolio": "18374a3d0b39724afbb2d24f14a7a42fbff2fcfb5eb158081bbb4db50f2e6fc8",
+        "risk": "bb5aa16deac71edc386211257c848e76b18edd752103ac64c3cea110bbfbfc05",
+        "report": "6b09c6dca523d5cf0e5898ad644a76092c61ab37479491ac9b61c5ac259df46d"
+      }
+    }
+  ],
+  "stage": "report",
+  "status": "VERIFIED",
+  "error": null,
+  "parent": "6ac647aea5ef4bfaa693cb97d78f165d",
+  "parentCalls": 16,
+  "result": {
+    "plan": {
+      "focus": "Delegate two research tasks for a Conservative, 5-year US mandate across Equity, Government, Credit, Gold, REITs, Cash. No conclusions yet.",
+      "macro": "Macro question: assess how shifting US policy rates and inflation expectations affect Government and Credit valuations over the 5-year horizon. Data unobserved here; report evidence with observation IDs.",
+      "assets": "Asset question: assess how Equity, Gold, and REITs behave under a Conservative loss-averse profile across DM and EM markets. Data unobserved; cite observation IDs."
+    },
+    "lookup": [
+      {
+        "id": "CPIAUCSL",
+        "indicator": "US urban consumer prices SA",
+        "unit": "index",
+        "frequency": "monthly",
+        "date": "2026-11-01",
+        "previousDate": "2026-10-01",
+        "value": 337.196,
+        "previous": 337.476,
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL",
+        "retrieved": "2026-12-16T02:16:43Z",
+        "release": null,
+        "currency": null,
+        "status": "observed",
+        "permission": "public research"
+      },
+      {
+        "id": "DCOILWTICO",
+        "indicator": "WTI Cushing spot",
+        "unit": "USD/bbl",
+        "frequency": "daily",
+        "date": "2026-12-08",
+        "previousDate": "2026-11-09",
+        "value": 84.21,
+        "previous": 90.4,
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO",
+        "retrieved": "2026-12-16T02:16:43Z",
+        "release": null,
+        "currency": "USD",
+        "status": "observed",
+        "permission": "public research"
+      },
+      {
+        "id": "DEXCHUS",
+        "indicator": "Yuan per US dollar",
+        "unit": "CNY/USD",
+        "frequency": "daily",
+        "date": "2026-12-11",
+        "previousDate": "2026-11-12",
+        "value": 6.6808,
+        "previous": 6.6704,
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXCHUS",
+        "retrieved": "2026-12-16T02:16:43Z",
+        "release": null,
+        "currency": "CNY",
+        "status": "observed",
+        "permission": "public research"
+      },
+      {
+        "id": "DEXUSUK",
+        "indicator": "Dollars per pound",
+        "unit": "USD/GBP",
+        "frequency": "daily",
+        "date": "2026-12-11",
+        "previousDate": "2026-11-12",
+        "value": 1.2918,
+        "previous": 1.324,
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSUK",
+        "retrieved": "2026-12-16T02:16:43Z",
+        "release": null,
+        "currency": "USD",
+        "status": "observed",
+        "permission": "public research"
+      },
+      {
+        "id": "DFII10",
+        "indicator": "US real ten year",
+        "unit": "%",
+        "frequency": "daily",
+        "date": "2026-12-14",
+        "previousDate": "2026-11-13",
+        "value": 2.78,
+        "previous": 2.91,
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10",
+        "retrieved": "2026-12-16T02:16:43Z",
+        "release": null,
+        "currency": null,
+        "status": "observed",
+        "permission": "public research"
+      },
+      {
+        "id": "DGS10",
+        "indicator": "US Treasury ten year",
+        "unit": "%",
+        "frequency": "daily",
+        "date": "2026-12-14",
+        "previousDate": "2026-11-13",
+        "value": 4.86,
+        "previous": 5.15,
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+        "retrieved": "2026-12-16T02:16:54Z",
+        "release": null,
+        "currency": null,
+        "status": "observed",
+        "permission": "public research"
+      },
+      {
+        "id": "DGS2",
+        "indicator": "US Treasury two year",
+        "unit": "%",
+        "frequency": "daily",
+        "date": "2026-12-14",
+        "previousDate": "2026-11-13",
+        "value": 4.72,
+        "previous": 4.88,
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
+        "retrieved": "2026-12-16T02:16:54Z",
+        "release": null,
+        "currency": null,
+        "status": "observed",
+        "permission": "public research"
+      },
+      {
+        "id": "DTWEXBGS",
+        "indicator": "Nominal broad dollar",
+        "unit": "index",
+        "frequency": "daily",
+        "date": "2026-12-11",
+        "previousDate": "2026-11-12",
+        "value": 125.1602,
+        "previous": 122.5433,
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+        "retrieved": "2026-12-16T02:16:54Z",
+        "release": null,
+        "currency": null,
+        "status": "observed",
+        "permission": "public research"
+      },
+      {
+        "id": "FEDFUNDS",
+        "indicator": "Effective federal funds",
+        "unit": "%",
+        "frequency": "monthly",
+        "date": "2026-11-01",
+        "previousDate": "2026-10-01",
+        "value": 3.88,
+        "previous": 3.88,
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FEDFUNDS",
+        "retrieved": "2026-12-16T02:16:55Z",
+        "release": null,
+        "currency": null,
+        "status": "observed",
+        "permission": "public research"
+      },
+      {
+        "id": "UNRATE",
+        "indicator": "US unemployment rate",
+        "unit": "%",
+        "frequency": "monthly",
+        "date": "2026-11-01",
+        "previousDate": "2026-10-01",
+        "value": 4.0,
+        "previous": 4.1,
+        "source": "FRED",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE",
+        "retrieved": "2026-12-16T02:16:57Z",
+        "release": null,
+        "currency": null,
+        "status": "observed",
+        "permission": "public research"
+      }
+    ],
+    "macro": {
+      "summary": "Disinflation and softer real yields with a steeper-to-flat curve shift and firmer dollar; growth and fiscal detail largely unobserved.",
+      "regime": "Judgment: late-cycle easing bias with disinflation; fact: front-end held flat while long yields and real yields fell.",
+      "countries": "US disinflation and firm dollar; China yuan modestly weaker; UK pound weaker; EU, JP, DM and EM unobserved in supplied data.",
+      "drivers": "Oil down, US prices down, unemployment down; dollar up and real yields down; slope narrowed from prior observation.",
+      "policy": "Fed funds flat; market pricing implied by lower long yields is judgment, not observed data.",
+      "implications": "Judgment: duration and gold supported, dollar headwind for EM and commodities; credit and REITs depend on unobserved spreads and cap rates.",
+      "base": "Judgment: gradual disinflation, stable policy, range-bound yields; conservative tilt to Government and Cash.",
+      "bull": "Judgment: further disinflation and lower real yields lift Government and Gold; equity gains if growth holds.",
+      "bear": "Judgment: firm dollar and sticky long yields pressure Credit, REITs and EM; growth data unobserved.",
+      "risks": "Judgment: unobserved growth, spreads, fiscal path, EU/JP/EM transmission; lagged revisions and policy uncertainty.",
+      "limits": "Only US series supplied; China, UK, EU, JP, DM, EM growth, inflation, spreads and fiscal data unobserved. No probabilities.",
+      "evidence": [
+        "CPIAUCSL",
+        "DCOILWTICO",
+        "DEXCHUS",
+        "DEXUSUK",
+        "DFII10",
+        "DGS10",
+        "DGS2",
+        "DTWEXBGS",
+        "FEDFUNDS",
+        "UNRATE"
+      ],
+      "cycle": "slowdown"
+    },
+    "assets": {
+      "views": [
+        {
+          "asset": "Equity",
+          "thesis": "Neutral; earnings unobserved, discount rate support only partial.",
+          "valuation": "Unobserved; cannot judge earnings yield versus real yields.",
+          "catalyst": "Lower real yields; firm dollar a headwind.",
+          "risk": "Earnings and growth data unobserved for all regions.",
+          "invalidate": "Real yields rise materially while dollar stays firm.",
+          "limits": "No earnings, margins or regional equity data supplied.",
+          "macro": "Disinflation, lower long yields, firmer dollar.",
+          "score": 0,
+          "evidence": [
+            "DFII10",
+            "DGS10",
+            "DTWEXBGS"
+          ]
+        },
+        {
+          "asset": "Government",
+          "thesis": "Modest overweight; long yields and real yields fell.",
+          "valuation": "Ten-year yield down versus prior month observation.",
+          "catalyst": "Continued disinflation supports duration.",
+          "risk": "Policy path and term premium unobserved.",
+          "invalidate": "Ten-year yield reverses and real yields climb.",
+          "limits": "No issuance, term premium or non-US sovereign data.",
+          "macro": "Front end flat, long end lower, slope narrower.",
+          "score": 1,
+          "evidence": [
+            "DGS10",
+            "DGS2",
+            "FEDFUNDS",
+            "DFII10"
+          ]
+        },
+        {
+          "asset": "Credit",
+          "thesis": "Neutral; spread and default data unobserved.",
+          "valuation": "Cannot assess; no spread series supplied.",
+          "catalyst": "Stable policy rate and softer long yields.",
+          "risk": "Firm dollar and unobserved growth strain issuers.",
+          "invalidate": "Spreads widen sharply or funding costs jump.",
+          "limits": "Credit spreads, issuance and defaults unobserved.",
+          "macro": "Fed funds flat; growth unobserved.",
+          "score": 0,
+          "evidence": [
+            "FEDFUNDS",
+            "DTWEXBGS",
+            "DGS10"
+          ]
+        },
+        {
+          "asset": "Gold",
+          "thesis": "Modest overweight; lower real yields and weaker oil.",
+          "valuation": "Real yield fell versus prior observation.",
+          "catalyst": "Further real-yield decline supports the metal.",
+          "risk": "Firm dollar offsets real-yield support.",
+          "invalidate": "Real yields rise and dollar strengthens together.",
+          "limits": "No gold price, flows or official-sector demand data.",
+          "macro": "Real yields down; dollar index up.",
+          "score": 1,
+          "evidence": [
+            "DFII10",
+            "DTWEXBGS",
+            "DCOILWTICO"
+          ]
+        },
+        {
+          "asset": "Commodities",
+          "thesis": "Underweight; oil fell and dollar firmed.",
+          "valuation": "WTI down versus prior month observation.",
+          "catalyst": "Supply data unobserved; none confirmed.",
+          "risk": "Firm dollar adds headwind to dollar-priced supply.",
+          "invalidate": "Oil rebounds with a softening dollar.",
+          "limits": "No inventories, OPEC or supply series supplied.",
+          "macro": "Oil down; broad dollar up.",
+          "score": -1,
+          "evidence": [
+            "DCOILWTICO",
+            "DTWEXBGS"
+          ]
+        },
+        {
+          "asset": "REITs",
+          "thesis": "Neutral; lower long yields help, financing unobserved.",
+          "valuation": "Cap rates and NAVs unobserved.",
+          "catalyst": "Lower ten-year yield eases discounting.",
+          "risk": "Financing costs and occupancy data unobserved.",
+          "invalidate": "Long yields reverse or financing conditions tighten.",
+          "limits": "No cap rate, leverage or supply series supplied.",
+          "macro": "Long yields down; policy rate flat.",
+          "score": 0,
+          "evidence": [
+            "DGS10",
+            "FEDFUNDS"
+          ]
+        },
+        {
+          "asset": "Cash",
+          "thesis": "Neutral; funds rate flat near long yields.",
+          "valuation": "Cash yield close to two-year yield.",
+          "catalyst": "Held flat for another observation.",
+          "risk": "Real yield erosion if inflation reaccelerates.",
+          "invalidate": "Funds rate falls sharply versus long yields.",
+          "limits": "No T-bill curve or money-market data supplied.",
+          "macro": "Effective funds rate unchanged.",
+          "score": 0,
+          "evidence": [
+            "FEDFUNDS",
+            "DGS2",
+            "DFII10"
+          ]
+        },
+        {
+          "asset": "US",
+          "thesis": "Neutral US equity mix; regional internals unobserved.",
+          "valuation": "Sector and style valuations unobserved.",
+          "catalyst": "Disinflation and softer long yields.",
+          "risk": "Growth and earnings data unobserved.",
+          "invalidate": "Real yields rise with firm dollar alongside weak earnings.",
+          "limits": "No US sector, earnings or breadth data supplied.",
+          "macro": "US disinflation; unemployment slightly lower.",
+          "score": 0,
+          "evidence": [
+            "CPIAUCSL",
+            "UNRATE",
+            "DFII10"
+          ]
+        },
+        {
+          "asset": "CN",
+          "thesis": "Neutral; only the yuan cross is observed.",
+          "valuation": "Equity and credit valuations unobserved.",
+          "catalyst": "Yuan move is modest; no confirmed catalyst.",
+          "risk": "Firm dollar pressures the managed currency.",
+          "invalidate": "Yuan weakens sharply through recent range.",
+          "limits": "CN growth, prices and equity data unobserved.",
+          "macro": "Yuan modestly weaker versus dollar.",
+          "score": 0,
+          "evidence": [
+            "DEXCHUS",
+            "DTWEXBGS"
+          ]
+        },
+        {
+          "asset": "GB",
+          "thesis": "Neutral; pound weaker, UK data unobserved.",
+          "valuation": "Unobserved for UK gilts and equities.",
+          "catalyst": "None confirmed in supplied data.",
+          "risk": "Pound decline may signal unobserved stress.",
+          "invalidate": "Sterling reverses sharply with no other change.",
+          "limits": "No UK yields, inflation or equity data supplied.",
+          "macro": "Dollar per pound fell versus prior observation.",
+          "score": 0,
+          "evidence": [
+            "DEXUSUK",
+            "DTWEXBGS"
+          ]
+        },
+        {
+          "asset": "EU",
+          "thesis": "Unobserved; no euro area series in the inputs.",
+          "valuation": "Unobserved.",
+          "catalyst": "None identifiable from supplied data.",
+          "risk": "Euro transmission tentative and unmeasured.",
+          "invalidate": "Any euro-area data contradicting neutral stance.",
+          "limits": "EU growth, inflation and spreads unobserved.",
+          "macro": "Only broad dollar observed; euro cross not supplied.",
+          "score": 0,
+          "evidence": [
+            "DTWEXBGS"
+          ]
+        },
+        {
+          "asset": "JP",
+          "thesis": "Unobserved; no Japan series in the inputs.",
+          "valuation": "Unobserved.",
+          "catalyst": "None identifiable from supplied data.",
+          "risk": "Policy and currency transmission unmeasured.",
+          "invalidate": "Any Japan data contradicting neutral stance.",
+          "limits": "JP yields, inflation and equity data unobserved.",
+          "macro": "Only broad dollar observed; yen cross not supplied.",
+          "score": 0,
+          "evidence": [
+            "DTWEXBGS"
+          ]
+        },
+        {
+          "asset": "DM",
+          "thesis": "Neutral DM equity mix; internals unobserved.",
+          "valuation": "Unobserved across DM markets.",
+          "catalyst": "Lower US real yields may spill over tentatively.",
+          "risk": "Firm dollar and unobserved growth weigh on DM.",
+          "invalidate": "DM earnings data contradict neutral stance.",
+          "limits": "No DM ex-US growth, inflation or spread series.",
+          "macro": "US disinflation; dollar firm.",
+          "score": 0,
+          "evidence": [
+            "DTWEXBGS",
+            "DFII10"
+          ]
+        },
+        {
+          "asset": "EM",
+          "thesis": "Mild underweight; firm dollar is a headwind.",
+          "valuation": "Unobserved; spreads and earnings missing.",
+          "catalyst": "Dollar weakness would help; not observed.",
+          "risk": "Broad dollar rose versus prior observation.",
+          "invalidate": "Dollar falls while EM data stay stable.",
+          "limits": "No EM growth, inflation or spread series.",
+          "macro": "Broad dollar up; EM transmission tentative.",
+          "score": -1,
+          "evidence": [
+            "DTWEXBGS",
+            "DEXCHUS"
+          ]
+        }
+      ],
+      "scenarios": "Upside: disinflation persists, real yields fall, dollar softens; Government and Gold lead. Downside: growth data disappoint, dollar firms, long yields stall; Credit, REITs, EM and Commodities lag. Probabilities unassigned; growth unobserved."
+    },
+    "committee": {
+      "status": "PASS",
+      "reason": "Scores align with conservative SAA and observed macro; proxy cautions noted.",
+      "owner": "macro",
+      "repair": "none",
+      "evidence": [
+        "CPIAUCSL",
+        "DCOILWTICO",
+        "DEXCHUS",
+        "DEXUSUK",
+        "DFII10",
+        "DGS10",
+        "DGS2",
+        "DTWEXBGS",
+        "FEDFUNDS",
+        "UNRATE"
+      ],
+      "scores": {
+        "Equity": 0,
+        "Government": 1,
+        "Credit": 0,
+        "Gold": 1,
+        "Commodities": -1,
+        "REITs": 0,
+        "Cash": 0,
+        "US": 0,
+        "CN": 0,
+        "GB": 0,
+        "EU": 0,
+        "JP": 0,
+        "DM": 0,
+        "EM": -1
+      },
+      "cycle": "slowdown"
+    },
+    "strategist": {
+      "rationale": "Use half budget: just two positive views (Government, Gold) with disinflation support, but growth, spreads and non-US data unobserved. Cash floor is a feasibility input for the optimizer; adverse-risk review is separate.",
+      "intensity": "half",
+      "tool": "optimize"
+    },
+    "portfolio": {
+      "currency": "USD",
+      "rows": [
+        {
+          "id": "US",
+          "name": "US equity",
+          "strategic": 0.04583333333333336,
+          "proposed": -0.0032499999999999972,
+          "active": -0.003249999999999996,
+          "weight": 0.04258333333333336,
+          "amount": 4258.34,
+          "implemented": 0.0425834,
+          "implementationAmount": 4258.34,
+          "impact": "Within budget"
+        },
+        {
+          "id": "CN",
+          "name": "China broad (MCHI)",
+          "strategic": 2.60208521396521e-17,
+          "proposed": -1.8451149699026006e-18,
+          "active": -1.845114969902602e-18,
+          "weight": 2.4175737169749498e-17,
+          "amount": 0.0,
+          "implemented": 0.0,
+          "implementationAmount": 0.0,
+          "impact": "Within budget"
+        },
+        {
+          "id": "GB",
+          "name": "UK equity",
+          "strategic": 1.7347234759768067e-18,
+          "proposed": -1.2300766466017337e-19,
+          "active": -1.2300766466017342e-19,
+          "weight": 1.6117158113166333e-18,
+          "amount": 0.0,
+          "implemented": 0.0,
+          "implementationAmount": 0.0,
+          "impact": "Within budget"
+        },
+        {
+          "id": "EU",
+          "name": "Euro area",
+          "strategic": 0.0,
+          "proposed": 0.0,
+          "active": 0.0,
+          "weight": 0.0,
+          "amount": 0.0,
+          "implemented": 0.0,
+          "implementationAmount": 0.0,
+          "impact": "Within budget"
+        },
+        {
+          "id": "JP",
+          "name": "Japan equity",
+          "strategic": 0.0,
+          "proposed": 0.0,
+          "active": 0.0,
+          "weight": 0.0,
+          "amount": 0.0,
+          "implemented": 0.0,
+          "implementationAmount": 0.0,
+          "impact": "Within budget"
+        },
+        {
+          "id": "DM",
+          "name": "Canada",
+          "strategic": 6.938893903907227e-18,
+          "proposed": -4.920306586406935e-19,
+          "active": -4.920306586406937e-19,
+          "weight": 6.446863245266533e-18,
+          "amount": 0.0,
+          "implemented": 0.0,
+          "implementationAmount": 0.0,
+          "impact": "Within budget"
+        },
+        {
+          "id": "EM",
+          "name": "EM ex China",
+          "strategic": 1.2143064331837647e-17,
+          "proposed": -8.610536526212137e-19,
+          "active": -8.610536526212132e-19,
+          "weight": 1.1282010679216433e-17,
+          "amount": 0.0,
+          "implemented": 0.0,
+          "implementationAmount": 0.0,
+          "impact": "Within budget"
+        },
+        {
+          "id": "UST",
+          "name": "US Treasury 7\u201310y",
+          "strategic": 0.17083333333333334,
+          "proposed": 0.0032500000000000007,
+          "active": 0.0024374999999999813,
+          "weight": 0.17327083333333332,
+          "amount": 17327.08,
+          "implemented": 0.17327080000000003,
+          "implementationAmount": 17327.08,
+          "impact": "Limited by risk, position bounds or available funding"
+        },
+        {
+          "id": "GOV",
+          "name": "Ex-US sovereign",
+          "strategic": 0.1708333333333333,
+          "proposed": 0.00325,
+          "active": 0.0024374999999999813,
+          "weight": 0.1732708333333333,
+          "amount": 17327.08,
+          "implemented": 0.17327080000000003,
+          "implementationAmount": 17327.08,
+          "impact": "Limited by risk, position bounds or available funding"
+        },
+        {
+          "id": "IG",
+          "name": "USD IG credit",
+          "strategic": 0.12083333333333329,
+          "proposed": -0.0032500000000000003,
+          "active": -0.003250000000000003,
+          "weight": 0.11758333333333329,
+          "amount": 11758.33,
+          "implemented": 0.1175833,
+          "implementationAmount": 11758.33,
+          "impact": "Within budget"
+        },
+        {
+          "id": "GOLD",
+          "name": "Gold",
+          "strategic": 0.07083333333333332,
+          "proposed": 0.006500000000000001,
+          "active": 0.004874999999999977,
+          "weight": 0.0757083333333333,
+          "amount": 7570.83,
+          "implemented": 0.0757083,
+          "implementationAmount": 7570.83,
+          "impact": "Limited by risk, position bounds or available funding"
+        },
+        {
+          "id": "CMD",
+          "name": "Broad commodities",
+          "strategic": 0.0,
+          "proposed": 0.0,
+          "active": 0.0,
+          "weight": 0.0,
+          "amount": 0.0,
+          "implemented": 0.0,
+          "implementationAmount": 0.0,
+          "impact": "Excluded by mandate"
+        },
+        {
+          "id": "REIT",
+          "name": "Global REITs",
+          "strategic": 0.02083333333333334,
+          "proposed": -0.0032500000000000003,
+          "active": -0.0032499999999999994,
+          "weight": 0.01758333333333334,
+          "amount": 1758.34,
+          "implemented": 0.0175834,
+          "implementationAmount": 1758.34,
+          "impact": "Within budget"
+        },
+        {
+          "id": "CASH",
+          "name": "Local cash",
+          "strategic": 0.39999999999999997,
+          "proposed": -0.0032500000000000003,
+          "active": 5.551115123125783e-17,
+          "weight": 0.4,
+          "amount": 40000.0,
+          "implemented": 0.4,
+          "implementationAmount": 40000.0,
+          "impact": "Limited by risk, position bounds or available funding"
+        }
+      ],
+      "scenarios": [
+        {
+          "name": "Base",
+          "assumptions": "12m \u00b7 FX flat \u00b7 Inflation stable, policy neutral, demand stable, supply stable, yield +0.00%, spread +0.00%",
+          "shocks": [
+            0.030000000000000006,
+            0.030000000000000006,
+            0.030000000000000006,
+            0.030000000000000006,
+            0.030000000000000006,
+            0.030000000000000006,
+            0.030000000000000006,
+            0.03,
+            0.03,
+            0.04,
+            0.04,
+            0.019999999999999997,
+            0.020000000000000004,
+            0.0
+          ],
+          "returnRate": 0.019757082,
+          "value": 101975.7082,
+          "loss": 0.0,
+          "drivers": {
+            "Equity": 127.75020000000002,
+            "Government": 1039.6248000000003,
+            "Credit": 470.33320000000003,
+            "Gold": 302.83320000000003,
+            "Commodities": 0.0,
+            "REITs": 35.16680000000001,
+            "Cash": 0.0
+          }
+        },
+        {
+          "name": "Bull",
+          "assumptions": "12m \u00b7 FX flat \u00b7 Inflation rising mildly, policy accommodative, demand strong, supply tight, yield -1.00%, spread -1.00%, shock risk-on",
+          "shocks": [
+            0.18,
+            0.18,
+            0.18,
+            0.18,
+            0.18,
+            0.18,
+            0.18,
+            0.09,
+            0.09,
+            0.14,
+            0.03,
+            0.1,
+            0.15000000000000002,
+            0.0
+          ],
+          "returnRate": 0.060224177,
+          "value": 106022.4177,
+          "loss": 0.0,
+          "drivers": {
+            "Equity": 766.5011999999999,
+            "Government": 3118.8744000000006,
+            "Credit": 1646.1662000000001,
+            "Gold": 227.1249,
+            "Commodities": 0.0,
+            "REITs": 263.75100000000003,
+            "Cash": 0.0
+          }
+        },
+        {
+          "name": "Bear",
+          "assumptions": "12m \u00b7 FX flat \u00b7 Inflation elevated, policy tightening, demand weak, supply loose, yield +2.00%, spread +3.00%, shock risk-off",
+          "shocks": [
+            -0.15,
+            -0.15,
+            -0.15,
+            -0.15,
+            -0.15,
+            -0.15,
+            -0.15,
+            -0.09,
+            -0.09,
+            -0.21,
+            0.08,
+            -0.12,
+            -0.09999999999999999,
+            0.0
+          ],
+          "returnRate": -0.057970422999999986,
+          "value": 94202.9577,
+          "loss": 5797.042300000001,
+          "drivers": {
+            "Equity": -638.751,
+            "Government": -3118.8744000000006,
+            "Credit": -2469.2493,
+            "Gold": 605.6664000000001,
+            "Commodities": 0.0,
+            "REITs": -175.83399999999997,
+            "Cash": 0.0
+          }
+        },
+        {
+          "name": "Stress",
+          "assumptions": "12m \u00b7 FX flat \u00b7 Inflation high, policy emergency, demand collapse, supply disrupted, yield +3.50%, spread +5.00%, shock liquidity-crisis",
+          "shocks": [
+            -0.35,
+            -0.35,
+            -0.35,
+            -0.35,
+            -0.35,
+            -0.35,
+            -0.35,
+            -0.18000000000000002,
+            -0.18000000000000002,
+            -0.38500000000000006,
+            0.15,
+            -0.25,
+            -0.28,
+            0.0
+          ],
+          "returnRate": -0.1161183555,
+          "value": 88388.16445,
+          "loss": 11611.835550000003,
+          "drivers": {
+            "Equity": -1490.4189999999999,
+            "Government": -6237.748800000001,
+            "Credit": -4526.957050000001,
+            "Gold": 1135.6245000000001,
+            "Commodities": 0.0,
+            "REITs": -492.33520000000004,
+            "Cash": 0.0
+          }
+        }
+      ],
+      "audit": {
+        "weights": {
+          "US": 0.042583,
+          "CN": 0.0,
+          "GB": 0.0,
+          "EU": 0.0,
+          "JP": 0.0,
+          "DM": 0.0,
+          "EM": 0.0,
+          "UST": 0.173271,
+          "GOV": 0.173271,
+          "IG": 0.117583,
+          "GOLD": 0.075708,
+          "CMD": 0.0,
+          "REIT": 0.017583,
+          "CASH": 0.4
+        },
+        "cap": 0.08,
+        "vol": 0.04352036668666694,
+        "dd": -0.14475120615412285,
+        "hhi": 0.24172564130418003,
+        "goalFeasible": true,
+        "stresses": {
+          "Base": 0.019757082,
+          "Bull": 0.060224177,
+          "Bear": -0.057970422999999986,
+          "Stress": -0.1161183555
+        }
+      },
+      "checks": {
+        "budget": true,
+        "volatility": true,
+        "weights": true,
+        "active": true,
+        "stress": true
+      },
+      "expected": 0.04055353248653856,
+      "gap": 0.020553532486538562,
+      "maximum": 0.06199630095418742,
+      "ticket": 50,
+      "residual": 0.0,
+      "drawdownAmount": 14475.120615412285,
+      "riskShares": [
+        0.08113935657881086,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.23952882904492995,
+        0.2536417957742775,
+        0.13818960976010206,
+        0.0709431053204935,
+        0.0,
+        0.03451066053646974,
+        0.18204664298491627
+      ],
+      "activeBudget": 1.0
+    },
+    "risk": {
+      "status": "PASS",
+      "reason": "Scores within limit; cash floor forces feasibility; concentration driven by mandated cash, not a breach.",
+      "owner": "strategist",
+      "repair": "none",
+      "evidence": [
+        "CPIAUCSL",
+        "DCOILWTICO",
+        "DEXCHUS",
+        "DEXUSUK",
+        "DFII10",
+        "DGS10",
+        "DGS2",
+        "DTWEXBGS",
+        "FEDFUNDS",
+        "UNRATE"
+      ]
+    },
+    "report": {
+      "summary": "Judgment: committee and risk panel passed a conservative strategic stance with modest Government and Gold overweights, mild Commodities and EM underweights, and a mandated cash floor; disinflation and softer real yields support duration, while growth, spreads and non-US data remain unobserved.",
+      "risks": "Judgment: key risks are unobserved growth and earnings, unobserved credit spreads, sticky long yields reversing, firm dollar pressuring EM and Commodities, and the concentration implied by the requested cash reserve; loss screen was not requested, so adverse-risk review is separate.",
+      "monitor": "Judgment: track US prices, oil, real and nominal yields, curve slope, broad dollar, funds rate and unemployment; treat EU, JP, DM, EM growth and spreads, term premium and fiscal path as unobserved until supplied.",
+      "evidence": [
+        "CPIAUCSL",
+        "DCOILWTICO",
+        "DEXCHUS",
+        "DEXUSUK",
+        "DFII10",
+        "DGS10",
+        "DGS2",
+        "DTWEXBGS",
+        "FEDFUNDS",
+        "UNRATE"
+      ]
+    },
+    "ratings": [
+      {
+        "asset": "Equity",
+        "thesis": "Neutral; earnings unobserved, discount rate support only partial.",
+        "valuation": "Unobserved; cannot judge earnings yield versus real yields.",
+        "catalyst": "Lower real yields; firm dollar a headwind.",
+        "risk": "Earnings and growth data unobserved for all regions.",
+        "invalidate": "Real yields rise materially while dollar stays firm.",
+        "limits": "No earnings, margins or regional equity data supplied.",
+        "macro": "Disinflation, lower long yields, firmer dollar.",
+        "score": 0,
+        "evidence": [
+          "DFII10",
+          "DGS10",
+          "DTWEXBGS"
+        ],
+        "confidence": "Medium",
+        "approved": true,
+        "asof": "2026-12-16",
+        "expiry": "2027-01-15"
+      },
+      {
+        "asset": "Government",
+        "thesis": "Modest overweight; long yields and real yields fell.",
+        "valuation": "Ten-year yield down versus prior month observation.",
+        "catalyst": "Continued disinflation supports duration.",
+        "risk": "Policy path and term premium unobserved.",
+        "invalidate": "Ten-year yield reverses and real yields climb.",
+        "limits": "No issuance, term premium or non-US sovereign data.",
+        "macro": "Front end flat, long end lower, slope narrower.",
+        "score": 1,
+        "evidence": [
+          "DGS10",
+          "DGS2",
+          "FEDFUNDS",
+          "DFII10"
+        ],
+        "confidence": "Medium",
+        "approved": true,
+        "asof": "2026-12-16",
+        "expiry": "2027-01-15"
+      },
+      {
+        "asset": "Credit",
+        "thesis": "Neutral; spread and default data unobserved.",
+        "valuation": "Cannot assess; no spread series supplied.",
+        "catalyst": "Stable policy rate and softer long yields.",
+        "risk": "Firm dollar and unobserved growth strain issuers.",
+        "invalidate": "Spreads widen sharply or funding costs jump.",
+        "limits": "Credit spreads, issuance and defaults unobserved.",
+        "macro": "Fed funds flat; growth unobserved.",
+        "score": 0,
+        "evidence": [
+          "FEDFUNDS",
+          "DTWEXBGS",
+          "DGS10"
+        ],
+        "confidence": "Medium",
+        "approved": true,
+        "asof": "2026-12-16",
+        "expiry": "2027-01-15"
+      },
+      {
+        "asset": "Gold",
+        "thesis": "Modest overweight; lower real yields and weaker oil.",
+        "valuation": "Real yield fell versus prior observation.",
+        "catalyst": "Further real-yield decline supports the metal.",
+        "risk": "Firm dollar offsets real-yield support.",
+        "invalidate": "Real yields rise and dollar strengthens together.",
+        "limits": "No gold price, flows or official-sector demand data.",
+        "macro": "Real yields down; dollar index up.",
+        "score": 1,
+        "evidence": [
+          "DFII10",
+          "DTWEXBGS",
+          "DCOILWTICO"
+        ],
+        "confidence": "Medium",
+        "approved": true,
+        "asof": "2026-12-16",
+        "expiry": "2027-01-15"
+      },
+      {
+        "asset": "Commodities",
+        "thesis": "Underweight; oil fell and dollar firmed.",
+        "valuation": "WTI down versus prior month observation.",
+        "catalyst": "Supply data unobserved; none confirmed.",
+        "risk": "Firm dollar adds headwind to dollar-priced supply.",
+        "invalidate": "Oil rebounds with a softening dollar.",
+        "limits": "No inventories, OPEC or supply series supplied.",
+        "macro": "Oil down; broad dollar up.",
+        "score": -1,
+        "evidence": [
+          "DCOILWTICO",
+          "DTWEXBGS"
+        ],
+        "confidence": "Medium",
+        "approved": true,
+        "asof": "2026-12-16",
+        "expiry": "2027-01-15"
+      },
+      {
+        "asset": "REITs",
+        "thesis": "Neutral; lower long yields help, financing unobserved.",
+        "valuation": "Cap rates and NAVs unobserved.",
+        "catalyst": "Lower ten-year yield eases discounting.",
+        "risk": "Financing costs and occupancy data unobserved.",
+        "invalidate": "Long yields reverse or financing conditions tighten.",
+        "limits": "No cap rate, leverage or supply series supplied.",
+        "macro": "Long yields down; policy rate flat.",
+        "score": 0,
+        "evidence": [
+          "DGS10",
+          "FEDFUNDS"
+        ],
+        "confidence": "Medium",
+        "approved": true,
+        "asof": "2026-12-16",
+        "expiry": "2027-01-15"
+      },
+      {
+        "asset": "Cash",
+        "thesis": "Neutral; funds rate flat near long yields.",
+        "valuation": "Cash yield close to two-year yield.",
+        "catalyst": "Held flat for another observation.",
+        "risk": "Real yield erosion if inflation reaccelerates.",
+        "invalidate": "Funds rate falls sharply versus long yields.",
+        "limits": "No T-bill curve or money-market data supplied.",
+        "macro": "Effective funds rate unchanged.",
+        "score": 0,
+        "evidence": [
+          "FEDFUNDS",
+          "DGS2",
+          "DFII10"
+        ],
+        "confidence": "Medium",
+        "approved": true,
+        "asof": "2026-12-16",
+        "expiry": "2027-01-15"
+      },
+      {
+        "asset": "US",
+        "thesis": "Neutral US equity mix; regional internals unobserved.",
+        "valuation": "Sector and style valuations unobserved.",
+        "catalyst": "Disinflation and softer long yields.",
+        "risk": "Growth and earnings data unobserved.",
+        "invalidate": "Real yields rise with firm dollar alongside weak earnings.",
+        "limits": "No US sector, earnings or breadth data supplied.",
+        "macro": "US disinflation; unemployment slightly lower.",
+        "score": 0,
+        "evidence": [
+          "CPIAUCSL",
+          "UNRATE",
+          "DFII10"
+        ],
+        "confidence": "Low",
+        "approved": true,
+        "asof": "2026-12-16",
+        "expiry": "2027-01-15"
+      },
+      {
+        "asset": "CN",
+        "thesis": "Neutral; only the yuan cross is observed.",
+        "valuation": "Equity and credit valuations unobserved.",
+        "catalyst": "Yuan move is modest; no confirmed catalyst.",
+        "risk": "Firm dollar pressures the managed currency.",
+        "invalidate": "Yuan weakens sharply through recent range.",
+        "limits": "CN growth, prices and equity data unobserved.",
+        "macro": "Yuan modestly weaker versus dollar.",
+        "score": 0,
+        "evidence": [
+          "DEXCHUS",
+          "DTWEXBGS"
+        ],
+        "confidence": "Low",
+        "approved": true,
+        "asof": "2026-12-16",
+        "expiry": "2027-01-15"
+      },
+      {
+        "asset": "GB",
+        "thesis": "Neutral; pound weaker, UK data unobserved.",
+        "valuation": "Unobserved for UK gilts and equities.",
+        "catalyst": "None confirmed in supplied data.",
+        "risk": "Pound decline may signal unobserved stress.",
+        "invalidate": "Sterling reverses sharply with no other change.",
+        "limits": "No UK yields, inflation or equity data supplied.",
+        "macro": "Dollar per pound fell versus prior observation.",
+        "score": 0,
+        "evidence": [
+          "DEXUSUK",
+          "DTWEXBGS"
+        ],
+        "confidence": "Low",
+        "approved": true,
+        "asof": "2026-12-16",
+        "expiry": "2027-01-15"
+      },
+      {
+        "asset": "EU",
+        "thesis": "Unobserved; no euro area series in the inputs.",
+        "valuation": "Unobserved.",
+        "catalyst": "None identifiable from supplied data.",
+        "risk": "Euro transmission tentative and unmeasured.",
+        "invalidate": "Any euro-area data contradicting neutral stance.",
+        "limits": "EU growth, inflation and spreads unobserved.",
+        "macro": "Only broad dollar observed; euro cross not supplied.",
+        "score": 0,
+        "evidence": [
+          "DTWEXBGS"
+        ],
+        "confidence": "Low",
+        "approved": true,
+        "asof": "2026-12-16",
+        "expiry": "2027-01-15"
+      },
+      {
+        "asset": "JP",
+        "thesis": "Unobserved; no Japan series in the inputs.",
+        "valuation": "Unobserved.",
+        "catalyst": "None identifiable from supplied data.",
+        "risk": "Policy and currency transmission unmeasured.",
+        "invalidate": "Any Japan data contradicting neutral stance.",
+        "limits": "JP yields, inflation and equity data unobserved.",
+        "macro": "Only broad dollar observed; yen cross not supplied.",
+        "score": 0,
+        "evidence": [
+          "DTWEXBGS"
+        ],
+        "confidence": "Low",
+        "approved": true,
+        "asof": "2026-12-16",
+        "expiry": "2027-01-15"
+      },
+      {
+        "asset": "DM",
+        "thesis": "Neutral DM equity mix; internals unobserved.",
+        "valuation": "Unobserved across DM markets.",
+        "catalyst": "Lower US real yields may spill over tentatively.",
+        "risk": "Firm dollar and unobserved growth weigh on DM.",
+        "invalidate": "DM earnings data contradict neutral stance.",
+        "limits": "No DM ex-US growth, inflation or spread series.",
+        "macro": "US disinflation; dollar firm.",
+        "score": 0,
+        "evidence": [
+          "DTWEXBGS",
+          "DFII10"
+        ],
+        "confidence": "Low",
+        "approved": true,
+        "asof": "2026-12-16",
+        "expiry": "2027-01-15"
+      },
+      {
+        "asset": "EM",
+        "thesis": "Mild underweight; firm dollar is a headwind.",
+        "valuation": "Unobserved; spreads and earnings missing.",
+        "catalyst": "Dollar weakness would help; not observed.",
+        "risk": "Broad dollar rose versus prior observation.",
+        "invalidate": "Dollar falls while EM data stay stable.",
+        "limits": "No EM growth, inflation or spread series.",
+        "macro": "Broad dollar up; EM transmission tentative.",
+        "score": -1,
+        "evidence": [
+          "DTWEXBGS",
+          "DEXCHUS"
+        ],
+        "confidence": "Low",
+        "approved": true,
+        "asof": "2026-12-16",
+        "expiry": "2027-01-15"
+      }
+    ]
+  },
+  "resultHash": "aaf43376837348af31580388f244bc4c244349a79c26bd5bd694b21a5d231aa8"
+}

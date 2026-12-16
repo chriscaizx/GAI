@@ -17,8 +17,9 @@ def deliver(r):
     if not all(k in a for k in STAGES) or not all(a[k]['status']=='PASS' for k in ('committee','risk')):
         raise ValueError('Incomplete reviews')
     if r['snapshot']!=fresh(r['profile'])['hash']:raise ValueError('New snapshot. Restart.')
-    from .guard import check_evidence
+    from .guard import check_evidence,check_macro
     check_evidence(a["lookup"],now())
+    check_macro(a['macro'],a['lookup'])
     if digest(a['portfolio'])!=r['tools'][-1]['digest']:raise ValueError('Candidate changed')
     if not all(a['portfolio']['checks'].values()):raise ValueError('Financial gate')
     from .finance import confidence

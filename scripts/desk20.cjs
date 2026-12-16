@@ -50,6 +50,17 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:ass
    }
  }else if(await page.getByRole('button',{name:'Offline replay'}).count())await click('Offline replay')
  await page.getByText('CIO investment outlook',{exact:true}).waitFor()
+ if(mode==='offline'){
+   const file=page.waitForEvent('download')
+   await click('Export study JSON')
+   const report=JSON.parse(fs.readFileSync(await (await file).path(),'utf8'))
+   assert.deepStrictEqual(report,JSON.parse(fs.readFileSync('docs/evidence/gai20_runtime/replay.json','utf8')))
+   assert.equal(await page.locator('.mat20 article').count(),report.result.ratings.length)
+   for(const [i,x] of report.result.portfolio.rows.entries()){
+      assert((await page.locator('.attr20 .top').nth(i).innerText()).includes((x.weight*100).toFixed(2)+'%'))
+   }
+   console.log('Full export and displayed target rows matched')
+ }
  for(const width of [1440,390,320]){
    await page.setViewportSize({width,height:920})
    await page.locator('.mat20 summary').first().click()
@@ -58,6 +69,10 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:ass
    const state=await page.evaluate(()=>[document.body.scrollWidth,document.querySelectorAll('.mat20 article').length,document.querySelectorAll('.attr20 article.row').length,document.querySelectorAll('.attr20 .sc').length])
    console.log(width,state)
    assert(state[0]<=width&&state[1]>=7&&state[2]===14&&state[3]===4)
+   const overflow=await page.locator('.deskResearch *').evaluateAll(el=>el.filter(e=>e.clientWidth>0 && e.scrollWidth>e.clientWidth+3 && getComputedStyle(e).overflowX!=='auto').map(e=>e.tagName+'.'+e.className))
+   console.log('overflow',overflow.slice(0,6))
+   await page.evaluate(()=>window.scrollTo(0,0))
+   await page.waitForTimeout(350)
    if(mode!=='market'&&width!==320)await page.screenshot({path:'runtime/study'+width+'.png',fullPage:true})
  }
  assert.deepEqual(errors,[])

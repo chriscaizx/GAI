@@ -3,6 +3,7 @@ export function Attribution({ portfolio: p }: { portfolio: any }) {
     new Intl.NumberFormat(undefined, { style: "currency", currency: p.currency, maximumFractionDigits: 2 }).format(n || 0);
   const pct = (n: number) => `${((n || 0) * 100).toFixed(2)}%`;
   const max = Math.max(...p.rows.flatMap((r: any) => [r.strategic, r.weight, Math.abs(r.active)]), 0.01);
+  const maxActive=Math.max(.00001,...p.rows.map((r:any)=>Math.abs(r.active)));
   const bar = (v: number, cls: string) => (
     <span className={cls} style={{ width: `${(Math.abs(v) / max) * 100}%` }} title={pct(v)} />
   );
@@ -24,15 +25,14 @@ export function Attribution({ portfolio: p }: { portfolio: any }) {
             </div>
             <div className="track" style={{ marginTop: 4 }} aria-label={`active ${pct(r.active)}`}>
               <i className="zero" />
-              <span className="ac" style={r.active >= 0 ? { left: "50%", width: `${(r.active / max) * 50}%` } : { right: "50%", width: `${(-r.active / max) * 50}%` }} />
+              <span className="ac" style={r.active >= 0 ? { left: "50%", width: `${(r.active / maxActive) * 50}%` } : { right: "50%", width: `${(-r.active / maxActive) * 50}%` }} />
             </div>
             <details>
-              <summary>Details · {cur(r.amount)}</summary>
+              <summary>Δ {pct(r.active)} · {cur(r.amount)}</summary>
               <dl>
                 <dt>Strategic</dt><dd>{pct(r.strategic)}</dd><dt>Proposed Δ</dt><dd>{pct(r.proposed)}</dd><dt>Approved Δ</dt><dd>{pct(r.active)}</dd><dt>Implementation</dt><dd>{cur(r.implementationAmount)}</dd>
                 <dt>Implemented</dt><dd>{pct(r.implemented)}</dd>
-                </dl><p>{r.impact}</p><dl>
-              </dl>
+                </dl><p>{r.impact}</p>
             </details>
           </article>
         ))}

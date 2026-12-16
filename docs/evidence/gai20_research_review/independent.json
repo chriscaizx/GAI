@@ -1,0 +1,31 @@
+{
+  "original": {
+    "summary": "US disinflation and softer labor data pull front-end yields and real yields lower; broad dollar firm. Cross-country reads limited to observed US, CN, GB; EU, JP, DM, EM unobserved.",
+    "regime": "Disinflationary slowdown with easing real yields; growth direction unconfirmed.",
+    "countries": "US: CPI down, unemployment down, curve less inverted. CN: yuan slightly weaker (CNY/USD up). GB: pound weaker vs dollar. EU, JP, DM, EM unobserved.",
+    "drivers": "Prices and jobs improved slightly; oil lower; long yields and real yields fell; broad dollar rose; policy rate flat.",
+    "policy": "Fed funds unchanged; market yields imply easing expectations. Fiscal stance unobserved.",
+    "implications": "Duration supportive; credit spread risk unobserved; dollar strength a headwind for EM and gold; REITs rate-sensitive.",
+    "base": "Gradual disinflation, stable policy, mild easing in yields over twelve months.",
+    "bull": "Further disinflation and softer jobs accelerate rate cuts; duration and REITs lead.",
+    "bear": "Sticky prices or dollar strength delay easing; long yields and credit risk rise.",
+    "risks": "Dollar strengthening on weak global data; oil reversal; unobserved fiscal and spread data; policy uncertainty.",
+    "limits": "No US CPI core, spreads, EU/JP/DM/EM data, fiscal or growth nowcast observed. Revisions lag.",
+    "evidence": [
+      "CPIAUCSL",
+      "UNRATE",
+      "FEDFUNDS",
+      "DFII10",
+      "DGS10",
+      "DGS2",
+      "DTWEXBGS",
+      "DCOILWTICO",
+      "DEXCHUS",
+      "DEXUSUK"
+    ],
+    "cycle": "slowdown"
+  },
+  "reason": "Independent review rejected curve and unemployment statements. Superseded by research 0848714c.",
+  "originalHash": "67e94b71f89c4a754d746a22aaf11bedf85a13acfec823b8e2ffe2f914311092",
+  "status": "BLOCKED"
+}

@@ -6,7 +6,7 @@ import threading,time,json,sys,uuid
 from pathlib import Path
 from scripts.compare11 import example
 
-def challenge(evidence):
+def challenge(evidence,prior=None):
     p=dict(example('US'),classes=['Government','Gold','Cash'],reserve=.1,liquidity=0,loss=None)
     a={k:evidence[k] for k in ['lookup','macro','plan','assets']}
     a['assets']['views']=[v for v in a['assets']['views'] if v['asset'] in coverage(p)]
@@ -16,9 +16,15 @@ def challenge(evidence):
            completed=[],events=[],budget=6,deadline=time.time()+420,calls=[],repairs=[])
     ctx=Session(r,lambda _:None,Ark(),threading.Event())
     result=dict(experiment='Adversarial fixture. Gold thesis contradicts negative score. No such claim submitted to investors.',injected=gold)
-    v=ctx.call('committee')
+    if prior:
+        assert prior['injected']==gold
+        r.update(calls=prior['calls'],events=prior['events'])
+        v=prior['initial']
+        a['committee']=v
+    else:v=ctx.call('committee')
     result['initial']=v
-    if v['status']=='REVISE' and v['owner']=='assets':
+    if v['status']=='REVISE' and v['owner'] in ('assets','strategist'):
+        v=dict(v,owner='assets')
         ctx.repair('committee',v,['assets','committee'])
         result['revision']=next(x for x in ctx.call('assets')['views'] if x['asset']=='Gold')
         result['second']=ctx.call('committee')

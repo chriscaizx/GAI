@@ -14,6 +14,8 @@ function save(r:any){
 }
 export function Desk({p,available,go}:any){
  const {run,error,busy,send,open}=useDesk()
+ const [versions,setVersions]=useState<any>({})
+ useEffect(()=>{fetch("/api/config").then(x=>x.json()).then(x=>setVersions(x.versions)).catch(()=>{})},[run?.id,run?.status])
  const [demo,setDemo]=useState(!available)
  const [list,setList]=useState<any[]>([])
  const [extra,setExtra]=useState<any>({liquidity:'',reserve:'',loss:''})
@@ -38,14 +40,14 @@ export function Desk({p,available,go}:any){
  {error&&!demo&&<p role="alert">{error}</p>}
  {r&&<div className="drLayout"><aside><Timeline run={r}/>
  {!demo&&<div className="drBtns">{r.status==='RUNNING'&&<button className="secondary" disabled={busy} onClick={()=>send('cancel')}>Cancel after current call</button>}{r.status==='PAUSED'&&<button className="btn" onClick={()=>send('resume')}>Resume</button>}<button className="secondary" onClick={()=>open(r.id)}>Check status</button></div>}
- <p>{r.source} · {r.asof} · {r.private?'Memory only':'Local record'}</p>
+ <p>Risk inputs · {r.source} · {r.asof} · {r.private?'Memory only':'Local record'}</p>
  <details><summary>Audit · {r.calls.length} calls</summary>{r.calls.map((x:any,i:number)=><p key={i}>{x.role} · {x.model||x.status} · {x.tokens} tokens</p>)}
  {r.repairs.map((v:any)=><p key={v.findingId}>{v.owner} · {v.problem} → {v.requiredRepair}</p>)}</details></aside>
- <main><section className="panel"><small>{r.profile.country} · {r.profile.risk} · {r.profile.horizon}y · {r.profile.method} · {r.profile.mode} · {r.created.slice(0,16)} UTC</small>
+ <main>{r.profile.mode==='market'&&versions?.[r.profile.country]!==r.snapshot&&<p className="notice">Frozen study · market version changed or unavailable. Start a fresh study before using these views.</p>}<section className="panel"><small>{r.profile.country} · {r.profile.risk} · {r.profile.horizon}y · Goal {pct(r.profile.target)} · {r.profile.method} · {r.profile.mode} · {r.created.slice(0,16)} UTC</small>
  <h2>{z?'CIO investment outlook':r.status}</h2>
  {r.error&&<p role="alert">{r.error}</p>}
  {!z&&<p>{r.events.at(-1)?.message} · No approved allocation yet.</p>}
- {z&&<><p>{z.report.summary}</p><p><b>Watch</b> · {z.report.monitor}</p><p>{z.report.risks}</p>
+ {z&&<><details><summary>CIO brief &amp; research assignments</summary><p>{z.plan.focus}</p><p>{z.plan.macro}</p><p>{z.plan.assets}</p></details><p>{z.report.summary}</p><p>Views are relative to the strategic mix. Exclusions, cash needs and zero holdings can prevent implementation. Only approved changes in the allocation table affect the target.</p><p><b>Watch</b> · {z.report.monitor}</p><p>{z.report.risks}</p>
  <p><b>Independent review · {z.risk.status}</b> {z.risk.reason}</p>
  {r.profile.mode==='market'&&<p>External review covers public research and policy only. Private numerical checks run locally.</p>}
  {!r.private&&r.profile.mode!=='market'&&<button className="secondary" onClick={()=>save(r)}>Export study JSON</button>}</>}</section>
@@ -58,9 +60,10 @@ export function Desk({p,available,go}:any){
  <div className="drGrid">{Object.entries({'Estimated return':q.expected,'Volatility':q.audit.vol,'Risk ceiling':q.audit.cap,'Return less goal':q.gap,'Feasible maximum':q.maximum,'Simulated drawdown':q.audit.dd}).map(([k,v]:any)=><div key={k}><small>{k}</small><h3>{pct(v)}</h3></div>)}</div>
  <p>{q.audit.goalFeasible?'Goal within estimated range.':'Target exceeds the estimated feasible maximum.'} Estimates use historical inputs. No guarantees.</p>
  <p>Simulated drawdown on capital {q.currency} {q.drawdownAmount.toFixed(2)} · Illustrative ticket {q.ticket} · Extra cash {q.residual.toFixed(2)}. Fractional holdings assumed. Actual minimums, fees and eligibility unverified.</p>
+ <p>Cash floor requested {pct(Math.max(r.profile.reserve,r.profile.liquidity))} · Turnover budget up to 6% · {z.strategist.intensity} intensity. Scenarios are conditional illustrations with flat FX, zero cash interest and assumed duration. No probabilities.</p>
  <Attribution portfolio={q}/></section>
  <section className="panel"><h3>Evidence ledger</h3>{z.lookup.map((f:any)=><details key={f.id}><summary>{f.id} · {f.date||f.status} · {f.indicator}</summary>{f.url&&<p>{f.value} {f.unit} · previous {f.previous} on {f.previousDate} · <a href={f.url}>FRED</a> · retrieved {f.retrieved} · release date unverified</p>}</details>)}
- <p>Research expires on evidence changes or the stated review date. Baseline history excludes current AI views.</p></section></>}
+ <p>Geography codes · DM Canada, EU euro area, EM emerging ex China. Indirect exposures and hedging may be unknown. Research expires on evidence changes or the stated review date. Baseline history excludes current AI views.</p></section></>}
  </main></div>}
  </div>
 }

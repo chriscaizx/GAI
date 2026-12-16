@@ -139,3 +139,30 @@ def test_unavailable_tools_and_model(tmp_path,monkeypatch):
     ctx.a=r['artifacts']
     monkeypatch.setattr(ctx,'ask',lambda *args:dict(codes=['BAD']))
     with pytest.raises(ValueError):ctx.lookup()
+
+def test_cio_independent_correction():
+    from gai.desk.guard import check_macro
+    rows=[dict(id=k,status='observed',value=v,previous=u,date='2026-12-11')
+          for k,v,u in [('DGS10',4.9,5.1),('DGS2',4.7,4.8),('UNRATE',4,4.1)]]
+    m=dict(summary='Yield curve flattened',regime='Mixed',countries='US',drivers='Firm dollar',policy='Stable')
+    check_macro(m,rows)
+    for error in ['Curve less inverted','Softer labor data']:
+        with pytest.raises(ValueError):check_macro(dict(m,summary=error),rows)
+
+def test_archived_result_and_recompute():
+    import json
+    from pathlib import Path
+    from gai.desk.research import digest
+    from gai.desk.guard import check_macro
+    r=json.loads(Path('docs/evidence/gai20_runtime/replay.json').read_text())
+    a=r['result']
+    assert r['resultHash']==digest(a)
+    assert a['risk']['status']==a['committee']['status']=='PASS'
+    assert len(set(x['role'] for x in r['calls']))==5
+    check_macro(a['macro'],a['lookup'])
+    panel=demo_case(r['profile']['country'])[0]
+    assert r['snapshot']==panel['hash']
+    out=construct(r['profile'],panel,a)
+    assert np.allclose([x['weight'] for x in a['portfolio']['rows']],[x['weight'] for x in out['rows']],atol=1e-8)
+    assert sum(abs(x['active']) for x in out['rows'])>.001
+    assert all(x['implementationAmount']==y['implementationAmount'] for x,y in zip(out['rows'],a['portfolio']['rows']))
