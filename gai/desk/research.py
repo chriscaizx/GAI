@@ -9,6 +9,7 @@ from .graph import packet
 from .coverage_policy import split_coverage, supplement, review_policy
 from .scope import review_scope, simulated_limits
 from .quality import assess,check_revision,check_ratings
+from .evidence_registry import check_supported_rating, summarize_scope
 from .guard import check_evidence,derived,check_macro
 from .feeds import collect, CAT
 from gai.registry import CLASS, EQUITIES
@@ -157,7 +158,14 @@ class Session:
             del fields['evidence'],fields['contrary']
             fields['signals']='object mapping each relevant observed ID to support or counter'
             payload['format']='Return JSON with views and scenarios. One row per exact coverage key. Each text 3-8 words. Each signals is a JSON object with at least one support entry. Add counter entries for opposing indications when observed. Keys only from permittedEvidence. No separate evidence or contrary fields. Only assess the seven classes. Scope proxy views to documented transmission channels and disclose missing direct inputs. Never claim local fundamentals from US data. No unsupported valuations. Apply repair instructions to scores. score is an integer -2 to 2, or null (not rated) when evidence is insufficient for that class; use null, never 0, for an unrated class. Neutral 0 requires sufficient evidenced quality; otherwise mark null.'
+            payload['evidenceCoverage']={
+                k: summarize_scope(k,a['lookup'],self.r['created'][:10],p['country'])
+                for k in self.keys
+            }
+            payload['format'] += ' Numeric scores require direct cited support in this scope. Use null for macro-only or insufficient evidence. Include contextual citations separately as research rationale.'
             payload['exampleSignals']={payload['permittedEvidence'][0]:'support',payload['permittedEvidence'][1]:'counter'}
+        if stage=='macro':
+            payload['format'] += ' Follow observedChanges. When unemployment falls, do not describe observed jobs or growth weakness based on that indicator. Place unsupported downside hypotheses only in the bear scenario.'
         if stage=='committee':payload['format']+=' scores is an object mapping ONLY every class coverage key to the integer proposed in views, or null where the view is marked not rated. A null score is explicit insufficient evidence, distinct from evidenced Neutral 0. PASS must keep proposed scores including nulls; if inconsistent or unsupported request REVISE.'
         if stage in ('committee','risk'):payload['format']+=' owner is always one of macro, assets, strategist even on PASS. Prioritize the actual responsible author. repair string "none" for PASS.'
         if stage in ('committee','risk') and self.r['repairs']:
@@ -171,6 +179,8 @@ class Session:
                 if stage=='assets':
                     for view in x['views']:
                         view['quality']=assess(view,a['lookup'],self.r['created'][:10])
+                        view['quality']['evidenceCoverage']=check_supported_rating(
+                            view,a['lookup'],self.r['created'][:10],p['country'])
                     check_ratings(x['views'])
                 check_revision(stage,x,self.r['repairs'],digest)
                 if stage=='macro':check_macro(x,a['lookup'])

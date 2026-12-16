@@ -1,0 +1,106 @@
+{
+  "status": "PAUSED",
+  "stage": "macro",
+  "error": "Handoff macro \u00b7 Unemployment fell. Jobs or growth weakness needs independent data. Label hypotheses.",
+  "calls": [
+    {
+      "role": "cio",
+      "stage": "plan",
+      "kind": "research",
+      "inputHash": "f59d234c612e54a0d6772646d0e9d374c514cd3e60cdf0ef01a4c91ffe2b708e",
+      "promptHash": "5e14dbae1f9f32da803744d41cdb5764b7c85af5f9072e2300e54e0ce276b89a",
+      "time": "2026-12-16T13:02:03.752248+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 747,
+      "sha256": "e478865656adc3c96227e334eda199b250a5780182540440611e1d4a9156f4a4"
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "function",
+      "inputHash": "c997a4d7beb96988ed7f7aa774cb69d7f161e755b8ee3d209b3d7eec57c8b580",
+      "promptHash": "b46207d81303ccc477d9cee29ef8d7bc86719f316cd39455bb3093c946b4ef72",
+      "time": "2026-12-16T13:02:09.605213+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 630,
+      "sha256": "11e7944f69260eb5654b31400fb541e162b91419c8a917008036181f9be90f99"
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "function",
+      "inputHash": "596d58b169c70929e4f909e9a7f356252054895f0236d98df412c0dcd8aaafbc",
+      "promptHash": "c041f0898065f907326697cefba448fcab18d36dd29f1e5f61bae84e9bae7e3d",
+      "time": "2026-12-16T13:02:09.606245+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 640,
+      "sha256": "3e30111c730eaae381b3d246a544fea3abec4a357d33a36bd0a4a9ea61d660ce"
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "research",
+      "inputHash": "a17c8599468a2443784dedb6350917a054062867bc93ca13318474d80e580313",
+      "promptHash": "30dc9577bdbbcbf7e667419c7e248bbc15c1a05169dbb462291f55d9aff0c510",
+      "time": "2026-12-16T13:02:37.721126+00:00",
+      "status": "failed"
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "research",
+      "inputHash": "24712d147199cefa81bc6455384e144f5bd6eaa6d2772b3cf774576e6682ea98",
+      "promptHash": "30dc9577bdbbcbf7e667419c7e248bbc15c1a05169dbb462291f55d9aff0c510",
+      "time": "2026-12-16T13:03:38.909589+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 2156,
+      "sha256": "8b7a63ba7be8be3f61daa2c4174d51948967858f50584eada8d82a4f10729995"
+    }
+  ],
+  "tools": [
+    {
+      "tool": "lookup",
+      "requested": [
+        [
+          "UNRATE",
+          "CPIAUCSL",
+          "FEDFUNDS",
+          "DGS3MO",
+          "PCEPI",
+          "M2SL"
+        ],
+        [
+          "DGS10",
+          "DGS2",
+          "DFII10",
+          "DGS3MO",
+          "PCEPI",
+          "DTWEXBGS",
+          "M2SL"
+        ]
+      ],
+      "supplemental": [],
+      "returned": [
+        "CPIAUCSL",
+        "DFII10",
+        "DGS10",
+        "DGS2",
+        "DGS3MO",
+        "DTWEXBGS",
+        "FEDFUNDS",
+        "M2SL",
+        "PCEPI",
+        "UNRATE"
+      ],
+      "time": "2026-12-16T13:02:37.714997+00:00"
+    }
+  ],
+  "created": "2026-12-16T13:02:03.750564+00:00",
+  "methodology": "2.1.1",
+  "run": "d9e6ee3c",
+  "result_http": 409
+}

@@ -1,0 +1,9 @@
+{
+  "worker": "kimi",
+  "model": "kimi-k3-1-pro-261024",
+  "status": "completed",
+  "id": "resp_0217974262382759edf0e0ee26768cc2671203f92c942c0a53a14",
+  "tokens": 318,
+  "sha256": "92b74084d5eeda2e990d32a5d24e16d3422b1b2f33c739468cb5b14fcda6e211",
+  "usable": true
+}

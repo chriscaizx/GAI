@@ -21,3 +21,7 @@ Start after Codex accepts the backend contract. Work directly from your own deve
 ## Acceptance
 
 Each handoff lists changed files and purpose, implementation summary, test commands and results, remaining issues, and the exact review locations. Include a sanitized receipt for each real model call. Kimi runs regular regression checks. Codex reviews key financial and permissions diffs, confirms the contract with Doubao, and independently verifies the final flow. Run one synthetic-portfolio browser study using an authorized real model, and keep verified and blocked records distinct. Git checkpoint before release. Founder retains deployment and spending approval.
+
+## Frontend contract for this checkpoint
+
+Within `result.ratings[]`, consume optional `quality.evidenceCoverage` with shape `{state: "direct" | "macro" | "insufficient", scope: string, direct: string[], macro: string[], rejected: Record<string,string>}`. It describes the sources cited by that view. It does not express confidence or committee approval. Show the class and decision separately. Null score means not rated, even when a macro transmission signal is present. Numeric zero depicts an approved Neutral only when the run is verified. Missing coverage metadata on an archived study stays visually distinct from a fresh study with insufficient evidence. Do not expose any raw provider diagnostics or model trace. Attach screenshots at desktop and mobile widths using synthetic data.

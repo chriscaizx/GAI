@@ -1,0 +1,147 @@
+import math
+from collections import Counter
+from dataclasses import dataclass, field
+from datetime import date
+from typing import Mapping
+
+from .feeds import CAT
+
+SUPPORTED_CLASSES = frozenset({
+    "Equity", "Government", "Credit", "Gold", "Commodities", "REITs", "Cash",
+})
+
+
+@dataclass(frozen=True)
+class EvidenceSpec:
+    source: str
+    id: str
+    unit: str
+    max_age_days: int
+    asset_classes: frozenset
+    kind: str
+    geographic_scope: str
+    macro_targets: frozenset = field(default_factory=frozenset)
+    global_transmission: bool = False
+
+
+# Catalog scope is set by the server. Oil is an input for commodities research.
+# It is not direct evidence of returns for a diversified commodity basket.
+_CONTEXT = {
+    "UNRATE": {"Equity", "Credit", "REITs"},
+    "CPIAUCSL": {"Government", "Gold", "Commodities"},
+    "PCEPI": {"Government", "Gold", "Commodities"},
+    "FEDFUNDS": {"Cash", "Government", "Credit", "REITs"},
+    "DGS3MO": {"Cash", "Government"},
+    "DGS2": {"Government", "Equity", "Credit", "REITs"},
+    "DGS10": {"Government", "Equity", "Credit", "REITs"},
+    "DFII10": {"Government", "Gold", "REITs"},
+    "DCOILWTICO": {"Commodities"},
+    "DEXCHUS": {"Equity", "Gold", "Commodities"},
+    "DEXUSUK": {"Equity", "Gold", "Commodities"},
+    "DTWEXBGS": {"Equity", "Gold", "Commodities"},
+    "M2SL": {"Equity", "Credit", "Cash"},
+}
+_DIRECT = {"DGS2": {"Government"}, "DGS10": {"Government"}, "DGS3MO": {"Cash"}}
+DEFAULT_REGISTRY = {
+    ("FRED", code): EvidenceSpec(
+        "FRED", code, CAT[code][1], 7 if CAT[code][2] == "daily" else 45,
+        frozenset(_DIRECT.get(code, ())), "direct" if code in _DIRECT else "macro",
+        {"DEXCHUS":"CN", "DEXUSUK":"GB"}.get(code, "US"),
+        macro_targets=frozenset(targets),
+        global_transmission=code not in {"DEXCHUS", "DEXUSUK"},
+    )
+    for code, targets in _CONTEXT.items()
+}
+
+
+def _iso_date(value):
+    if not isinstance(value, str) or len(value) != 10:
+        return None
+    if value[4] != "-" or value[7] != "-":
+        return None
+    digits = value[:4] + value[5:7] + value[8:]
+    if not digits.isascii() or not digits.isdigit():
+        return None
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+def classify(asset_class, scope, rows, asof, registry):
+    """Classify eligible evidence; direct eligibility is not a quality rating."""
+    result = {"state": "insufficient", "direct": [], "macro": [], "rejected": {}}
+    asof_date = _iso_date(asof)
+    if asof_date is None or asset_class not in SUPPORTED_CLASSES:
+        return result
+    rows = list(rows)
+    counts = Counter(row.get("id") for row in rows
+                     if isinstance(row, Mapping) and isinstance(row.get("id"), str))
+    for row in rows:
+        if not isinstance(row, Mapping):
+            continue
+        source, evidence_id = row.get("source"), row.get("id")
+        if not isinstance(source, str) or not isinstance(evidence_id, str):
+            continue
+        key = (source, evidence_id)
+        label = f"{source}:{evidence_id}"
+        if counts[evidence_id] > 1:
+            result["rejected"][label] = "duplicate id"
+            continue
+        spec = registry.get(key)
+        if spec is None:
+            result["rejected"][label] = "unknown evidence"
+            continue
+        reason = None
+        value = row.get("value")
+        observed = _iso_date(row.get("date"))
+        if row.get("permission") != "public research":
+            reason = "permission"
+        elif row.get("status") != "observed":
+            reason = "status"
+        elif row.get("unit") != spec.unit:
+            reason = "unit"
+        elif isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+            reason = "value"
+        elif observed is None:
+            reason = "observed date"
+        else:
+            age = (asof_date - observed).days
+            if age < 0 or age > spec.max_age_days:
+                reason = "age"
+        if reason:
+            result["rejected"][label] = reason
+            continue
+        direct = (spec.kind == "direct" and asset_class in spec.asset_classes
+                  and spec.geographic_scope == scope)
+        macro = (asset_class in spec.macro_targets
+                 and (scope == "GLOBAL" or spec.geographic_scope == scope
+                      or spec.global_transmission))
+        if direct:
+            result["direct"].append(label)
+        if macro:
+            result["macro"].append(label)
+        if not direct and not macro:
+            result["rejected"][label] = "not applicable"
+    result["direct"].sort()
+    result["macro"].sort()
+    if result["direct"]:
+        result["state"] = "direct"
+    elif result["macro"]:
+        result["state"] = "macro"
+    return result
+
+
+def summarize_scope(asset, rows, asof, country):
+    scope = country if asset == "Cash" else "GLOBAL"
+    result = classify(asset, scope, rows, asof, DEFAULT_REGISTRY)
+    return dict(result, scope=scope)
+
+
+def check_supported_rating(view, rows, asof, country):
+    ids = set(view["evidence"])
+    selected = [row for row in rows if row["id"] in ids]
+    result = summarize_scope(view["asset"], selected, asof, country)
+    if view["score"] is not None and result["state"] != "direct":
+        raise ValueError("Use null when cited evidence contains no eligible direct observation")
+    return result

@@ -1,0 +1,53 @@
+Kimi engineering narrow integration. Return JSON array [file,old literal,new literal] for these exact excerpts only, total <=1800 tokens. Import .evidence_registry classify, DEFAULT_REGISTRY, and new helper for scope if needed. In gai/desk/research.py precompute coverage previews for seven classes against facts (use full approved a['lookup'] actually) and give assets model clear rule: only numeric proposals with eligible direct cited evidence; all others score null, still provide source-cited context as Macro Transmission Signal without influence on TAA. Global scope for all broad classes except Cash which is base country. Do not use base country to promote US Treasury yields to global government evidence. After assess for each view classify only specifically supporting cited IDs, then store verdict in view['quality']['evidenceCoverage'] = {state,direct,macro,rejected,scope}. Reject any numeric proposal lacking direct evidence with explicit repair text use null. Keep existing check_ratings and all committee score matching, limits, and legacy replay intact. No new sources. Numeric rejection should inform retry. Existing class views have asset,evidence and score. Existing forecast outlook stays qualitative. Direct has same significance as evidence eligibility only. Do not change public API top-level shapes. Python edit only.
+from .quality import assess,check_revision,check_ratings
+    if stage=='assets' and sorted(a['asset'] for a in x['views'])!=sorted(keys):
+            out,info=self.model.ask(sys,data,256 if tool else 5600 if stage=='assets' else 1500,tool)
+            from .quality import choose_codes
+    def research(self,stage):
+                     coverage=self.keys,coveragePolicy=review_policy(self.withheld),observations=facts,observedChanges=derived(a.get("lookup",[])),requiredFields=spec(SCHEMA[stage]),
+        if stage=='assets':
+            payload['permittedEvidence']=sorted(v['id'] for v in facts)
+            payload['format']='Return JSON with views and scenarios. One row per exact coverage key. Each text 3-8 words. Each signals is a JSON object with at least one support entry. Add counter entries for opposing indications when observed. Keys only from permittedEvidence. No separate evidence or contrary fields. Only assess the seven classes. Scope proxy views to documented transmission channels and disclose missing direct inputs. Never claim local fundamentals from US data. No unsupported valuations. Apply repair instructions to scores. score is an integer -2 to 2, or null (not rated) when evidence is insufficient for that class; use null, never 0, for an unrated class. Neutral 0 requires sufficient evidenced quality; otherwise mark null.'
+            payload['exampleSignals']={payload['permittedEvidence'][0]:'support',payload['permittedEvidence'][1]:'counter'}
+                if stage=='assets':response=decode_evidence(response,ids)
+                if stage=='assets':
+                        view['quality']=assess(view,a['lookup'],self.r['created'][:10])
+                    check_ratings(x['views'])
+        return observations
+    def research(self,stage):
+        a,p=self.a,self.p
+        facts=[{k:v for k,v in x.items() if k in ('id','indicator','unit','date','previousDate','value','previous')}
+               for x in a.get('lookup',[]) if x['status']=='observed']
+        payload=dict(date=self.r['created'][:10],profile={k:p[k] for k in ('country','risk','horizon','classes','exclude','method')},
+                     liquidityRequired=bool(p['reserve'] or p['liquidity']),goalBand='higher' if p['target']>.08 else 'standard',lossScreen=p['loss'] is not None,
+                     coverage=self.keys,coveragePolicy=review_policy(self.withheld),observations=facts,observedChanges=derived(a.get("lookup",[])),requiredFields=spec(SCHEMA[stage]),
+                     format='All fields required. Text strings 3-350 chars. evidence arrays of exact indicator codes. scores object keyed by coverage. Keep each asset text under twelve words. No numerical claims.')
+        for k in dict(plan=[],macro=['plan'],assets=['plan','macro'],committee=['plan','macro','assets'],
+                      strategist=['macro','assets','committee'],risk=['macro','assets','committee','strategist'],
+                      report=['macro','assets','committee','strategist','risk'])[stage]:
+        if stage=='strategist':
+            payload['format']+=' Output ONLY {"tool":"optimize","intensity":"half","rationale":"brief English reason"}. intensity must be full or half or neutral. Explain in fewer than fifty words. Address any prior finding based on actual mandate rules.'
+        if stage=='assets':
+            payload['gaps']={k:v['missingDirect'][:2] for k,v in json.loads((ROOT/'catalog.json').read_text()).items()}
+            payload['permittedEvidence']=sorted(v['id'] for v in facts)
+            fields=payload['requiredFields']['views'][0]
+            del fields['evidence'],fields['contrary']
+            fields['signals']='object mapping each relevant observed ID to support or counter'
+            payload['format']='Return JSON with views and scenarios. One row per exact coverage key. Each text 3-8 words. Each signals is a JSON object with at least one support entry. Add counter entries for opposing indications when observed. Keys only from permittedEvidence. No separate evidence or contrary fields. Only assess the seven classes. Scope proxy views to documented transmission channels and disclose missing direct inputs. Never claim local fundamentals from US data. No unsupported valuations. Apply repair instructions to scores. score is an integer -2 to 2, or null (not rated) when evidence is insufficient for that class; use null, never 0, for an unrated class. Neutral 0 requires sufficient evidenced quality; otherwise mark null.'
+            payload['exampleSignals']={payload['permittedEvidence'][0]:'support',payload['permittedEvidence'][1]:'counter'}
+        if stage=='committee':payload['format']+=' scores is an object mapping ONLY every class coverage key to the integer proposed in views, or null where the view is marked not rated. A null score is explicit insufficient evidence, distinct from evidenced Neutral 0. PASS must keep proposed scores including nulls; if inconsistent or unsupported request REVISE.'
+        if stage in ('committee','risk'):payload['format']+=' owner is always one of macro, assets, strategist even on PASS. Prioritize the actual responsible author. repair string "none" for PASS.'
+        if stage in ('committee','risk') and self.r['repairs']:
+            payload['review']={'instruction':'Explicitly check the requested correction in current artifacts and explain resolution in reason. REVISE or BLOCKED if unresolved.', 'finding':payload['repair'] if 'repair' in payload else {k:self.r['repairs'][-1][k] for k in ('problem','requiredRepair','evidence')}}
+        for attempt in range(2):
+            try:
+                response=self.ask(stage,payload)
+                ids={v['id'] for v in facts}
+                if stage=='assets':response=decode_evidence(response,ids)
+                x=validate(stage,response,ids,self.keys)
+                if stage=='assets':
+                    for view in x['views']:
+                        view['quality']=assess(view,a['lookup'],self.r['created'][:10])
+                    check_ratings(x['views'])
+                check_revision(stage,x,self.r['repairs'],digest)
+                if stage=='macro':check_macro(x,a['lookup'])

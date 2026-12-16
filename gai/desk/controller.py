@@ -7,6 +7,8 @@ from .graph import graph,STAGES
 from .model import Ark, endpoint
 from gai.daily import daily
 
+METHODOLOGY = "2.1.2"
+
 def fresh(p):
     s,_=daily.case(p['country'],p['mode'])
     if p['mode']=='market' and (daily.error or s['status']!='Verified observations'):
@@ -54,7 +56,7 @@ class Service:
         if 'Cash' not in p['classes'] and max(p['liquidity'],p['reserve']):raise ValueError('Cash required')
         s=fresh(p)
         r=dict(id=uuid.uuid4().hex,profile=p,private=p['mode']=='market' and os.getenv('GAI_SAVE_DERIVED')!='1',
-               created=now().isoformat(),snapshot=s['hash'],source=s['source'],asof=s['asof'],methodology='2.1.1',
+               created=now().isoformat(),snapshot=s['hash'],source=s['source'],asof=s['asof'],methodology=METHODOLOGY,
                budget=min(40,int(os.getenv('GAI_MAX_CALLS','24'))),deadline=time.time()+min(3600,int(os.getenv('GAI_SECONDS','1800'))),
                completed=[],events=[],tools=[],calls=[],repairs=[],artifacts={},stage='plan')
         return self.launch(r)
@@ -95,7 +97,7 @@ class Service:
         with self.lock:
             r=self.db.get(id)
             if r['status']!='PAUSED':raise ValueError('Only paused runs can resume')
-            if r.get('methodology')!='2.1.1':raise ValueError('Older methodology. Start a new study.')
+            if r.get('methodology')!=METHODOLOGY:raise ValueError('Older methodology. Start a new study.')
             if 'lookup' in r['artifacts']:
                 from .guard import check_evidence
                 check_evidence(r['artifacts']['lookup'],now())
