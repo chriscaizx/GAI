@@ -9,7 +9,7 @@ from .graph import packet
 from .coverage_policy import split_coverage, supplement, review_policy
 from .scope import review_scope, simulated_limits
 from .quality import assess,check_revision,check_ratings
-from .evidence_registry import check_supported_rating, summarize_scope
+from .evidence_registry import review_proposed_rating, summarize_scope
 from .guard import check_evidence,derived,check_macro
 from .feeds import collect, CAT
 from gai.registry import CLASS, EQUITIES
@@ -166,7 +166,7 @@ class Session:
             payload['exampleSignals']={payload['permittedEvidence'][0]:'support',payload['permittedEvidence'][1]:'counter'}
         if stage=='macro':
             payload['format'] += ' Follow observedChanges. When unemployment falls, do not describe observed jobs or growth weakness based on that indicator. Place unsupported downside hypotheses only in the bear scenario.'
-        if stage=='committee':payload['format']+=' scores is an object mapping ONLY every class coverage key to the integer proposed in views, or null where the view is marked not rated. A null score is explicit insufficient evidence, distinct from evidenced Neutral 0. PASS must keep proposed scores including nulls; if inconsistent or unsupported request REVISE.'
+        if stage=='committee':payload['format']+=' scores is an object mapping ONLY every class coverage key to the integer proposed in views, or null where the view is marked not rated. A null score is explicit insufficient evidence, distinct from evidenced Neutral 0. PASS must keep the validated scores including nulls. An eligibility adjustment only withholds the score. Still require revision for unsupported narrative conclusions; if inconsistent or unsupported request REVISE.'
         if stage in ('committee','risk'):payload['format']+=' owner is always one of macro, assets, strategist even on PASS. Prioritize the actual responsible author. repair string "none" for PASS.'
         if stage in ('committee','risk') and self.r['repairs']:
             payload['review']={'instruction':'Explicitly check the requested correction in current artifacts and explain resolution in reason. REVISE or BLOCKED if unresolved.', 'finding':payload['repair'] if 'repair' in payload else {k:self.r['repairs'][-1][k] for k in ('problem','requiredRepair','evidence')}}
@@ -179,8 +179,7 @@ class Session:
                 if stage=='assets':
                     for view in x['views']:
                         view['quality']=assess(view,a['lookup'],self.r['created'][:10])
-                        view['quality']['evidenceCoverage']=check_supported_rating(
-                            view,a['lookup'],self.r['created'][:10],p['country'])
+                        review_proposed_rating(view,a['lookup'],self.r['created'][:10],p['country'])
                     check_ratings(x['views'])
                 check_revision(stage,x,self.r['repairs'],digest)
                 if stage=='macro':check_macro(x,a['lookup'])

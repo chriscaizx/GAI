@@ -49,3 +49,26 @@ def test_second_provider_requires_registry_and_duplicates_fail_closed():
     assert classify('Equity', 'GLOBAL', [obs], ASOF, DEFAULT_REGISTRY)['state'] == 'insufficient'
     assert classify('Equity', 'GLOBAL', [obs], ASOF, registry)['state'] == 'direct'
     assert classify('Equity', 'GLOBAL', [obs, obs], ASOF, registry)['state'] == 'insufficient'
+
+
+@pytest.mark.parametrize('asset,code,country,score,confidence,expected', [
+    ('Cash','DGS3MO','US',0,'Low',None),
+    ('Cash','DGS3MO','US',0,'Medium',0),
+    ('Cash','DGS3MO','GB',1,'Medium',None),
+    ('Government','DGS10','US',1,'Medium',None),
+    ('Cash','DGS3MO','US',1,'Low',1),
+])
+def test_eligibility_adjustment_preserves_research_and_records_withheld_score(
+    asset, code, country, score, confidence, expected,
+):
+    from gai.desk.evidence_registry import review_proposed_rating
+
+    view = dict(asset=asset, evidence=[code], score=score, thesis='Cited thesis',
+                quality={'confidence': confidence})
+    review_proposed_rating(view, [row(code)], ASOF, country)
+    assert view['score'] == expected
+    assert view['thesis'] == 'Cited thesis'
+    assert view['evidence'] == [code]
+    assert ('ratingWithheld' in view['quality']) == (expected is None)
+    if expected is None:
+        assert view['quality']['ratingWithheld']['proposedScore'] == score

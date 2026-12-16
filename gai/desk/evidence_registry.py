@@ -145,3 +145,24 @@ def check_supported_rating(view, rows, asof, country):
     if view["score"] is not None and result["state"] != "direct":
         raise ValueError("Use null when cited evidence contains no eligible direct observation")
     return result
+
+
+def review_proposed_rating(view, rows, asof, country):
+    """Record an unsupported proposal as an abstention before committee review."""
+    cited = set(view["evidence"])
+    coverage = summarize_scope(
+        view["asset"], [row for row in rows if row.get("id") in cited], asof, country,
+    )
+    quality = view["quality"]
+    quality["evidenceCoverage"] = coverage
+    score = view["score"]
+    if score is None:
+        return
+    reason = None
+    if coverage["state"] != "direct":
+        reason = "Cited observations do not directly cover this asset and scope."
+    elif score == 0 and quality.get("confidence") != "Medium":
+        reason = "A neutral rating requires stronger corroboration."
+    if reason:
+        quality["ratingWithheld"] = {"proposedScore": score, "reason": reason}
+        view["score"] = None

@@ -19,6 +19,7 @@ export function Matrix({views, marketTrends}:{views:any[]; marketTrends?:Record<
       return <article className="card" key={v.asset+idx} style={{["--c" as any]:c}}>
         <div className="top"><div><div className="asset">{v.asset}</div><div className="meta">Confidence {v.confidence} · Expiry {v.expiry}</div></div><strong style={{color:c}}>{notRated?"Fundamental rating withheld":steps[v.score+2]===0?"Neutral":labels[v.score+2]||labels[0]}</strong></div>
         <div className="bar" role="img" aria-label={notRated?"not rated":`score ${v.score}`}>{steps.map(s=><i key={s} className={!notRated&&s===v.score?"on":""}/>)}</div>
+        {v.quality?.ratingWithheld && <p className="meta">{v.quality.ratingWithheld.reason}</p>}
         {marketTrends && <div className="cell">
           <div className="k">Market trend rating</div>
           {trend ? <>
