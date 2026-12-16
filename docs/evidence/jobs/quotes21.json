@@ -1,0 +1,11 @@
+{
+  "job": "quotes21",
+  "worker": "deepseek",
+  "start": "2026-12-16 05:51:25.435079+00:00",
+  "exit": 0,
+  "model": "deepseek-v4-1-flash-1214-261214",
+  "status": "completed",
+  "tokens": 3148,
+  "sha256": "93930d4a4c6d2ed6a4b45bbd7599cdcd05625d756ae07d96d239b2253984a182",
+  "end": "2026-12-16 05:51:41.041095+00:00"
+}

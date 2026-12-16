@@ -12,10 +12,9 @@ export default {async fetch(req,env){
    return reply((await db('SELECT id,owner,path,body FROM jobs WHERE response IS NULL AND created>? ORDER BY created LIMIT 6',now-18000).all()).results)
  }
  if(!p.startsWith('/api/'))return env.ASSETS.fetch(req)
- if(p==='/api/config'||p==='/api/refresh')return reply(PUBLIC_CONFIG)
- if(p==='/api/market' && ['US','CN','GB'].includes(u.searchParams.get('country')))return env.ASSETS.fetch(new URL('/'+u.searchParams.get('country')+'.json',u))
+ if(p==='/api/config')return reply(PUBLIC_CONFIG)
  if(p==='/api/runs'&&!post)return reply([])
- if(post? !/^\/api\/(preview|research\/runs(\/[a-f0-9]{32}\/(resume|cancel))?)$/.test(p)||req.headers.get('origin')!==u.origin : req.method!=='GET'||!/^\/api\/research\/runs(\/[a-f0-9]{32})?$/.test(p))return fail('Unavailable',403)
+ if(post? !/^\/api\/(refresh|preview|research\/runs(\/[a-f0-9]{32}\/(resume|cancel))?)$/.test(p)||req.headers.get('origin')!==u.origin : req.method!=='GET'||!/^\/api\/(market|research\/runs(\/[a-f0-9]{32})?)$/.test(p))return fail('Unavailable',403)
  const session=req.headers.get('X-Study')||''
  if(!/^[a-f0-9-]{36}$/.test(session))return fail('Session required',403)
  if(Number(req.headers.get('content-length')||0)>2048)return fail('Oversize')

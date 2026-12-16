@@ -163,6 +163,9 @@ async def _ke_handler(request: Request, exc: KeyError):
 @app.on_event("startup")
 def _startup_recover() -> None:
     wf.recover()
+    if feed()=='public':
+        from gai.public_market import schedule
+        schedule()
 
 
 # ---------- Endpoints ----------
@@ -205,23 +208,52 @@ def api_list_runs() -> list[dict[str, Any]]:
 
 
 @app.get("/api/market")
-def api_market(country: COUNTRY, mode: MODE) -> dict[str, Any]:
+def api_market(country: COUNTRY, mode: Literal['market','demo','public']) -> dict[str, Any]:
+    if mode=='public':
+        if feed()!='public':raise ValueError('Public provider not enabled')
+        from gai.public_market import public_market
+        return public_market.get()
     s,periods=daily.case(country,mode)
     meta={k:v for k,v in s.items() if k not in ('returns','domestic','rf','dates','sources')}
     if mode=='market':
         if daily.error:meta['status']=daily.error
         if daily.failed:meta['status']+=' · check '+', '.join(daily.failed)
-    return dict(meta=meta,periods=periods,macro=s['macro'])
+    rows=[]
+    for i,k in enumerate(IDS):
+        row=periods['1M'][i]
+        obs=row['end']
+        demo=mode=='demo'
+        price=None
+        if obs and not demo:
+            if k=='CASH':price=1.
+            else:
+                book=daily.book
+                from gai.universe import CODES
+                price=float(book['funds'][CODES[i]].loc[:obs].dropna().iloc[-1])
+        status='Synthetic' if demo else 'Unavailable' if not obs else 'Stale' if daily.error or row['status']=='stale' else 'Latest Available'
+        rows.append(dict(id=k,name=s['names'][i],assetClass=CLASS[i],currency=s['currency'] if demo or k=='CASH' else 'USD',
+              price=price,basis=s['basis'],source=s['source'],observation=obs,retrieved=s['updated'],
+              lastSuccessfulUpdate=s['updated'],status=status,availability='Available' if obs else 'Unavailable',
+              changes={t:v[i]['value'] for t,v in periods.items()},starts={t:v[i]['start'] for t,v in periods.items()}))
+    return dict(meta=meta,periods=periods,macro=s['macro'],instruments=rows,
+                label='Synthetic · historical fixture · simulated returns' if demo else 'Private · local currency changes, ETF levels in USD',
+                warning=daily.error if not demo else None)
+
+def feed():
+    return 'market' if daily.token else 'public' if os.getenv('GAI_PUBLIC_FEED')=='1' else 'demo'
 
 @app.get('/api/config')
 def config():
-    return dict(research=bool(os.getenv("GAI_DEEPSEEK_EP")),mode='market' if daily.token else 'demo',
+    return dict(feed=feed(),research=bool(os.getenv("GAI_DEEPSEEK_EP")),mode='market' if daily.token else 'demo',
                 registry=registry('US','demo'),savePrivate=os.getenv('GAI_SAVE_DERIVED')=='1',
                 versions={k:v[0]['hash'] for k,v in daily.cases.items()})
 
 @app.post('/api/refresh')
 def refresh():
-    daily.refresh()
+    if feed()=='public':
+        from gai.public_market import public_market
+        return public_market.get(force=True)
+    if daily.token:daily.refresh()
     return config()
 
 from gai.desk.routes import router as research_router

@@ -1,0 +1,11 @@
+{
+  "job": "market21",
+  "worker": "deepseek",
+  "start": "2026-12-16 05:47:04.513815+00:00",
+  "exit": 0,
+  "model": "deepseek-v4-1-flash-1214-261214",
+  "status": "completed",
+  "tokens": 1230,
+  "sha256": "f8dd318c00dd15c570a14c3d022b30663db6d118d48be7321ce0999bbc317974",
+  "end": "2026-12-16 05:47:23.175805+00:00"
+}

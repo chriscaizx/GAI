@@ -42,6 +42,8 @@ def boot():
             try:reserve(conn)
             finally:conn.close()
             return super().ask(*a,**kw)
+    from gai.public_market import schedule,public_market
+    schedule()
     service.model=Limited()
     db=connect()
     def dispatch(job):
@@ -49,6 +51,8 @@ def boot():
         if not re.fullmatch('[0-9a-f]{64}',owner):return 403,{}
         body=json.loads(job['body'])
         if len(job['body'])>2048 or body.get('mode','demo')!='demo' or body.get('ai'):return 400,{'detail':'Synthetic mode only'}
+        if path in ('/api/market','/api/refresh'):
+            return 200,public_market.get(force=path=='/api/refresh')
         if path=='/api/preview':return 200,api_preview(PortfolioParams.model_validate(body))
         if HOLD.exists() and ((path=='/api/research/runs' and body) or path.endswith('/resume')):
             return 429,{'detail':NOTICE}

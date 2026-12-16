@@ -16,7 +16,5 @@ client=d/'dist/client'
 subprocess.run(['web/node_modules/.bin/vite','build','web','--outDir',str(client),'--emptyOutDir'],check=True,env=dict(os.environ,VITE_PUBLIC_GAI='1'))
 os.chdir(key.parent)
 from gai.api import config,api_market
-for c in ['US','CN','GB']:
-    (client/(c+'.json')).write_text(json.dumps(api_market(c,'demo'),allow_nan=False))
 source=(base/'scripts/public_worker.mjs').read_text()
-(d/'dist/server/index.js').write_text(source.replace('KEY_HASH',hashlib.sha256(key.read_bytes()).hexdigest()).replace('PUBLIC_CONFIG',json.dumps(dict(config(),research=True,mode='demo',savePrivate=False,versions={}))))
+(d/'dist/server/index.js').write_text(source.replace('KEY_HASH',hashlib.sha256(key.read_bytes()).hexdigest()).replace('PUBLIC_CONFIG',json.dumps(dict(config(),feed="public",research=True,mode='demo',savePrivate=False,versions={}))))

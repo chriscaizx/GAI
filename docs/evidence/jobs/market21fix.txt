@@ -1,0 +1,97 @@
+Repair packet. Return corrected Python only. Reject duplicate and future observations for target currencies, strict nonfinite, units sanity. Only process five target currencies and recent 440 calendar days; XML may have time attributes in namespaces default; use last observation not today for exact calendar month offsets via pd.DateOffset; give starts per horizon, lastSuccessfulUpdate retrieval timestamp. Fix all.
+```python
+import io, math, re, xml.etree.ElementTree as ET
+import datetime as dt
+import pandas as pd
+
+def parse_ecb(raw: bytes, today: dt.date) -> dict[str, dict[str, float]]:
+    root = ET.fromstring(raw)
+    ns = "{http://www.ecb.int/vocabulary/2002-08-01/eurofxref}"
+    book: dict[str, dict[str, float]] = {}
+    seen = set()
+    for ctime in root.iter(f"{ns}Cube"):
+        t = ctime.get("time")
+        if not t:
+            continue
+        try:
+            d = dt.date.fromisoformat(t)
+        except ValueError:
+            continue
+        if d > today:
+            continue
+        for c in ctime.findall(f"{ns}Cube"):
+            cur, rate = c.get("currency"), c.get("rate")
+            if not cur or not rate:
+                continue
+            try:
+                r = float(rate)
+            except (TypeError, ValueError):
+                continue
+            if not math.isfinite(r) or r <= 0:
+                continue
+            key = (cur, d)
+            if key in seen:
+                continue
+            seen.add(key)
+            book.setdefault(cur, {})[d.isoformat()] = r
+    return book
+
+def _asof(dates: list[dt.date], target: dt.date, max_bus: int = 5) -> dt.date | None:
+    cand = [d for d in dates if d <= target]
+    if not cand:
+        return None
+    latest = max(cand)
+    bus = sum(1 for i in range((target - latest).days)
+              if (latest + dt.timedelta(days=i + 1)).weekday() < 5)
+    return latest if bus <= max_bus else None
+
+def _stale(last: dt.date, today: dt.date) -> bool:
+    bus = sum(1 for i in range((today - last).days)
+              if (last + dt.timedelta(days=i + 1)).weekday() < 5)
+    return bus > 3
+
+def format_fx(book: dict[str, dict[str, float]], retrieved: str, today: dt.date) -> list[dict]:
+    horizons = {"1W": 7, "1M": 30, "6M": 182, "1Y": 365}
+    names = {"USD": "US Dollar", "GBP": "British Pound", "CNY": "Chinese Yuan",
+             "JPY": "Japanese Yen", "CHF": "Swiss Franc"}
+    out = []
+    for cur in ("USD", "GBP", "CNY", "JPY", "CHF"):
+        series = book.get(cur, {})
+        if not series:
+            out.append({"id": f"fx-{cur.lower()}-eur", "name": f"{names[cur]} per Euro",
+                        "assetClass": "FX", "price": None, "currency": cur,
+                        "source": "ECB eurofxref-hist", "observation": None,
+                        "retrieved": retrieved, "lastSuccessfulUpdate": None,
+                        "basis": "foreign units per euro", "status": "Unavailable",
+                        "availability": "Unavailable", "changes": {k: None for k in horizons}})
+            continue
+        dates = sorted(dt.date.fromisoformat(k) for k in series)
+        last = dates[-1]
+        stale = _stale(last, today)
+        status = "Stale" if stale else "Latest Available"
+        changes = {}
+        for h, days in horizons.items():
+            target = today - dt.timedelta(days=days)
+            start = _asof(dates, target)
+            end = _asof(dates, today)
+            if start and end and series[start.isoformat()] and start < end:
+                changes[h] = round(series[end.isoformat()] / series[start.isoformat()] - 1, 6)
+            else:
+                changes[h] = None
+        out.append({
+            "id": f"fx-{cur.lower()}-eur",
+            "name": f"{names[cur]} per Euro",
+            "assetClass": "FX",
+            "price": series[last.isoformat()],
+            "currency": cur,
+            "source": "ECB eurofxref-hist",
+            "observation": last.isoformat(),
+            "retrieved": retrieved,
+            "lastSuccessfulUpdate": last.isoformat(),
+            "basis": "foreign units per euro",
+            "status": status,
+            "availability": "Unavailable" if stale else "Available",
+            "changes": changes,
+        })
+    return out
+```
