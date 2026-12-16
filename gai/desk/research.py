@@ -6,8 +6,9 @@ from pydantic import ValidationError
 from .roles import ROOT,system,SCHEMA,ROLES,Book
 from .contracts import View
 from .graph import packet
+from .coverage_policy import split_coverage, supplement, review_policy
 from .scope import review_scope, simulated_limits
-from .quality import assess,check_revision
+from .quality import assess,check_revision,check_ratings
 from .guard import check_evidence,derived,check_macro
 from .feeds import collect, CAT
 from gai.registry import CLASS, EQUITIES
@@ -56,7 +57,8 @@ class Session:
         self.lock=threading.RLock()
         self.a=r['artifacts']
         self.p=r['profile']
-        self.keys=coverage(self.p)
+        self.universe=coverage(self.p)
+        self.keys,self.withheld=split_coverage(self.universe)
     def check(self):
         if self.cancel.is_set():raise InterruptedError
         if time.time()>self.r['deadline']:raise ValueError('Time budget exhausted')
@@ -101,9 +103,14 @@ class Session:
             return codes
         with ThreadPoolExecutor(2) as pool:requests=list(pool.map(worker,['macro','assets']))
         self.check()
-        observations=collect(requests[0]+requests[1])
+        allowed=set()
+        for role in ('macro','assets'):
+            allowed.update(json.loads((ROOT/(role+'.json')).read_text())[0]['parameters']['properties']['codes']['items']['enum'])
+        requested=requests[0]+requests[1]
+        codes=supplement(self.p['country'],self.universe,allowed.intersection(CAT),requested)
+        observations=collect(codes)
         ids=sorted(check_evidence(observations,now()))
-        self.r['tools'].append(dict(tool='lookup',requested=requests,returned=ids,time=now().isoformat()))
+        self.r['tools'].append(dict(tool='lookup',requested=requests,supplemental=[k for k in codes if k not in requested],returned=ids,time=now().isoformat()))
         if len(ids)<4 or any(not set(group)&set(ids) for group in requests):
             raise RuntimeError('Insufficient fresh public observations')
         return observations
@@ -113,7 +120,7 @@ class Session:
                for x in a.get('lookup',[]) if x['status']=='observed']
         payload=dict(date=self.r['created'][:10],profile={k:p[k] for k in ('country','risk','horizon','classes','exclude','method')},
                      liquidityRequired=bool(p['reserve'] or p['liquidity']),goalBand='higher' if p['target']>.08 else 'standard',lossScreen=p['loss'] is not None,
-                     coverage=self.keys,observations=facts,observedChanges=derived(a.get("lookup",[])),requiredFields=spec(SCHEMA[stage]),
+                     coverage=self.keys,coveragePolicy=review_policy(self.withheld),observations=facts,observedChanges=derived(a.get("lookup",[])),requiredFields=spec(SCHEMA[stage]),
                      format='All fields required. Text strings 3-350 chars. evidence arrays of exact indicator codes. scores object keyed by coverage. Keep each asset text under twelve words. No numerical claims.')
         for k in dict(plan=[],macro=['plan'],assets=['plan','macro'],committee=['plan','macro','assets'],
                       strategist=['macro','assets','committee'],risk=['macro','assets','committee','strategist'],
@@ -149,9 +156,9 @@ class Session:
             fields=payload['requiredFields']['views'][0]
             del fields['evidence'],fields['contrary']
             fields['signals']='object mapping each relevant observed ID to support or counter'
-            payload['format']='Return JSON with views and scenarios. One row per exact coverage key. Each text 3-8 words. Each signals is a JSON object with at least one support entry. Add counter entries for opposing indications when observed. Keys only from permittedEvidence. No separate evidence or contrary fields. For missing local data use neutral score 0 and cite relevant indirect macro context for caution, identify gap in limits. Canada=DM, euro area=EU. No unsupported valuations. Apply repair instructions to scores.'
+            payload['format']='Return JSON with views and scenarios. One row per exact coverage key. Each text 3-8 words. Each signals is a JSON object with at least one support entry. Add counter entries for opposing indications when observed. Keys only from permittedEvidence. No separate evidence or contrary fields. Only assess the seven classes. Scope proxy views to documented transmission channels and disclose missing direct inputs. Never claim local fundamentals from US data. No unsupported valuations. Apply repair instructions to scores. score is an integer -2 to 2, or null (not rated) when evidence is insufficient for that class; use null, never 0, for an unrated class. Neutral 0 requires sufficient evidenced quality; otherwise mark null.'
             payload['exampleSignals']={payload['permittedEvidence'][0]:'support',payload['permittedEvidence'][1]:'counter'}
-        if stage=='committee':payload['format']+=' scores is an object mapping every coverage key to the integer proposed in views. If inconsistent request REVISE.'
+        if stage=='committee':payload['format']+=' scores is an object mapping ONLY every class coverage key to the integer proposed in views, or null where the view is marked not rated. A null score is explicit insufficient evidence, distinct from evidenced Neutral 0. PASS must keep proposed scores including nulls; if inconsistent or unsupported request REVISE.'
         if stage in ('committee','risk'):payload['format']+=' owner is always one of macro, assets, strategist even on PASS. Prioritize the actual responsible author. repair string "none" for PASS.'
         if stage in ('committee','risk') and self.r['repairs']:
             payload['review']={'instruction':'Explicitly check the requested correction in current artifacts and explain resolution in reason. REVISE or BLOCKED if unresolved.', 'finding':payload['repair'] if 'repair' in payload else {k:self.r['repairs'][-1][k] for k in ('problem','requiredRepair','evidence')}}
@@ -164,6 +171,7 @@ class Session:
                 if stage=='assets':
                     for view in x['views']:
                         view['quality']=assess(view,a['lookup'],self.r['created'][:10])
+                    check_ratings(x['views'])
                 check_revision(stage,x,self.r['repairs'],digest)
                 if stage=='macro':check_macro(x,a['lookup'])
                 if stage=='committee' and x['status']=='PASS':

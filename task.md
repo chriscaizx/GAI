@@ -31,3 +31,6 @@ Founder removed the fixed historical drawdown veto. AI Desk now checks any optio
 ## 2.1 local checkpoint · 2026-12-16
 
 Four-stage journey, public overview, evidence quality and simulation review constraints integrated. Verified run 1148f0e after separate blocked studies. See [review and remaining limits](docs/evidence/gai21/review.md). Keep publication gated. Pending public proxy rights, broader direct fundamentals and additional real mandate coverage.
+
+### 2.1.1 committee unblock · 2026-12-16
+Explicit not-rated state (`null`) added to View and Committee scores; evidenced Neutral 0 requires Medium quality; not-rated excluded from active tilt and neutral funding. Committee can PASS with disclosed nulls instead of loop-revising for unavailable data. 97 tests and frontend build passed. Fresh synthetic study 3eea09ec VERIFIED (committee PASS first try with all seven scores null, one risk repair, zero active tilt); blocked records a9319a6f and af6b81f retained. See [evidence](docs/evidence/gai21/committee-resolution.md). Local commit only; running 8793/8794 servers need a restart to load the change.

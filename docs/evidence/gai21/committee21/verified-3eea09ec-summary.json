@@ -1,0 +1,401 @@
+{
+  "id": "3eea09ec6c834d6a81f0eb607577ab9b",
+  "status": "VERIFIED",
+  "stage": "report",
+  "error": null,
+  "completed": [
+    "plan",
+    "lookup",
+    "macro",
+    "assets",
+    "committee",
+    "strategist",
+    "portfolio",
+    "risk",
+    "report"
+  ],
+  "methodology": "2.1.1",
+  "calls": [
+    {
+      "role": "cio",
+      "stage": "plan",
+      "kind": "research",
+      "inputHash": "4ce360d18d185185b2c93ebe94d4feb6eed217ecf4bcd177b6e7bfe8a988e283",
+      "promptHash": "5e14dbae1f9f32da803744d41cdb5764b7c85af5f9072e2300e54e0ce276b89a",
+      "time": "2026-12-16T08:43:29.177002+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-1214-261214",
+      "tokens": 799,
+      "sha256": "ed205ded60c3a80c0df4a3846d3c035d13f7506aa589decafb7b21ae3add6ada"
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "function",
+      "inputHash": "b5e87bcc4da9a93e61776c15e9ae0984be106b9ac283b12ffbfaf55c1ce5e12d",
+      "promptHash": "b46207d81303ccc477d9cee29ef8d7bc86719f316cd39455bb3093c946b4ef72",
+      "time": "2026-12-16T08:43:31.922448+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-1214-261214",
+      "tokens": 781,
+      "sha256": "c4021a6963d7b86cd4bbf8509ebf28bb3355207e64f0e5c291e6adb5bf85f214"
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "function",
+      "inputHash": "b9429849da424e8665c05d65176ebffd83de331161322caed09c1f56e73719b5",
+      "promptHash": "c041f0898065f907326697cefba448fcab18d36dd29f1e5f61bae84e9bae7e3d",
+      "time": "2026-12-16T08:43:31.930077+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-1214-261214",
+      "tokens": 774,
+      "sha256": "520805346c9b3525e37e25c2dbd69e74bb51eb69f6adfbe1d855f5c461ebdc9d"
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "research",
+      "inputHash": "8b0449c45608b482560dba42cf6874742814f6d0d75ffc7ecea2a9b0997a3257",
+      "promptHash": "30dc9577bdbbcbf7e667419c7e248bbc15c1a05169dbb462291f55d9aff0c510",
+      "time": "2026-12-16T08:44:04.689032+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-1214-261214",
+      "tokens": 2465,
+      "sha256": "7fc657c7feda316f2d56622fbeebc8bb99b1dc290a992de631313e3bd1d5721c"
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "research",
+      "inputHash": "6bc8928d6167ebf37c08cef4bf04fd8f386fa49dcccfadf875c21c738776bc1d",
+      "promptHash": "39c3164e9ecf2741fd6f149a471304900170b2e2356d98b5bfa791d51e530be0",
+      "time": "2026-12-16T08:44:10.969258+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-1214-261214",
+      "tokens": 3877,
+      "sha256": "14b8848a6ef532e80bb9fe552217d14b37150f033772862e4e841b8079007171"
+    },
+    {
+      "role": "cio",
+      "stage": "committee",
+      "kind": "research",
+      "inputHash": "385018ad774079bcde25e189cc2d7113916042d87e749c8b25e23f1ba5003ea6",
+      "promptHash": "8faba9d85c5eeb61ea0f9ae3ff57d017be7f96a4ad0d11c465ff15f2b9030770",
+      "time": "2026-12-16T08:44:19.258163+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-1214-261214",
+      "tokens": 4427,
+      "sha256": "9f9a8c4218d0fa7fa0caa1844894bd228ca84fd7264288f00122278392a8b255"
+    },
+    {
+      "role": "strategist",
+      "stage": "strategist",
+      "kind": "research",
+      "inputHash": "4b0cdf48a92e5fdb6ff0862dc3f48ab708ebaf5d5001edecb56fda1512275f1e",
+      "promptHash": "bce507b1fb8dcd0f21a4ebf9d12db68a873a03f223d70fe0ab459cbdf64d2542",
+      "time": "2026-12-16T08:44:21.864816+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-1214-261214",
+      "tokens": 4457,
+      "sha256": "d16b29ed0a49d657d58f0083e2cafc834ff211c742b4c78455b58f92bb163855"
+    },
+    {
+      "role": "risk",
+      "stage": "risk",
+      "kind": "research",
+      "inputHash": "cb5f81fa432d0b7c44ffce580df8c7361a93730244e41c1910a0821affc840d6",
+      "promptHash": "aef04ee588418e2fdb1425fcc8b1c574aa1a49a120789484b7d6d369014c6fc6",
+      "time": "2026-12-16T08:44:26.702005+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-1214-261214",
+      "tokens": 5525,
+      "sha256": "a0bf328194522b1f5669244a5d7771f3ad20a6cb815716c848e4ba9b08717060"
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "research",
+      "inputHash": "37966c58cb3db2aa01a627e6f4c03bb80ce17ba2237789a3914efd15471221a7",
+      "promptHash": "39c3164e9ecf2741fd6f149a471304900170b2e2356d98b5bfa791d51e530be0",
+      "time": "2026-12-16T08:44:30.842226+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-1214-261214",
+      "tokens": 4154,
+      "sha256": "06caf6623d922503420ce8a10f988c49855a07ed9ca8169e2c09375319ee962c"
+    },
+    {
+      "role": "cio",
+      "stage": "committee",
+      "kind": "research",
+      "inputHash": "14792d4d179779de29c802b8b203bcdddc0ff6e4b7f50882601db8d2fab67edd",
+      "promptHash": "8faba9d85c5eeb61ea0f9ae3ff57d017be7f96a4ad0d11c465ff15f2b9030770",
+      "time": "2026-12-16T08:44:39.993665+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-1214-261214",
+      "tokens": 4752,
+      "sha256": "1bbbea30a3124764b271c581d92287fc8d3c37d87c17516935ae2553c7f74380"
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "research",
+      "inputHash": "2aaaabe5c09e8aa43470830e4fd0620ca2c8549462b3b8da64fbaa76734f332c",
+      "promptHash": "30dc9577bdbbcbf7e667419c7e248bbc15c1a05169dbb462291f55d9aff0c510",
+      "time": "2026-12-16T08:44:43.179252+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-1214-261214",
+      "tokens": 2717,
+      "sha256": "27a6376dbf4175f4b37b19442542e2e45f4ab61d5bc66e32483d52534718276e"
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "research",
+      "inputHash": "ab521e5a9ecbb1e87f8f133bfa3c4202cead78924e0c0b5bfa99b0786d78ba4a",
+      "promptHash": "30dc9577bdbbcbf7e667419c7e248bbc15c1a05169dbb462291f55d9aff0c510",
+      "time": "2026-12-16T08:44:48.994850+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-1214-261214",
+      "tokens": 2546,
+      "sha256": "3a24acf3cf0489b900493fe15641920b3d5bbfb46dbda16c7ead33d474f334a8"
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "research",
+      "inputHash": "97aa2229193f8bfd9374b66c495387f173b2df338c1dd7c00355d2bd82972236",
+      "promptHash": "39c3164e9ecf2741fd6f149a471304900170b2e2356d98b5bfa791d51e530be0",
+      "time": "2026-12-16T08:44:52.835756+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-1214-261214",
+      "tokens": 4012,
+      "sha256": "a764d7ca0e58f78f41b2e7d9298a5b42426a84a6615824c2ec840f682198c4e3"
+    },
+    {
+      "role": "cio",
+      "stage": "committee",
+      "kind": "research",
+      "inputHash": "3d078334983ae57ebc2982164400c20094aab625975906c2332f35f6cc363b59",
+      "promptHash": "8faba9d85c5eeb61ea0f9ae3ff57d017be7f96a4ad0d11c465ff15f2b9030770",
+      "time": "2026-12-16T08:45:01.502168+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-1214-261214",
+      "tokens": 4562,
+      "sha256": "6257ec58a613f73518c7097079df40c8dfe52b59c7b9180a230fa8843cb98134"
+    },
+    {
+      "role": "strategist",
+      "stage": "strategist",
+      "kind": "research",
+      "inputHash": "3803210289e10e6956adcf38d6b880ee82d0fca1c2102d647ca1137a4c363caf",
+      "promptHash": "bce507b1fb8dcd0f21a4ebf9d12db68a873a03f223d70fe0ab459cbdf64d2542",
+      "time": "2026-12-16T08:45:04.196592+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-1214-261214",
+      "tokens": 4595,
+      "sha256": "ef1103edc2f119c5d02eeddb7607206b05a4840c22962fd2254b04518303de7b"
+    },
+    {
+      "role": "risk",
+      "stage": "risk",
+      "kind": "research",
+      "inputHash": "9ed5fada11fc9557547a8c95ce41ba8b953f52f5b155a564bfdc4cd773df15df",
+      "promptHash": "aef04ee588418e2fdb1425fcc8b1c574aa1a49a120789484b7d6d369014c6fc6",
+      "time": "2026-12-16T08:45:06.492314+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-1214-261214",
+      "tokens": 5679,
+      "sha256": "57b53f54230c82cff753c586d9086f032fa9a00536b0834ec4e11ea4bb051ef0"
+    },
+    {
+      "role": "cio",
+      "stage": "report",
+      "kind": "research",
+      "inputHash": "452698f4055a611f96a191d14a646ec572bc2f690e6465c5f55585b88a6312bd",
+      "promptHash": "a4f27c7bd42dc5d15961cb536db152c2797db9693171aa9743da9bb040850062",
+      "time": "2026-12-16T08:45:08.818663+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-1214-261214",
+      "tokens": 5626,
+      "sha256": "c959ef04ae334303266165227a87de96184d398dda0285347e5bb64050a2eba7"
+    }
+  ],
+  "repairs": [
+    {
+      "requestId": "3eea09ec6c834d6a81f0eb607577ab9b",
+      "findingId": "f-0",
+      "round": 1,
+      "owner": "assets",
+      "artifactId": "assets",
+      "problem": "Unsupported rating and proxy-scope claims. All seven scores are null yet narrative asserts Gold supported, long duration favored, and Cash carry-case with empty support families. Excluded-region exposures exist in the simulated portfolio without documented eligibility review.",
+      "evidence": [
+        "DFII10",
+        "DGS3MO",
+        "DGS10",
+        "DTWEXBGS",
+        "DCOILWTICO",
+        "FEDFUNDS"
+      ],
+      "requiredRepair": "Cite class-level evidence per score or keep null; strip directional claims from null-rated classes; add evidenced transmission-only basis for US proxy statements; document eligibility of excluded/withheld IDs in the simulation.",
+      "acceptance": "Cited update and fresh reviewer pass",
+      "reviewStage": "risk",
+      "superseded": {
+        "assets": "76c3f21e9fe46dd53c75cb3041fd36cb70c555bf226ece1edd19f183d7be59de",
+        "committee": "9f9a8c4218d0fa7fa0caa1844894bd228ca84fd7264288f00122278392a8b255",
+        "strategist": "d16b29ed0a49d657d58f0083e2cafc834ff211c742b4c78455b58f92bb163855",
+        "portfolio": "fa14ed08fbefde3848b2b07cd44f84ac3a9f581544aa0143e1adc0518e984337",
+        "risk": "a0bf328194522b1f5669244a5d7771f3ad20a6cb815716c848e4ba9b08717060"
+      }
+    },
+    {
+      "requestId": "3eea09ec6c834d6a81f0eb607577ab9b",
+      "findingId": "f-1",
+      "round": 1,
+      "owner": "macro",
+      "artifactId": "macro",
+      "problem": "Prior finding partly resolved: all scores remain null and class texts are marked not rated. Directional claims persist in macro language ('Gold supported', 'long duration favored'), unsupported relative to null scores; no documented transmission-only basis for US proxies to non-US classes; excluded-region eligibility review still absent. Numeric evidence usage is not corrected in prose.",
+      "evidence": [
+        "DFII10",
+        "DGS3MO",
+        "DGS10",
+        "DTWEXBGS",
+        "DCOILWTICO",
+        "FEDFUNDS",
+        "CPIAUCSL",
+        "UNRATE"
+      ],
+      "requiredRepair": "Remove directional class implications for null-rated classes from macro narrative or attach observable transmission evidence IDs; state explicitly that US proxies are transmission channels only and do not rate non-US classes; document eligibility treatment of excluded/withheld IDs; ensure every thesis, valuation and risk string avoids unsupported numeric assertions.",
+      "acceptance": "Cited update and fresh reviewer pass",
+      "reviewStage": "committee",
+      "superseded": {
+        "macro": "7fc657c7feda316f2d56622fbeebc8bb99b1dc290a992de631313e3bd1d5721c",
+        "assets": "ae5f33c6744bc51cf0bc6fd3ca45953e0dae1a4af0dd01908c49c1c59f305e22",
+        "committee": "1bbbea30a3124764b271c581d92287fc8d3c37d87c17516935ae2553c7f74380"
+      }
+    }
+  ],
+  "tools": [
+    {
+      "tool": "lookup",
+      "requested": [
+        [
+          "UNRATE",
+          "CPIAUCSL",
+          "FEDFUNDS",
+          "DEXUSUK",
+          "DEXCHUS",
+          "DGS3MO",
+          "PCEPI",
+          "M2SL"
+        ],
+        [
+          "DGS10",
+          "DGS2",
+          "DGS3MO",
+          "DFII10",
+          "DCOILWTICO",
+          "DTWEXBGS",
+          "PCEPI",
+          "M2SL"
+        ]
+      ],
+      "supplemental": [],
+      "returned": [
+        "CPIAUCSL",
+        "DCOILWTICO",
+        "DEXCHUS",
+        "DEXUSUK",
+        "DFII10",
+        "DGS10",
+        "DGS2",
+        "DGS3MO",
+        "DTWEXBGS",
+        "FEDFUNDS",
+        "M2SL",
+        "PCEPI",
+        "UNRATE"
+      ],
+      "time": "2026-12-16T08:44:04.684604+00:00"
+    },
+    {
+      "tool": "optimize",
+      "time": "2026-12-16T08:44:26.699659+00:00",
+      "digest": "fa14ed08fbefde3848b2b07cd44f84ac3a9f581544aa0143e1adc0518e984337"
+    },
+    {
+      "tool": "optimize",
+      "time": "2026-12-16T08:45:06.486900+00:00",
+      "digest": "fa14ed08fbefde3848b2b07cd44f84ac3a9f581544aa0143e1adc0518e984337"
+    }
+  ],
+  "scores": {
+    "Equity": null,
+    "Government": null,
+    "Credit": null,
+    "Gold": null,
+    "Commodities": null,
+    "REITs": null,
+    "Cash": null
+  },
+  "ratings": [
+    {
+      "asset": "Equity",
+      "score": null,
+      "confidence": "Low"
+    },
+    {
+      "asset": "Government",
+      "score": null,
+      "confidence": "Low"
+    },
+    {
+      "asset": "Credit",
+      "score": null,
+      "confidence": "Low"
+    },
+    {
+      "asset": "Gold",
+      "score": null,
+      "confidence": "Low"
+    },
+    {
+      "asset": "Commodities",
+      "score": null,
+      "confidence": "Low"
+    },
+    {
+      "asset": "REITs",
+      "score": null,
+      "confidence": "Low"
+    },
+    {
+      "asset": "Cash",
+      "score": null,
+      "confidence": "Low"
+    }
+  ],
+  "withheldRegions": [
+    {
+      "asset": "GB",
+      "reason": "No direct regional equity fundamentals in the current catalog."
+    },
+    {
+      "asset": "EU",
+      "reason": "No direct regional equity fundamentals in the current catalog."
+    },
+    {
+      "asset": "JP",
+      "reason": "No direct regional equity fundamentals in the current catalog."
+    },
+    {
+      "asset": "DM",
+      "reason": "No direct regional equity fundamentals in the current catalog."
+    },
+    {
+      "asset": "EM",
+      "reason": "No direct regional equity fundamentals in the current catalog."
+    }
+  ],
+  "portfolioActive": []
+}

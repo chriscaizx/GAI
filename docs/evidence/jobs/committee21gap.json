@@ -1,0 +1,11 @@
+{
+  "job": "committee21gap",
+  "worker": "deepseek",
+  "start": "2026-12-16 08:03:32.846707+00:00",
+  "exit": 0,
+  "model": "deepseek-v4-1-flash-1214-261214",
+  "status": "completed",
+  "tokens": 1550,
+  "sha256": "b72aeeed106a317732906f1bde0f3b2ea46d6d7ed15bb24ea3598e6ef5c8d3c0",
+  "end": "2026-12-16 08:03:41.971930+00:00"
+}

@@ -82,6 +82,18 @@ def assess(view, rows, asof):
         "assumption": view.get("macro","Proxy evidence only"),
     }
 
+def check_ratings(views):
+    """A Neutral (0) score asserts balanced evidence and needs evidenced Medium quality.
+
+    A missing or weak evidence base must be marked null (not rated), never 0.
+    """
+    for view in views:
+        if view.get('score') == 0 and (view.get('quality') or {}).get('confidence') != 'Medium':
+            raise ValueError(
+                f"{view.get('asset')} Neutral requires evidenced quality. "
+                "Use null for not rated when evidence is insufficient, or a cautious directional score with limits.")
+    return True
+
 def check_revision(stage, artifact, repairs, digest):
     for packet in repairs:
         if packet['owner'] == stage and digest(artifact) == packet['superseded'].get(stage):

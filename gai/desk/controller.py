@@ -1,7 +1,8 @@
 """Single local operator. Private cases never enter durable storage without permission."""
 import os,uuid,threading,time
 from .store import Store
-from .research import Session,digest,now
+from .research import Session,digest,now,coverage
+from .coverage_policy import split_coverage
 from .graph import graph,STAGES
 from .model import Ark
 from gai.daily import daily
@@ -25,6 +26,10 @@ def deliver(r):
     from .finance import confidence
     from datetime import timedelta
     result={k:a[k] for k in STAGES}
+    keys,withheld=split_coverage(coverage(r['profile']))
+    if set(a['committee']['scores'])!=set(keys):
+        raise ValueError('Unverified class coverage')
+    result['withheldRegions']=withheld
     result['ratings']=[dict(v,confidence=confidence(v),approved=True,asof=r['created'][:10],
                        expiry=(now().date()+timedelta(days=30)).isoformat()) for v in a['assets']['views']]
     return result
@@ -49,7 +54,7 @@ class Service:
         if 'Cash' not in p['classes'] and max(p['liquidity'],p['reserve']):raise ValueError('Cash required')
         s=fresh(p)
         r=dict(id=uuid.uuid4().hex,profile=p,private=p['mode']=='market' and os.getenv('GAI_SAVE_DERIVED')!='1',
-               created=now().isoformat(),snapshot=s['hash'],source=s['source'],asof=s['asof'],methodology='2.1',
+               created=now().isoformat(),snapshot=s['hash'],source=s['source'],asof=s['asof'],methodology='2.1.1',
                budget=min(40,int(os.getenv('GAI_MAX_CALLS','24'))),deadline=time.time()+min(3600,int(os.getenv('GAI_SECONDS','1800'))),
                completed=[],events=[],tools=[],calls=[],repairs=[],artifacts={},stage='plan')
         return self.launch(r)
@@ -90,7 +95,7 @@ class Service:
         with self.lock:
             r=self.db.get(id)
             if r['status']!='PAUSED':raise ValueError('Only paused runs can resume')
-            if r.get('methodology')!='2.1':raise ValueError('Older methodology. Start a new study.')
+            if r.get('methodology')!='2.1.1':raise ValueError('Older methodology. Start a new study.')
             if 'lookup' in r['artifacts']:
                 from .guard import check_evidence
                 check_evidence(r['artifacts']['lookup'],now())

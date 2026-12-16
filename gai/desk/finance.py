@@ -38,8 +38,13 @@ def construct(p,s,a):
     mu,cov=estimate(R,p['estimator'])
     strategic_w,cap,cons,bounds,maximum=strategic(p,mu,cov)
     views=a['assets']['views']
-    scores={v['asset']:a['committee']['scores'][v['asset']]*
-            {'Medium':.65,'Low':.25}[confidence(v)] for v in views}
+    scores={}
+    for v in views:
+        raw=a['committee']['scores'][v['asset']]
+        if raw is None:
+            # Not rated: insufficient evidence, no active view and no funded tilt.
+            continue
+        scores[v['asset']]=raw*{'Medium':.65,'Low':.25}[confidence(v)]
     intensity={'half':.5,'full':1.,'neutral':0.}[a['strategist']['intensity']]
     delta=tilt(strategic_w,CLASS,IDS,scores,intensity)
     def verify(w):_verify(w,cov,bounds,mu,cons,p)
@@ -97,6 +102,7 @@ def construct(p,s,a):
         if hi[i]==0:impact='Excluded by mandate'
         elif abs(active-delta[i])>1e-7:impact='Limited by risk, position bounds or available funding'
         elif abs(active)<1e-8 and scores.get(CLASS[i]):impact='No eligible offset or strategic holding, or neutral budget'
+        elif CLASS[i] not in scores:impact='Not rated · no active view'
         rows.append(dict(id=k,name=NAMES[i],strategic=float(strategic_w[i]),proposed=float(delta[i]),
                        active=active,weight=float(w[i]),amount=target[i],implemented=float(impl[i]),
                        implementationAmount=amounts[i],impact=impact))

@@ -1,20 +1,24 @@
 import numpy as np
 def balanced(scores, weights, step):
-    scores = np.asarray(scores, dtype=float); weights = np.asarray(weights, dtype=float)
-    s = np.sign(scores); w = np.where(weights > 1e-9, weights, 0.0)
+    # None marks a not-rated key: it neither trades nor absorbs funding as a neutral.
+    raw = np.array([np.nan if x is None else float(x) for x in scores])
+    rated = ~np.isnan(raw)
+    values = np.where(rated, raw, 0.0)
+    weights = np.asarray(weights, dtype=float)
+    s = np.sign(values); w = np.where(weights > 1e-9, weights, 0.0)
     cap = np.where(w > 0, w, 0.0)
-    desired = np.where(w > 1e-9, scores * step, 0.0)
+    desired = np.where((w > 1e-9) & rated, values * step, 0.0)
     des_sell = -np.clip(desired, None, 0); des_buy = np.clip(desired, 0, None)
     buy = des_buy
     sell = np.minimum(des_sell,cap)
-    neut = s == 0
+    neut = (s == 0) & rated
     if buy.sum() == 0 and sell.sum() > 0:
         buy[neut] = np.minimum(np.minimum(w[neut], step), step)
     if sell.sum() == 0 and buy.sum() > 0:
         sell[neut] = np.minimum(w[neut], step)
     tb, ts = buy.sum(), sell.sum()
     m = min(tb, ts)
-    if m <= 0: return np.zeros_like(scores)
+    if m <= 0: return np.zeros_like(values)
     b = buy * (m / tb) if tb > 0 else np.zeros_like(buy)
     sll = sell * (m / ts) if ts > 0 else np.zeros_like(sell)
     return b - sll
@@ -23,12 +27,12 @@ def tilt(s, classes, ids, scores, budget):
     cls=np.array(classes)
     names=list(dict.fromkeys(classes))
     sizes=np.array([s[cls==c].sum() for c in names])
-    net=balanced([scores.get(c,0) for c in names],sizes,.02*budget)
+    net=balanced([scores.get(c) for c in names],sizes,.02*budget)
     delta=np.zeros_like(s,dtype=float)
     for c,total,d in zip(names,sizes,net):
         if total>0:delta[cls==c]=s[cls==c]*d/total
     eq=cls=='Equity'
-    delta[eq]+=balanced([scores.get(k,0) for k in np.array(ids)[eq]],(s+delta)[eq],.005*budget)
+    delta[eq]+=balanced([scores.get(k) for k in np.array(ids)[eq]],(s+delta)[eq],.005*budget)
     return delta
 
 def scenarios(w, classes, capital, cycle):

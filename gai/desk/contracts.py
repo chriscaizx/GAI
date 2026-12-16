@@ -1,9 +1,12 @@
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=3, max_length=600)]
+# Numeric rating relative to strategic allocation. None means "not rated":
+# evidence is insufficient for the class. It is distinct from 0 (evidenced Neutral).
+Rating = Optional[Annotated[int, Field(ge=-2, le=2)]]
 
 
 class Base(BaseModel):
@@ -42,7 +45,7 @@ class View(Base):
     invalidate: Text
     limits: Text
     macro: Text
-    score: int = Field(ge=-2, le=2)
+    score: Rating
     evidence: list[Text] = Field(min_length=1)
 
 
@@ -60,7 +63,7 @@ class Verdict(Base):
 
 
 class Committee(Verdict):
-    scores: dict[str, Annotated[int, Field(ge=-2,le=2)]]
+    scores: dict[str, Rating]
     cycle: Literal["growth", "slowdown", "balanced"]
 
 

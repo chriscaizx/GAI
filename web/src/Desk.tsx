@@ -25,6 +25,11 @@ export function Desk({r,send,open,busy,versions}:any){
  <main>{r.profile.mode==='market'&&versions?.[r.profile.country]!==r.snapshot&&<p className="notice">Frozen study · market version changed or unavailable. Start a fresh study before using these views.</p>}<section className="panel"><small>{r.profile.country} · {r.profile.risk} · {r.profile.horizon}y · Goal {pct(r.profile.target)} · {r.profile.method} · {r.profile.mode} · {r.created.slice(0,16)} UTC</small>
  <h2>{z?'Executive summary':r.status}</h2>
  {r.error&&<p role="alert">{r.error}</p>}
+ {r.status==='BLOCKED'&&r.stage==='committee'&&<div className="notice">
+   <strong>Research was not approved.</strong>
+   {r.repairs.filter((v:any)=>v.reviewStage==='committee').slice(-1).map((v:any)=><p key={v.findingId}>Last revision request · {v.problem}</p>)}
+   <p>This study is closed. Check the review findings and start a new study to use the latest research rules.</p>
+ </div>}
  {!z&&<p>{r.events.at(-1)?.message} · No approved allocation yet.</p>}
  {z&&<><details><summary>CIO brief &amp; research assignments</summary><p>{z.plan.focus}</p><p>{z.plan.macro}</p><p>{z.plan.assets}</p></details><p>{z.report.summary}</p><p>Views are relative to the strategic mix. Exclusions, cash needs and zero holdings can prevent implementation. Only approved changes in the allocation table affect the target.</p><p><b>Watch</b> · {z.report.monitor}</p><p>{z.report.risks}</p>
  <p><b>Risk assessment · {z.risk.status}</b> {z.risk.reason}</p>
@@ -35,6 +40,7 @@ export function Desk({r,send,open,busy,versions}:any){
  <details><summary>Drivers, policies &amp; alternative paths</summary>{['drivers','policy','implications','base','bull','bear','risks','limits','evidence'].map(k=><p key={k}><b>{k}</b> · {String(z.macro[k])}</p>)}<p>{z.assets.scenarios}</p></details>
  <p><b>Committee</b> · {z.committee.reason}</p></section>
  <Matrix views={z.ratings}/>
+ {z.withheldRegions?.length > 0 && <p role="note"><strong>Regional equity ratings withheld</strong> · {z.withheldRegions.map((v:any)=>v.asset).join(', ')}. Direct regional fundamentals are unavailable. Class-level allocation still applies, with no regional tilt.</p>}
  <section className="panel"><h2>Personal allocation · {q.currency} {r.profile.capital.toLocaleString()}</h2><p>{z.strategist.rationale}</p>
  <div className="drGrid">{Object.entries({'Historical estimate · annual':q.expected,'Volatility':q.audit.vol,'Risk ceiling':q.audit.cap,'Return less goal':q.gap,'Feasible maximum':q.maximum,'Largest scenario loss':Math.max(...q.scenarios.map((s:any)=>s.loss))/r.profile.capital}).map(([k,v]:any)=><div key={k}><small>{k}</small><h3>{pct(v)}</h3></div>)}</div>
  <p>{q.audit.goalFeasible?'Goal within estimated range.':'Target exceeds the estimated feasible maximum.'} Estimates use 36 historical months, not a forward CMA. No guarantees.</p>
