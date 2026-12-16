@@ -1,3 +1,4 @@
+import {shared} from './publicMode'
 import {Desk} from './Desk'
 import {useMarket} from './useMarket';
 import {Insights} from './Insights';
@@ -212,7 +213,7 @@ function App({config}:{config:any}) {
           <h2>Workspace</h2>
           <div className="row">
             <button className="btn secondary" onClick={() => setPage('Build')}>Edit inputs</button>
-            <button className="btn" onClick={generate} disabled={researchDisabled || status==='RUNNING'}>Generate research</button>
+            <button className="btn" onClick={shared?()=>go('Desk'):generate} disabled={researchDisabled || status==='RUNNING'}>Generate research</button>
             <button className="btn secondary" onClick={exportJSON} disabled={current?.status!=='COMPLETED' || current?.z?.meta.mode==='market'}>Export JSON</button>
             <button className="btn secondary" onClick={() => window.print()}>Print</button>
           </div>
@@ -334,6 +335,7 @@ function App({config}:{config:any}) {
 
   return (
     <Frame page={page} go={go}>
+      {shared&&<p className="notice">Public beta · Synthetic prices · Educational use only. Use hypothetical amounts. Studies are stored on the host for up to 24 hours. Access stays in this tab.</p>}
       {renderPage()}
     </Frame>
   );

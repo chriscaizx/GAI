@@ -1,3 +1,4 @@
+import {shared} from './publicMode'
 import React,{useState,useEffect} from 'react'
 import {Timeline} from './Timeline'
 import {Attribution} from './Attribution'
@@ -19,7 +20,7 @@ export function Desk({p,available,go}:any){
  const [demo,setDemo]=useState(!available)
  const [list,setList]=useState<any[]>([])
  const [extra,setExtra]=useState<any>({liquidity:'',reserve:'',loss:''})
- useEffect(()=>{fetch('/api/research/runs').then(x=>x.json()).then(setList).catch(()=>setList([]))},[run?.status])
+ useEffect(()=>{fetch('/api/research/runs').then(x=>x.json()).then(v=>setList(Array.isArray(v)?v:[])).catch(()=>setList([]))},[run?.status])
  const r:any=demo?(replay as any).id?replay:null:run
  const z=r?.result,q=z?.portfolio
  const ccy=({GB:'GBP',CN:'CNY',US:'USD'} as any)[p.country]
@@ -33,7 +34,7 @@ export function Desk({p,available,go}:any){
  <p>{p.risk} · {p.horizon===10?'10+':p.horizon} years · {pct(p.target)} goal · {p.method} · {p.classes.join(' / ')} {p.exclude.length?' · Exclude '+p.exclude.join(', '):''}</p>
  <details><summary>Advanced preferences</summary><div className="drGrid">{Object.entries({liquidity:'Near-term liquidity',reserve:'Cash reserve',loss:'Maximum acceptable loss'}).map(([k,label])=><label key={k}>{label} (%)<input type="number" min="0" max="100" step=".01" placeholder="Optional" value={extra[k]} onChange={e=>setExtra({...extra,[k]:e.target.value})}/></label>)}</div>
  <p>Cash floors overlap. A loss limit screens modeled stress and past month-end drawdown only. No loss guarantee.</p></details>
- <p>DeepSeek · public evidence + {p.mode==='demo'?'synthetic risk panel':'private local market calculations'}. Sends mandate categories and public research. Paid model calls may apply.</p>
+ <p>DeepSeek · public evidence + {p.mode==='demo'?'synthetic risk panel':'private local market calculations'}. Sends mandate categories and public research. {shared?'Hosted DeepSeek · No API key needed. Shared trial pool of 120 calls. One study at a time.':'Paid model calls may apply.'}</p>
  <div className="drBtns"><button className="btn" disabled={busy||run?.status==='RUNNING'}>Start AI research</button><button type="button" className="secondary" onClick={()=>go('Build')}>Edit mandate</button>
  {list.length>0&&<select aria-label="Open study" value={run?.id||''} onChange={e=>open(e.target.value)}><option value="" disabled>Past studies</option>{list.map(x=><option key={x.id} value={x.id}>{x.created.slice(0,16)} · {x.status} · {x.id.slice(0,5)}</option>)}</select>}</div>
  </form>:<div className="panel"><b>Offline classroom replay</b><p>Archived public research and simulated portfolio. Frozen example, independent of Build. No model call.</p></div>}

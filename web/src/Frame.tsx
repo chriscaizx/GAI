@@ -1,3 +1,4 @@
+import {shared} from './publicMode'
 import React, { useMemo } from 'react';
 import {
   Activity,
@@ -18,7 +19,7 @@ const NAV: NavItem[] = [
   { key: 'Build', label: 'Build' },
   { key:'Desk', label:'AI Desk' },
   { key: 'Workspace', label: 'Workspace' },
-  { key: 'Saved', label: 'Saved' },
+  ...(shared?[]:[{ key: 'Saved' as const, label: 'Saved' }]),
   { key: 'Methodology', label: 'Methodology' },
 ];
 

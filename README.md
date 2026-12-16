@@ -74,3 +74,15 @@ Before formal submission the founder fills in identity, approves any remote and 
 
 ### Display update
 The current build includes [responsive display fixes and validation](docs/evidence/layout-review.md). Use the loopback URL above. Opening web/dist/index.html directly from disk bypasses the API server.
+
+### Public beta hosting
+
+The public build serves only synthetic prices and public research. Visitors use AI Desk without entering credentials. Use hypothetical inputs only. A random tab-scoped study session gates report access. The hosted Worker relays short-lived jobs through D1 to a dedicated outbound Python host. The host must remain connected and awake. The private development servers are never forwarded. Queued records are deleted on pickup of replies or by periodic cleanup. Local public studies expire after 24 hours and cleanup runs while online. No private iFinD or legacy saved-run endpoints are exposed.
+
+The local launcher is runtime/gateway/Start-GAI.command. Preserve runtime/gateway/key and pool.sqlite across restarts. This release pins a DNS address for the hosted domain with TLS certificate and hostname checks. Refresh the address if the host changes. The SQLite meter reserves each model invocation before submission, including failures and retries. All visitors share 120 attempts, at most one simultaneous study and two starts per tab per hour. New runs need at least nine remaining attempts. This is an invocation limit, not a token or monetary guarantee. The session throttle cannot prevent someone opening new tabs. Monitor the pool with the following command.
+
+    sqlite3 runtime/gateway/pool.sqlite 'select spent,120-spent from pool'
+
+The isolated Sites checkout is runtime/public-gai. Only its deployment files belong in the hosting repository. Rebuild from the project with PYTHONPATH=$PWD .venv/bin/python scripts/public_build.py and keep the existing Sites manifest and migration. Never publish runtime/gateway or copy its credentials into the site.
+
+If the provider account reaches its own usage limit, place an empty file named runtime/gateway/provider.paused on the host. The public host checks it before starts, resumes and calls. Once provider access is restored, rename that file to provider.restored. No restart or quota reset is needed.

@@ -1,3 +1,4 @@
+import {shared} from './publicMode'
 import {PolicyFields} from './PolicyFields';
 import React, { useMemo, useState } from 'react';
 import { AlertTriangle, Check, ChevronDown, ChevronUp, Loader2, Lock, Sparkles } from 'lucide-react';
@@ -74,7 +75,7 @@ export function Builder({p,setP,go,preview,error,busy,registry}:Props){
             <label className="label">Data channel
               <div className="row" role="radiogroup">
                 <button type="button" className={p.mode==='demo'?'btn':'secondary'} aria-pressed={p.mode==='demo'} onClick={()=>setP({...p,mode:'demo',ai:p.ai})}><Sparkles size={14}/> Demo</button>
-                <button type="button" className={p.mode==='market'?'btn':'secondary'} aria-pressed={p.mode==='market'} onClick={()=>setP({...p,mode:'market',ai:false})}><Lock size={14}/> iFinD / import</button>
+                <button hidden={shared} disabled={shared} style={shared?{display:"none"}:{}} type="button" className={p.mode==='market'?'btn':'secondary'} aria-pressed={p.mode==='market'} onClick={()=>setP({...p,mode:'market',ai:false})}><Lock size={14}/> iFinD / import</button>
               </div>
             </label>
             <label className="label">Principal amount
@@ -84,7 +85,7 @@ export function Builder({p,setP,go,preview,error,busy,registry}:Props){
               <input className="bd-input" type="number" min={0} max={100} step={0.01} value={+(p.target*100).toFixed(2)} onChange={e=>setP({...p,target:Number(e.target.value)/100})}/>
             </label>
           </div>
-          <label className={'bd-check '+(p.mode!=='demo'?'bd-disabled':'')} style={{marginTop:12}}>
+          <label hidden={shared} className={'bd-check '+(p.mode!=='demo'?'bd-disabled':'')} style={{marginTop:12,display:shared?"none":undefined}}>
             <input type="checkbox" checked={p.ai && p.mode==='demo'} disabled={p.mode!=='demo'} onChange={e=>setP({...p,ai:e.target.checked})}/>
             <span><b>Optional DeepSeek research</b><br/><small className="muted">Synthetic only. Sends study metrics and profile tier to Ark. Calls and retries can incur charges.</small></span>
           </label>
