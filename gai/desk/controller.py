@@ -5,9 +5,10 @@ from .research import Session,digest,now,coverage
 from .coverage_policy import split_coverage
 from .graph import graph,STAGES
 from .model import Ark, endpoint
+from .market_trend import market_trends
 from gai.daily import daily
 
-METHODOLOGY = "2.1.2"
+METHODOLOGY = "2.1.3"
 
 def fresh(p):
     s,_=daily.case(p['country'],p['mode'])
@@ -19,7 +20,8 @@ def deliver(r):
     a=r['artifacts']
     if not all(k in a for k in STAGES) or not all(a[k]['status']=='PASS' for k in ('committee','risk')):
         raise ValueError('Incomplete reviews')
-    if r['snapshot']!=fresh(r['profile'])['hash']:raise ValueError('New snapshot. Restart.')
+    snapshot=fresh(r['profile'])
+    if r['snapshot']!=snapshot['hash']:raise ValueError('New snapshot. Restart.')
     from .guard import check_evidence,check_macro
     check_evidence(a["lookup"],now())
     check_macro(a['macro'],a['lookup'])
@@ -32,6 +34,8 @@ def deliver(r):
     if set(a['committee']['scores'])!=set(keys):
         raise ValueError('Unverified class coverage')
     result['withheldRegions']=withheld
+    if r['profile']['mode']=='market' and r['private']:
+        result['marketTrends']=market_trends(snapshot,r['profile'])
     result['ratings']=[dict(v,confidence=confidence(v),approved=True,asof=r['created'][:10],
                        expiry=(now().date()+timedelta(days=30)).isoformat()) for v in a['assets']['views']]
     return result

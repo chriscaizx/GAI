@@ -39,7 +39,7 @@ export function Desk({r,send,open,busy,versions}:any){
  <section className="panel"><h2>Global outlook · {z.macro.regime}</h2><p>{z.macro.summary}</p><p>{z.macro.countries}</p>
  <details><summary>Drivers, policies &amp; alternative paths</summary>{['drivers','policy','implications','base','bull','bear','risks','limits','evidence'].map(k=><p key={k}><b>{k}</b> · {String(z.macro[k])}</p>)}<p>{z.assets.scenarios}</p></details>
  <p><b>Committee</b> · {z.committee.reason}</p></section>
- <Matrix views={z.ratings}/>
+ <Matrix views={z.ratings} marketTrends={z.marketTrends}/>
  {z.withheldRegions?.length > 0 && <p role="note"><strong>Regional equity ratings withheld</strong> · {z.withheldRegions.map((v:any)=>v.asset).join(', ')}. Direct regional fundamentals are unavailable. Class-level allocation still applies, with no regional tilt.</p>}
  <section className="panel"><h2>Personal allocation · {q.currency} {r.profile.capital.toLocaleString()}</h2><p>{z.strategist.rationale}</p>
  <div className="drGrid">{Object.entries({'Historical estimate · annual':q.expected,'Volatility':q.audit.vol,'Risk ceiling':q.audit.cap,'Return less goal':q.gap,'Feasible maximum':q.maximum,'Largest scenario loss':Math.max(...q.scenarios.map((s:any)=>s.loss))/r.profile.capital}).map(([k,v]:any)=><div key={k}><small>{k}</small><h3>{pct(v)}</h3></div>)}</div>
