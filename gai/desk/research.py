@@ -6,6 +6,7 @@ from pydantic import ValidationError
 from .roles import ROOT,system,SCHEMA,ROLES,Book
 from .contracts import View
 from .graph import packet
+from .scope import review_scope, simulated_limits
 from .quality import assess,check_revision
 from .guard import check_evidence,derived,check_macro
 from .feeds import collect, CAT
@@ -123,6 +124,7 @@ class Session:
         if stage=='report':
             payload['format']+=' No numerical or percentage claims or weights. Only qualitative conclusions. See local table for facts.'
         if stage in ('risk','strategist','report'):
+            payload.update(review_scope(p["classes"],p["exclude"]))
             payload['mandateRules']='The ceiling applies ONLY to model annual portfolio volatility. Review current positioning and forward scenarios. Never veto based on historical drawdown. The optional loss screen applies only to modeled scenarios. Review concentrations separately. Investor may request a high cash reserve. Goal is a feasibility question. Identify significant adverse risk independently.'
             payload['scope']='Licensed portfolio details withheld. Audit public research, proposed directions and mandate only. Local gates exclusively handle private financial risks.' if p['mode']=='market' else 'Simulated risk panel, no claim of current performance.'
             if p['mode']=='demo':
@@ -131,6 +133,7 @@ class Session:
                     audit=dict(a['portfolio']['audit'])
                     audit['annualVolatilityCeiling']=audit.pop('cap')
                     payload['simulation']=audit
+                    payload["simulationRules"]=simulated_limits(p,a["portfolio"])
         if stage in ('macro','committee'):
             payload['format']+=' cycle MUST be exactly one lowercase string: growth, slowdown, balanced.'
         if self.r['repairs'] and stage not in ('committee','risk','report'):

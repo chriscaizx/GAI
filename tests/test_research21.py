@@ -81,3 +81,19 @@ def test_same_mandate_quality_adjusts_tilt():
         assert all(r['weight']==pytest.approx(r['strategic']+r['active']) for r in q['rows'])
         return sum(r['active'] for r in q['rows'] if r['id'] in ('UST','GOV'))
     assert exposure('Medium')>exposure('Low')>0
+
+def test_review_scope_separates_research_from_holdings():
+    from gai.desk.scope import review_scope
+    scope = review_scope(['Government', 'Cash', 'Gold'], ['UST'])
+    assert scope['universe']['GOV'] == scope['universe']['UST'] == 'Government'
+    assert set(scope['eligibleIds']) == {'GOV','GOLD','CASH'}
+    assert len(set(scope['universe'].values())) == 7
+
+def test_auditor_sees_distinct_bond_proxies_and_active_limits():
+    from gai.desk.scope import simulated_limits
+    p = dict(country='US',risk='Conservative',classes=['Government','Gold','Cash'],exclude=[])
+    limits = simulated_limits(p,{'rows':[dict(id='GOV',strategic=.31,weight=.30)]})
+    assert limits['maximumWeights']['GOV'] == limits['maximumWeights']['UST'] == 1
+    assert limits['maximumWeights']['US'] == 0
+    assert limits['instruments']['GOV'] != limits['instruments']['UST']
+    assert limits['classActiveLimit'] == .04 and limits['target']['GOV'] == .30

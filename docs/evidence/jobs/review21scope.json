@@ -1,0 +1,11 @@
+{
+  "job": "review21scope",
+  "worker": "deepseek",
+  "start": "2026-12-16 07:41:56.098426+00:00",
+  "exit": 0,
+  "model": "deepseek-v4-1-flash-1214-261214",
+  "status": "completed",
+  "tokens": 316,
+  "sha256": "53f250b41d0936e0414f6a082e55aabf951d4c85b3e29cc0c91ce10b86bd3681",
+  "end": "2026-12-16 07:41:58.872844+00:00"
+}
