@@ -96,7 +96,7 @@ function App() {
       const { loss, reserve, liquidity, ...rest } = run.profile;
       const r = await fetch(`${API}/preview`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(rest) });
       if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
-      setZ(await r.json()); setShowCmp(true);
+      const data=await r.json();if(data.meta?.hash!==run.snapshot)throw Error("Snapshot changed. Baseline comparison unavailable.");setZ(data); setShowCmp(true);
     } catch (e: any) { setErr(String(e.message || e)); }
     finally { setCmpBusy(false); }
   }

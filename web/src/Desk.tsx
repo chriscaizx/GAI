@@ -1,9 +1,7 @@
-import {shared} from './publicMode'
 import React,{useState,useEffect} from 'react'
 import {Timeline} from './Timeline'
 import {Attribution} from './Attribution'
 import {Matrix} from './Matrix'
-import {useDesk} from './useDesk'
 import replay from '../../docs/evidence/gai20_runtime/replay.json'
 import './desk20.css'
 
@@ -16,6 +14,8 @@ function save(r:any){
 export function Desk({r,send,open,busy,versions}:any){
  const z=r.status==='VERIFIED'?r.result:null,q=z?.portfolio,demo=r.id===replay.id
  return <div className="deskResearch">
+ <small>Study {r.id} · {r.methodology}</small>
+ {r.repairs.length>0 && <details><summary>Review findings · {r.repairs.length}</summary>{r.repairs.map((v:any,i:number)=><p key={i}>{v.reviewStage} → {v.owner} · {v.problem} · {v.requiredRepair}</p>)}</details>}
  <h1>{z?'Investment results':'AI Research Desk'}</h1>
  {r&&<div className="drLayout"><aside><Timeline run={r}/>
  {!demo&&<div className="drBtns">{r.status==='RUNNING'&&<button className="secondary" disabled={busy} onClick={()=>send('cancel')}>Cancel after current call</button>}{r.status==='PAUSED'&&<button className="btn" onClick={()=>send('resume')}>Resume</button>}<button className="secondary" onClick={()=>open(r.id)}>Check status</button></div>}
@@ -37,9 +37,9 @@ export function Desk({r,send,open,busy,versions}:any){
  <Matrix views={z.ratings}/>
  <section className="panel"><h2>Personal allocation · {q.currency} {r.profile.capital.toLocaleString()}</h2><p>{z.strategist.rationale}</p>
  <div className="drGrid">{Object.entries({'Historical estimate · annual':q.expected,'Volatility':q.audit.vol,'Risk ceiling':q.audit.cap,'Return less goal':q.gap,'Feasible maximum':q.maximum,'Largest scenario loss':Math.max(...q.scenarios.map((s:any)=>s.loss))/r.profile.capital}).map(([k,v]:any)=><div key={k}><small>{k}</small><h3>{pct(v)}</h3></div>)}</div>
- <p>{q.audit.goalFeasible?'Goal within estimated range.':'Target exceeds the estimated feasible maximum.'} Estimates use historical inputs. No guarantees.</p>
+ <p>{q.audit.goalFeasible?'Goal within estimated range.':'Target exceeds the estimated feasible maximum.'} Estimates use 36 historical months, not a forward CMA. No guarantees.</p>
  <p>Illustrative ticket {q.ticket} · Extra cash {q.residual.toFixed(2)}. Fractional holdings assumed. Actual minimums, fees and eligibility unverified.</p>
- <p>Cash floor requested {pct(Math.max(r.profile.reserve,r.profile.liquidity))} · Turnover budget up to 6% · {z.strategist.intensity} intensity. Scenarios are conditional illustrations with flat FX, zero cash interest and assumed duration. No probabilities.</p>
+ <p>Cash floor requested {pct(Math.max(r.profile.reserve,r.profile.liquidity))} · Turnover budget up to 6% · {z.strategist.intensity} intensity. Cash is assumed unremunerated in private mode. Scenarios are conditional illustrations with flat FX, zero cash interest and assumed duration. No probabilities.</p>
  <h3>Forward outlook · Illustrative scenarios</h3><Attribution portfolio={q}/></section>
  <section className="panel"><h3>Evidence ledger</h3>{z.lookup.map((f:any)=><details key={f.id}><summary>{f.id} · {f.date||f.status} · {f.indicator}</summary>{f.url&&<p>{f.value} {f.unit} · previous {f.previous} on {f.previousDate} · <a href={f.url}>FRED</a> · retrieved {f.retrieved} · release date unverified</p>}</details>)}
  <p>Geography codes · DM Canada, EU euro area, EM emerging ex China. Indirect exposures and hedging may be unknown. Research expires on evidence changes or the stated review date. Baseline history excludes current AI views.</p></section></>}

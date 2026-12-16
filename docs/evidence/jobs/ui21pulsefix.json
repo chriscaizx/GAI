@@ -1,0 +1,11 @@
+{
+  "job": "ui21pulsefix",
+  "worker": "doubao",
+  "start": "2026-12-16 07:35:10.806868+00:00",
+  "exit": 0,
+  "model": "doubao-seed-evolving-latest-version",
+  "status": "completed",
+  "tokens": 571,
+  "sha256": "be1d54c116337ff6b1cef0eba57a2d2847a9f06ad982609e4f4a00ca6768c0b1",
+  "end": "2026-12-16 07:35:15.660164+00:00"
+}

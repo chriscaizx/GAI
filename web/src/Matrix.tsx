@@ -19,6 +19,7 @@ export function Matrix({views}:{views:any[]}) {
             <div className="cell"><div className="k">Risk</div><div className="v">{v.risk}</div></div>
             <div className="cell"><div className="k">Invalidation</div><div className="v">{v.invalidate}</div></div>
             <div className="cell"><div className="k">Evidence gaps</div><div className="v">{v.limits}</div></div>
+            {v.quality&&<div className="cell wide"><b>Evidence quality</b><p>{v.quality.reasons.join(' · ')||'Direct indicators and distinct drivers'}</p><p>Counterevidence · {v.quality.contrary.join(', ')||'None cited'}</p><p>Fresh · {v.quality.freshness.join(', ')||'None'} · {v.quality.sourceQuality.join(', ')}</p><p>Assumption · {v.quality.assumption}</p></div>}
             <div className="cell wide"><div className="k">Evidence</div><ul>{v.evidence.map((e:string,i:number)=><li key={i}>{e}</li>)}</ul></div>
           </div>
         </details>

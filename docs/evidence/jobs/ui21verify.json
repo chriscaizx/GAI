@@ -1,0 +1,11 @@
+{
+  "job": "ui21verify",
+  "worker": "doubao",
+  "start": "2026-12-16 05:53:00.720534+00:00",
+  "exit": 0,
+  "model": "doubao-seed-evolving-latest-version",
+  "status": "completed",
+  "tokens": 1060,
+  "sha256": "3edb7b16d66b6b422a0c9111baf41139b4ce7882445d34ae6dc87ec2c140b457",
+  "end": "2026-12-16 05:53:07.714602+00:00"
+}
