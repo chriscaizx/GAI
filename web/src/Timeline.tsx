@@ -1,14 +1,14 @@
 export function Timeline({ run }: { run: any }) {
   const stages = [
-    ["plan", "Plan"],
-    ["lookup", "Lookup"],
-    ["macro", "Macro"],
-    ["assets", "Assets"],
-    ["committee", "Committee"],
-    ["strategist", "Strategist"],
-    ["portfolio", "Portfolio"],
-    ["risk", "Risk"],
-    ["report", "Report"],
+    ["plan", "Chief economist planning"],
+    ["lookup", "Evidence lookup"],
+    ["macro", "Global macro"],
+    ["assets", "Multi-asset research"],
+    ["committee", "Research review & committee"],
+    ["strategist", "Portfolio strategy"],
+    ["portfolio", "Portfolio construction"],
+    ["risk", "Independent risk review"],
+    ["report", "Final CIO synthesis"],
   ] as const;
 
   const statusName: Record<string, string> = {
