@@ -1,0 +1,259 @@
+{
+  "status": "VERIFIED",
+  "stage": "report",
+  "calls": [
+    {
+      "role": "cio",
+      "stage": "plan",
+      "kind": "research",
+      "inputHash": "f59d234c612e54a0d6772646d0e9d374c514cd3e60cdf0ef01a4c91ffe2b708e",
+      "promptHash": "5e14dbae1f9f32da803744d41cdb5764b7c85af5f9072e2300e54e0ce276b89a",
+      "time": "2026-12-16T13:05:00.591001+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 735,
+      "sha256": "12db8b854b34bb8567e34b422109aef7896517aab2a6c364e521ff0786b03d5f"
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "function",
+      "inputHash": "ce6b70e232ab7d89b94e7a9863cfdb3761041aa53cd6df4d8788a01cd31d2221",
+      "promptHash": "b46207d81303ccc477d9cee29ef8d7bc86719f316cd39455bb3093c946b4ef72",
+      "time": "2026-12-16T13:05:05.784126+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 620,
+      "sha256": "11e7944f69260eb5654b31400fb541e162b91419c8a917008036181f9be90f99"
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "function",
+      "inputHash": "b0222cd6e4fb97deda0d2b996e965c28f82988e671469cd54dc83c92e5bd6d8e",
+      "promptHash": "c041f0898065f907326697cefba448fcab18d36dd29f1e5f61bae84e9bae7e3d",
+      "time": "2026-12-16T13:05:05.785534+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 659,
+      "sha256": "f539398980b53929c5c4d1f5ba71fb502a52ba29ced9f2f47f7a543066b16871"
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "research",
+      "inputHash": "a66c8d94075e6cd4ba66c435131837e3c13f2de18d5ac36afc600962af4c2225",
+      "promptHash": "30dc9577bdbbcbf7e667419c7e248bbc15c1a05169dbb462291f55d9aff0c510",
+      "time": "2026-12-16T13:05:41.877726+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 2057,
+      "sha256": "7b0d6f03926965d209d3ace57a1fd92b8f90816098e50180915cde4be8025ab8"
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "research",
+      "inputHash": "17805b0d22dd8d7b68fa06312f0631e722176e8462723f6bb9a63b2dd946f423",
+      "promptHash": "39c3164e9ecf2741fd6f149a471304900170b2e2356d98b5bfa791d51e530be0",
+      "time": "2026-12-16T13:05:55.972001+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 4213,
+      "sha256": "88835c8333af151386e2eb027202b9ac389cbfa888c34ba82fb4563ac63fd535"
+    },
+    {
+      "role": "cio",
+      "stage": "committee",
+      "kind": "research",
+      "inputHash": "70592696d7829d2cbc24377c857fb517ae57ddfaa46399df1939e3a1fcf0d762",
+      "promptHash": "8faba9d85c5eeb61ea0f9ae3ff57d017be7f96a4ad0d11c465ff15f2b9030770",
+      "time": "2026-12-16T13:07:44.650203+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 4398,
+      "sha256": "f1f55682c9649af7f28f8639e6741bb1c64e46fee7387f51dd08e1d365437e2d"
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "research",
+      "inputHash": "f02010a155454077e59e292f6114182a6cfc63557fe021871f3fd9425bafdb12",
+      "promptHash": "39c3164e9ecf2741fd6f149a471304900170b2e2356d98b5bfa791d51e530be0",
+      "time": "2026-12-16T13:07:55.547066+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 4252,
+      "sha256": "2c78574342cd1bf6a3862ddcb1b15fc13074945e9aa3e54fe2bc6fc4065522a8"
+    },
+    {
+      "role": "cio",
+      "stage": "committee",
+      "kind": "research",
+      "inputHash": "6de50832ecacd37290c5a5c1c5680aee0dc94b0b4685ca132eb63e0b5f42b29a",
+      "promptHash": "8faba9d85c5eeb61ea0f9ae3ff57d017be7f96a4ad0d11c465ff15f2b9030770",
+      "time": "2026-12-16T13:08:11.093475+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 4271,
+      "sha256": "c723e00566bf46d4cda09ab1b2728a24eff8dcdb3b9c32742f64974042951065"
+    },
+    {
+      "role": "strategist",
+      "stage": "strategist",
+      "kind": "research",
+      "inputHash": "43cee3a93e43dd80ba4f6f1dedacaabfcc46d83bf7dc0a92fdc0197553613187",
+      "promptHash": "bce507b1fb8dcd0f21a4ebf9d12db68a873a03f223d70fe0ab459cbdf64d2542",
+      "time": "2026-12-16T13:08:14.685534+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 4391,
+      "sha256": "bac550e66226849640abda33f94e6fb8bea748cdd61e9ebbee36a9f9aa6f1c52"
+    },
+    {
+      "role": "strategist",
+      "stage": "strategist",
+      "kind": "research",
+      "inputHash": "8bb1d433bfcf9a46d6135d554531981f597d7b8de168af2da038003111d473c4",
+      "promptHash": "bce507b1fb8dcd0f21a4ebf9d12db68a873a03f223d70fe0ab459cbdf64d2542",
+      "time": "2026-12-16T13:08:18.927601+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 4406,
+      "sha256": "c5ee967e3d09391903e30accdb4d07464a7a1684fd64dce3497dd01f77700c6f"
+    },
+    {
+      "role": "risk",
+      "stage": "risk",
+      "kind": "research",
+      "inputHash": "8f38ea0d87c38f7f0b777c3452017f374e1278bcd8875ffe8c8f4eab5f0e21f8",
+      "promptHash": "aef04ee588418e2fdb1425fcc8b1c574aa1a49a120789484b7d6d369014c6fc6",
+      "time": "2026-12-16T13:08:24.514197+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 5372,
+      "sha256": "3de41ec0d0f9968b4edef70290dc9e1f18febcf13d4d2e776c20bc9d3bc392f3"
+    },
+    {
+      "role": "cio",
+      "stage": "report",
+      "kind": "research",
+      "inputHash": "e24188b78cd808cb012ca535e38be735a2dd82c07cae5bfb1ab2d8278a37d184",
+      "promptHash": "a4f27c7bd42dc5d15961cb536db152c2797db9693171aa9743da9bb040850062",
+      "time": "2026-12-16T13:08:29.670772+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 5362,
+      "sha256": "5c6ed224e88a6acd99378a8d2a7de4bd3db164e0dfbcd856c65897c0c76e3b60"
+    }
+  ],
+  "tools": [
+    {
+      "tool": "lookup",
+      "requested": [
+        [
+          "UNRATE",
+          "CPIAUCSL",
+          "FEDFUNDS",
+          "DGS3MO",
+          "PCEPI",
+          "M2SL"
+        ],
+        [
+          "DGS10",
+          "DGS2",
+          "DFII10",
+          "DCOILWTICO",
+          "DTWEXBGS",
+          "DGS3MO",
+          "PCEPI",
+          "M2SL"
+        ]
+      ],
+      "supplemental": [],
+      "returned": [
+        "CPIAUCSL",
+        "DCOILWTICO",
+        "DFII10",
+        "DGS10",
+        "DGS2",
+        "DGS3MO",
+        "DTWEXBGS",
+        "FEDFUNDS",
+        "M2SL",
+        "PCEPI",
+        "UNRATE"
+      ],
+      "time": "2026-12-16T13:05:41.874896+00:00"
+    },
+    {
+      "tool": "optimize",
+      "time": "2026-12-16T13:08:24.512044+00:00",
+      "digest": "26be2b0604d69e4ceff13d2a9b9dec14103185f0661c4bf7f1445e59d9745d78"
+    }
+  ],
+  "created": "2026-12-16T13:05:00.589200+00:00",
+  "methodology": "2.1.1",
+  "resultHash": "51b0c3bdd58e137083c040727187892985aec114db554cc9e0762d744f76fb1f",
+  "run": "6fe31ffe",
+  "result_http": 200,
+  "committee": "PASS",
+  "risk": "PASS",
+  "financial_checks": {
+    "budget": true,
+    "volatility": true,
+    "weights": true,
+    "active": true,
+    "stress": true
+  },
+  "company_scope": {
+    "Equity": {
+      "score": null,
+      "state": "macro"
+    },
+    "Government": {
+      "score": null,
+      "state": "macro"
+    },
+    "Credit": {
+      "score": null,
+      "state": "macro"
+    },
+    "Gold": {
+      "score": null,
+      "state": "macro"
+    },
+    "Commodities": {
+      "score": null,
+      "state": "macro"
+    },
+    "REITs": {
+      "score": null,
+      "state": "macro"
+    },
+    "Cash": {
+      "score": null,
+      "state": "direct"
+    }
+  },
+  "repairs": [
+    {
+      "findingId": "f-0",
+      "round": 1,
+      "owner": "assets",
+      "artifactId": "assets",
+      "problem": "Cash carries an unsupported overweight: DGS3MO is a market bill yield, not a fund return, and fund yields and returns are disclosed as unobserved. The disclosed nulls for other classes are acceptable, but no numeric rating can rest on this limited carry proxy.",
+      "evidence": [
+        "DGS3MO",
+        "FEDFUNDS"
+      ],
+      "requiredRepair": "Set Cash to null with the evidence gap stated, or provide direct cash-fund yield and return evidence supporting the proposed score. Retain the other disclosed nulls and the balanced macro cycle.",
+      "acceptance": "Cited update and fresh reviewer pass",
+      "reviewStage": "committee",
+      "superseded": {
+        "assets": "cada620bf080a91b8c40af0d7127591ccf6292efe58a33be97a60f31987b9c89",
+        "committee": "f1f55682c9649af7f28f8639e6741bb1c64e46fee7387f51dd08e1d365437e2d"
+      }
+    }
+  ]
+}
