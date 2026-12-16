@@ -101,7 +101,7 @@ def test_unavailable_tools_and_model(tmp_path,monkeypatch):
     from gai.desk.research import Session,now
     class Broken:
         def ask(self,*args):raise RuntimeError('internal')
-    p=dict(example('US'),reserve=0,liquidity=0,loss=None)
+    p=dict(dict(example('US'),classes=['Government','Cash']),reserve=0,liquidity=0,loss=None)
     s=Service(Store(tmp_path),Broken())
     rid=s.start(p)['id']
     def wait():

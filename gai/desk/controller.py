@@ -7,8 +7,9 @@ from .graph import graph,STAGES
 from .model import Ark, endpoint
 from .market_trend import market_trends
 from gai.daily import daily
+from gai.registry import ACTIVE_METHODOLOGY, validate_active
 
-METHODOLOGY = "2.1.3"
+METHODOLOGY = ACTIVE_METHODOLOGY
 
 def fresh(p):
     s,_=daily.case(p['country'],p['mode'])
@@ -27,10 +28,16 @@ def deliver(r):
     check_macro(a['macro'],a['lookup'])
     if digest(a['portfolio'])!=r['tools'][-1]['digest']:raise ValueError('Candidate changed')
     if not all(a['portfolio']['checks'].values()):raise ValueError('Financial gate')
+    if r.get('methodology')==ACTIVE_METHODOLOGY:
+        retired={'IG','REIT'}
+        if any(row['id'] in retired and any(abs(row[k]) > 1e-9 for k in
+               ('weight','strategic','implemented','amount','implementationAmount'))
+               for row in a['portfolio']['rows']):
+            raise ValueError('Inactive asset in allocation')
     from .finance import confidence
     from datetime import timedelta
     result={k:a[k] for k in STAGES}
-    keys,withheld=split_coverage(coverage(r['profile']))
+    keys,withheld=split_coverage(coverage(r['profile'], active=r.get('methodology')==ACTIVE_METHODOLOGY))
     if set(a['committee']['scores'])!=set(keys):
         raise ValueError('Unverified class coverage')
     result['withheldRegions']=withheld
@@ -56,6 +63,7 @@ class Service:
     def list(self):
         return sorted([{k:r[k] for k in ('id','status','created')} for r in self.db.all()],key=lambda x:x['created'],reverse=True)
     def start(self,p):
+        validate_active(p['country'],p['classes'])
         if not endpoint() and isinstance(self.model,Ark):raise ValueError('Configure local model endpoint')
         if 'Cash' not in p['classes'] and max(p['liquidity'],p['reserve']):raise ValueError('Cash required')
         s=fresh(p)

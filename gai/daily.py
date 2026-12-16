@@ -8,7 +8,7 @@ import time, threading, os
 import numpy as np
 import pandas as pd
 import requests
-from gai.registry import IDS, BASES, NAMES, BENCH, registry
+from gai.registry import IDS, BASES, NAMES, BENCH, ACTIVE_BASES, registry
 from gai.universe import CODES
 from gai.increment import merge, start_date
 from gai.bookstore import BookStore
@@ -19,15 +19,15 @@ from gai.data import make_snapshot, _canonical_hash, _simulate
 def today():
     return pd.Timestamp.now(tz='UTC').normalize().tz_localize(None)
 
-def public_rates(end):
+def public_rates(end, countries=('US','GB')):
     """Ex post opportunity-cost series. No current rates in historical allocation."""
-    url='https://stats.bis.org/api/v1/data/WS_CBPOL/M.US+GB'
+    url='https://stats.bis.org/api/v1/data/WS_CBPOL/M.'+'+'.join(countries)
     r=requests.get(url,params={'startPeriod':str(end.year-6)+'-01','format':'csv'},timeout=15)
     r.raise_for_status()
     data=pd.read_csv(StringIO(r.text))
     frame=data.pivot(index='TIME_PERIOD',columns='REF_AREA',values='OBS_VALUE')
     frame.index=pd.to_datetime(frame.index)+pd.offsets.MonthEnd(0)
-    return frame.loc[:end,['US','GB']].astype(float)
+    return frame.loc[:end,list(countries)].astype(float)
 
 def china_rate(end):
     r=requests.get('https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01CNM156N',timeout=15)
@@ -107,13 +107,14 @@ def demo_case(country):
         panel['hash']=_canonical_hash({k:v for k,v in panel.items() if k!='hash'})
     return panel,pulse
 
-def derive(book,asof,stamp):
+def derive(book,asof,stamp,countries=tuple(BASES)):
     px=book['funds'][CODES].copy()
     px.columns=IDS[:-1]
     def fx(cur):
         return book[cur]['rate'].reindex(px.index,method='ffill',tolerance=pd.Timedelta(days=5))
     out={}
-    for country,base in BASES.items():
+    for country in countries:
+        base=BASES[country]
         panel=px.copy() if base=='USD' else px.mul(fx(base)/fx('USD'),axis=0)
         panel['CASH']=100.
         rates=book.get('china' if country=='CN' else 'bis')
@@ -183,7 +184,7 @@ class Daily:
             a,b=str(start.date()),str(end.date())
             if k=='funds': df=c.history(CODES,a,b,adjust=True)
             elif k.startswith('idx'):df=c.history([BENCH[k[-2:]][1]],a,b)
-            elif k=='bis':return public_rates(end)
+            elif k=='bis':return public_rates(end, ('US',))
             elif k=='china':return china_rate(end)
             elif k.startswith('cpi'):
                 row=wb_inflation(k[-2:])
@@ -192,7 +193,8 @@ class Daily:
             else:df=c.fx(k,a,b)
             if df.index.max()>end:raise ValueError('Future date')
             return merge(old,df,k=='funds')
-        keys=['funds','USD','GBP','CNY','idxUS','idxCN','idxGB','bis','china','cpiUS','cpiGB','cpiCN']
+        required=('funds','USD','CNY')
+        keys=[*required,'idxUS','idxCN','bis','china','cpiUS','cpiCN']
         def attempt(k):
             for i in range(2):
                 try:return fetch(k)
@@ -204,10 +206,10 @@ class Daily:
                 if v is None:self.failed.append(k)
                 else:candidate[k]=v
         c.close()
-        if set(self.failed)&set(keys[:4]):raise ValueError('Core market refresh incomplete')
+        if set(self.failed)&set(required):raise ValueError('Core market refresh incomplete')
         ts=pd.Timestamp.now(tz='UTC').tz_localize(None)
         candidate['retrieval']=pd.DataFrame({'version':[11]},index=[ts])
-        cases=derive(candidate,asof,ts.isoformat()+'Z')
+        cases=derive(candidate,asof,ts.isoformat()+'Z',ACTIVE_BASES)
         if self.store:self.store.save(ts.isoformat(),candidate)
         self.book,self.cases=candidate,cases
     def case(self,country,mode):

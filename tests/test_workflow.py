@@ -35,7 +35,7 @@ def test_semantics():
 def test_bad_output_blocked(client,monkeypatch):
     from gai import ark
     monkeypatch.setattr(ark,'ask',lambda p:'{}')
-    p=dict(country='GB',target=.12,risk='Moderate',capital=156.35,classes=['Government','Equity'],exclude=[],mode='demo',ai=True)
+    p=dict(country='US',target=.12,risk='Moderate',capital=156.35,classes=['Government','Equity'],exclude=[],mode='demo',ai=True)
     assert client.post('/api/preview',json=dict(p,country='SG')).status_code==422
     assert client.post('/api/preview',json=p,headers={'origin':'https://example.com'}).status_code==403
     rid=client.post('/api/runs',json=p).json()['id']
@@ -59,7 +59,7 @@ def test_recorded_drafts(client,monkeypatch):
     assert 'exceeds' in out['reports']['report']['text']
 
 def test_deadline_and_integrity(client,monkeypatch):
-    p=dict(country='GB',target=.12,risk='Moderate',capital=156.35,classes=['Government','Equity'],exclude=[],mode='demo',ai=False)
+    p=dict(country='US',target=.12,risk='Moderate',capital=156.35,classes=['Government','Equity'],exclude=[],mode='demo',ai=False)
     z=client.post('/api/preview',json=p).json()
     rid=wf.create(z)['id']
     monkeypatch.setattr(wf,'_TIMEOUT',-1)

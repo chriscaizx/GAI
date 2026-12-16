@@ -1,4 +1,4 @@
-export function Attribution({ portfolio: p }: { portfolio: any }) {
+export function Attribution({ portfolio: p, fiveAsset }: { portfolio: any; fiveAsset?: boolean }) {
   const cur = (n: number) =>
     new Intl.NumberFormat(undefined, { style: "currency", currency: p.currency, maximumFractionDigits: 2 }).format(n || 0);
   const pct = (n: number) => `${((n || 0) * 100).toFixed(2)}%`;
@@ -17,7 +17,7 @@ export function Attribution({ portfolio: p }: { portfolio: any }) {
         <span><i style={{ background: "#7c3aed" }} />Active</span>
       </div>
       <div className="grid">
-        {p.rows.map((r: any) => (
+        {p.rows.filter((r:any)=>!fiveAsset||!['IG','REIT'].includes(r.id)).map((r: any) => (
           <article className="row" key={r.id}>
             <div className="top"><span>{r.name}</span><span>{pct(r.weight)}</span></div>
             <div className="track" aria-label={`strategic ${pct(r.strategic)}, target ${pct(r.weight)}`}>

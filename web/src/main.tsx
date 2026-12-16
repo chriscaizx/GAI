@@ -35,7 +35,7 @@ function App() {
   const [p, setP] = useState<any>({
     country: 'US', capital: 100000, target: 0.08, risk: 'Conservative', horizon: 5,
     method: 'strategic', estimator: 'shrink',
-    classes: ['Equity', 'Government', 'Credit', 'Gold', 'REITs', 'Cash'],
+    classes: ['Equity', 'Government', 'Gold', 'Commodities', 'Cash'],
     exclude: [], mode: 'demo', ai: false, liquidity: 0, reserve: 0, loss: null,
   });
 

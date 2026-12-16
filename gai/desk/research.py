@@ -12,11 +12,14 @@ from .quality import assess,check_revision,check_ratings
 from .evidence_registry import review_proposed_rating, summarize_scope
 from .guard import check_evidence,derived,check_macro
 from .feeds import collect, CAT
-from gai.registry import CLASS, EQUITIES
+from gai.registry import CLASS, EQUITIES, ACTIVE_CLASSES, ACTIVE_METHODOLOGY, validate_active
 
 def now():return datetime.now(timezone.utc)
 def digest(x):return hashlib.sha256(json.dumps(x,sort_keys=True,allow_nan=False).encode()).hexdigest()
-def coverage(p):
+def coverage(p, active=False):
+    if active:
+        validate_active(p['country'], p['classes'])
+        return list(ACTIVE_CLASSES)+[i for i in EQUITIES if i not in p['exclude'] and 'Equity' in p['classes']]
     return list(dict.fromkeys(CLASS))+[i for i in EQUITIES if i not in p['exclude'] and 'Equity' in p['classes']]
 
 def spec(cls):
@@ -58,7 +61,7 @@ class Session:
         self.lock=threading.RLock()
         self.a=r['artifacts']
         self.p=r['profile']
-        self.universe=coverage(self.p)
+        self.universe=coverage(self.p, active=r.get("methodology")==ACTIVE_METHODOLOGY)
         self.keys,self.withheld=split_coverage(self.universe)
     def check(self):
         if self.cancel.is_set():raise InterruptedError
@@ -157,7 +160,7 @@ class Session:
             fields=payload['requiredFields']['views'][0]
             del fields['evidence'],fields['contrary']
             fields['signals']='object mapping each relevant observed ID to support or counter'
-            payload['format']='Return JSON with views and scenarios. One row per exact coverage key. Each text 3-8 words. Each signals is a JSON object with at least one support entry. Add counter entries for opposing indications when observed. Keys only from permittedEvidence. No separate evidence or contrary fields. Only assess the seven classes. Scope proxy views to documented transmission channels and disclose missing direct inputs. Never claim local fundamentals from US data. No unsupported valuations. Apply repair instructions to scores. score is an integer -2 to 2, or null (not rated) when evidence is insufficient for that class; use null, never 0, for an unrated class. Neutral 0 requires sufficient evidenced quality; otherwise mark null.'
+            payload['format']='Return JSON with views and scenarios. One row per exact coverage key. Each text 3-8 words. Each signals is a JSON object with at least one support entry. Add counter entries for opposing indications when observed. Keys only from permittedEvidence. No separate evidence or contrary fields. Only assess the requested asset classes. Scope proxy views to documented transmission channels and disclose missing direct inputs. Never claim local fundamentals from US data. No unsupported valuations. Apply repair instructions to scores. score is an integer -2 to 2, or null (not rated) when evidence is insufficient for that class; use null, never 0, for an unrated class. Neutral 0 requires sufficient evidenced quality; otherwise mark null.'
             payload['evidenceCoverage']={
                 k: summarize_scope(k,a['lookup'],self.r['created'][:10],p['country'])
                 for k in self.keys

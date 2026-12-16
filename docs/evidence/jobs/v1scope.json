@@ -1,0 +1,12 @@
+{
+  "model": "kimi-k3-1-pro-261024",
+  "status": "completed",
+  "id": "resp_0217974334183900713cdd6230ad0ef00920492f84516bf81ac0f",
+  "usage": {
+    "prompt_tokens": 1180,
+    "completion_tokens": 1174,
+    "total_tokens": 2354
+  },
+  "sha256": "69608060e1698918ff76b91de8a095cf0edc839d3aba9483333e1644b28994e7",
+  "integration": "Reviewed and corrected patch paths, validated method flag, and separated legacy reads from active refresh."
+}

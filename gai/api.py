@@ -15,7 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 from gai import workflow as wf
 from gai.daily import daily
-from gai.registry import IDS, CLASS, EQUITIES, registry
+from gai.registry import IDS, CLASS, EQUITIES, ACTIVE_BASES, ACTIVE_CLASSES, registry, validate_active
 from gai.engine import solve
 
 COUNTRY = Literal["US", "CN", "GB"]
@@ -86,6 +86,13 @@ class PortfolioParams(BaseModel):
             raise ValueError('Private studies are local only')
         if not self.classes:
             raise ValueError("classes must be non-empty")
+        return self
+
+
+class ActivePortfolioParams(PortfolioParams):
+    @model_validator(mode='after')
+    def active_scope(self):
+        validate_active(self.country, self.classes)
         return self
 
 
@@ -171,13 +178,13 @@ def _startup_recover() -> None:
 # ---------- Endpoints ----------
 
 @app.post("/api/preview")
-def api_preview(body: PortfolioParams) -> dict[str, Any]:
+def api_preview(body: ActivePortfolioParams) -> dict[str, Any]:
     z = _z_from_params(body)
     return z
 
 
 @app.post("/api/runs")
-def api_create_run(body: PortfolioParams, background: BackgroundTasks, request: Request) -> dict[str, Any]:
+def api_create_run(body: ActivePortfolioParams, background: BackgroundTasks, request: Request) -> dict[str, Any]:
     z = _z_from_params(body)
     requested=request.headers.get('x-snapshot')
     if requested and requested!=z['meta']['hash']:
@@ -246,7 +253,7 @@ def feed():
 def config():
     from gai.desk.model import endpoint
     return dict(feed=feed(),research=bool(endpoint()),mode='market' if daily.token else 'demo',
-                registry=registry('US','demo'),savePrivate=os.getenv('GAI_SAVE_DERIVED')=='1',
+                registry=[dict(row, active=row['assetClass'] in ACTIVE_CLASSES) for row in registry('US','demo')],activeCountries=ACTIVE_BASES,activeAssetClasses=ACTIVE_CLASSES,savePrivate=os.getenv('GAI_SAVE_DERIVED')=='1',
                 versions={k:v[0]['hash'] for k,v in daily.cases.items()})
 
 @app.post('/api/refresh')

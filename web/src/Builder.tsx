@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { AlertTriangle, Check, ChevronDown, ChevronUp, Loader2, Lock, Sparkles } from 'lucide-react';
 import ReactECharts from './ResponsiveChart';
 
-const CLASSES = ['Equity','Government','Credit','Gold','Commodities','REITs','Cash'];
+const CLASSES = ['Equity','Government','Gold','Commodities','Cash'];
 const REGIONS = [
   ['US','United States'],['CN','China'],['GB','United Kingdom'],['EU','Europe ex UK'],
   ['JP','Japan'],['DM','Other developed'],['EM','Emerging ex China']
@@ -69,7 +69,7 @@ export function Builder({p,setP,go,preview,error,busy,registry}:Props){
           <div className="grid2">
             <label className="label">Base country / reporting currency
               <select className="bd-input" value={p.country} onChange={e=>setP({...p,country:e.target.value as P['country']})}>
-                <option value="US">United States — USD</option><option value="CN">China — CNY</option><option value="GB">United Kingdom — GBP</option>
+                <option value="US">United States — USD</option><option value="CN">China — CNY</option>
               </select>
             </label>
             <label className="label">Data channel

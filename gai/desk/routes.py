@@ -6,8 +6,8 @@ from gai.desk.controller import service
 router = APIRouter(prefix="/api/research/runs")
 
 
-from gai.api import PortfolioParams
-class RunParams(PortfolioParams):
+from gai.api import ActivePortfolioParams
+class RunParams(ActivePortfolioParams):
     liquidity: float = Field(0.0, ge=0, le=1)
     reserve: float = Field(0.0, ge=0, le=1)
     loss: Optional[float] = Field(None, ge=0, le=1)

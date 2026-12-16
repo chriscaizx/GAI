@@ -3,9 +3,9 @@ import React, { useState } from "react";
 export function Profile({ p, setP, submit, offline, busy, error, registry }: any) {
   const [advanced, setAdvanced] = useState(false);
   const [touched, setTouched] = useState(false);
-  const countries = ["US", "CN", "GB"];
+  const countries = ["US", "CN"];
   const risks = ["Conservative", "Moderate", "Aggressive"];
-  const classes = ["Equity", "Government", "Credit", "Gold", "Commodities", "REITs", "Cash"];
+  const classes = ["Equity", "Government", "Gold", "Commodities", "Cash"];
   const regions = ["US", "CN", "GB", "EU", "JP", "DM", "EM"];
   const currencies: any = { US: "USD", CN: "CNY", GB: "GBP" };
   const capital = Number(p.capital);

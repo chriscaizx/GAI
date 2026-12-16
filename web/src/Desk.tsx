@@ -46,7 +46,7 @@ export function Desk({r,send,open,busy,versions}:any){
  <p>{q.audit.goalFeasible?'Goal within estimated range.':'Target exceeds the estimated feasible maximum.'} Estimates use 36 historical months, not a forward CMA. No guarantees.</p>
  <p>Illustrative ticket {q.ticket} · Extra cash {q.residual.toFixed(2)}. Fractional holdings assumed. Actual minimums, fees and eligibility unverified.</p>
  <p>Cash floor requested {pct(Math.max(r.profile.reserve,r.profile.liquidity))} · Turnover budget up to 6% · {z.strategist.intensity} intensity. Cash is assumed unremunerated in private mode. Scenarios are conditional illustrations with flat FX, zero cash interest and assumed duration. No probabilities.</p>
- <h3>Forward outlook · Illustrative scenarios</h3><Attribution portfolio={q}/></section>
+ <h3>Forward outlook · Illustrative scenarios</h3><Attribution portfolio={q} fiveAsset={r.methodology==='1.0-five-asset'}/></section>
  <section className="panel"><h3>Evidence ledger</h3>{z.lookup.map((f:any)=><details key={f.id}><summary>{f.id} · {f.date||f.status} · {f.indicator}</summary>{f.url&&<p>{f.value} {f.unit} · previous {f.previous} on {f.previousDate} · <a href={f.url}>FRED</a> · retrieved {f.retrieved} · release date unverified</p>}</details>)}
  <p>Geography codes · DM Canada, EU euro area, EM emerging ex China. Indirect exposures and hedging may be unknown. Research expires on evidence changes or the stated review date. Baseline history excludes current AI views.</p></section></>}
  </main></div>}
