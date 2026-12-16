@@ -1,3 +1,5 @@
+> **Version 2.0** · See [active research workflow, permissions and financial rules](../research20.md) and [verified scope](../evidence/review20.md). The material below documents the retained baseline.
+
 # Observed scope • 2026-12-15 UTC
 Authenticated HTTP 200/errorcode 0 and real_time_quotation latest on 300033.SZ. Historical close verified for 300033.SZ, AAPL.O and 0700.HK on 2026-11-24. Skill policy reported five years for historical data and one million historical cells/month. Quotas are account-specific, not license grants. EDB unavailable in policy. edb_service example returned -4318, official error lookup said monthly limit exceeded. No individual EDB series claimed. World Bank annual CPI used instead.
 

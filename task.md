@@ -23,3 +23,4 @@ Resume from the latest committed checkpoint and inspect git status. Review docs/
 - 2.0 phase 4 · Three bases tested at 1y and 5y. Added risk headroom for cent rounding, separately verify implemented cap. Eight rating and scenario tests passed.
 - 2.0 phase 5 · Browser POST reached real CIO. First plan paused on extra fields. Explicit key contracts deployed, native macro and asset lookups observed. End-to-end QA pending.
 - 2.0 phase 6 · Private browser run 49e4fd70 verified in 9 real model calls. Negative paths retained. Re-review isolated from superseded drafts. Snapshot age and budget guard tests added.
+- 2.0 phase 7 · Final cold start 2026-12-15, three complete rate panels. 70 tests, 33 baseline layout checks, offline export and screenshot checks passed. See docs/evidence/review20.md. Owner identity, data rights and remote approval pending.

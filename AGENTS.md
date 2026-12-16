@@ -5,3 +5,5 @@ Never send credentials, account records or restricted market data to models. Nev
 1.1 retains 84369f4 as baseline. Separate monthly estimation, simulation, and prior-only testing. Record daily cutoff, stale state and benchmark basis. Preserve local-only market mode, explicit licensed persistence and synthetic replay evidence. No current macro backfill.
 
 Release gate for 1.1: verify all date windows, Max chart vertices, rate gaps, private isolation and restored study versions. Keep screenshots synthetic. Run clean archive extraction and Git fsck after the last commit.
+
+For 2.0 use docs/research20.md. Require a validated research packet before optimization. Native lookup uses approved public observations only. Never transmit private numbers or export private studies. Classify archived studies separately. Preserve failed cases and rerun affected downstream gates. No current opinions in historic walks.

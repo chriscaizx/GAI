@@ -1,3 +1,5 @@
+> **Version 2.0** · See [active research workflow, permissions and financial rules](../research20.md) and [verified scope](../evidence/review20.md). The material below documents the retained baseline.
+
 # Local research architecture
 React + Vite → FastAPI → shared snapshot and constrained analytics → SQLite checkpoints. One local operator. iFinD primary, documented public alternatives where needed, synthetic fixture for reproducible offline operation. Never mix simulated and verified results silently. Track source, units, currency, return basis, cutoff, availability and unknown overlap. No raw query endpoint.
 

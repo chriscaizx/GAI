@@ -1,3 +1,5 @@
+> **Version 2.0** · See [active research workflow, permissions and financial rules](../research20.md) and [verified scope](../evidence/review20.md). The material below documents the retained baseline.
+
 # Investment policy
 Class order equity, government, credit, gold, commodities, REIT, cash. Strategic percentages 15/40/15/10/0/5/15, 40/25/10/10/0/5/10, 65/10/5/5/0/10/5. Equity region split US CN GB EU JP Canada EM ex China 50/10/5/15/8/5/7. Government split 50/50. If enabled, shift 5 points proportionately from equity and gold to commodities before exclusions. Project restricted anchor onto long-only simplex with sigma caps 8/14/22%, equity+REIT caps 30/60/85%, single risky sleeve 35/45/55%, gold 20%, credit 30%, commodities 5%. Never relax. Use monthly base returns, Ledoit-Wolf and SLSQP. Strategic checks target feasibility only. Include efficient frontier, stress attribution, diversification, scenarios and 60/40 comparison. Label current-weight history in-sample.
 

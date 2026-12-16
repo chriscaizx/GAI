@@ -1,3 +1,8 @@
+# Company and product brief · 2.0
+GAI provides individual investors with a committee opinion, an implementable research estimate, risk challenges and an evidence ledger. An investor can ask how public evidence changed a neutral allocation, what constrained it, what could invalidate the view and how much a stress could cost. Financial judgment, data rights and investment action remain human decisions.
+
+> **Version 2.0** · See [active research workflow, permissions and financial rules](research20.md) and [verified scope](evidence/review20.md). The material below documents the retained baseline.
+
 # Company and product brief
 GAI serves self-directed global investors who can specify a budget and risk tier but lack a repeatable way to compare country exposure, downside and return assumptions. The product delivers an allocation study and an auditable decision record. A customer can challenge an assumption, change the allowed universe and compare again. Evaluate usefulness through exact budget reconciliation, policy feasibility, traceable sources, measurable stress impacts, intelligible failure states and reproducible recovery. No trading mandate.
 

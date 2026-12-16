@@ -1,3 +1,5 @@
+> **Version 2.0** · See [active research workflow, permissions and financial rules](../research20.md) and [verified scope](../evidence/review20.md). The material below documents the retained baseline.
+
 # Data contract
 gai.universe.CODES aligns to gai.data.IDS except CASH. US CN GB EU JP DM EM are equity sleeves. In market mode EU uses euro area and DM uses Canada only. UST is intermediate Treasuries, GOV ex-US government, IG USD credit, GOLD bullion proxy, CMD broad commodities, REIT listed real estate. Cash has zero nominal yield in market mode. All listings are research proxies. Commodity and gold, or equity and property, may overlap. No security look-through. Geographic exclusions target direct equity sleeves only.
 

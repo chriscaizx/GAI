@@ -1,3 +1,5 @@
+> **Version 2.0** · See [active research workflow, permissions and financial rules](../research20.md) and [verified scope](../evidence/review20.md). The material below documents the retained baseline.
+
 # Python Portfolio Provider — Technical Handbook
 
 ## Interface

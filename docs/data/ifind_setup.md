@@ -1,3 +1,5 @@
+> **Version 2.0** · See [active research workflow, permissions and financial rules](../research20.md) and [verified scope](../evidence/review20.md). The material below documents the retained baseline.
+
 # Local setup
 Use Python 3.12+ with requirements.txt. No terminal SDK required. Set IFIND_REFRESH_TOKEN securely in the local process environment only. Do not paste into tickets, prompts, shell commands or frontend variables. Run python run.py --market only with permission and remaining quota. python -m scripts.check_market is a legacy monthly diagnostic and emits coverage only. Neither command resets credentials. Use one process. In 1.1 use Overview refresh or leave running for daily checks. The default keeps data in RAM. With storage rights, GAI_LICENSED_CACHE=1 allows incremental restart. GAI_SAVE_DERIVED=1 separately enables private runs only with authorization.
 
