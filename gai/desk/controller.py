@@ -4,7 +4,7 @@ from .store import Store
 from .research import Session,digest,now,coverage
 from .coverage_policy import split_coverage
 from .graph import graph,STAGES
-from .model import Ark
+from .model import Ark, endpoint
 from gai.daily import daily
 
 def fresh(p):
@@ -50,7 +50,7 @@ class Service:
     def list(self):
         return sorted([{k:r[k] for k in ('id','status','created')} for r in self.db.all()],key=lambda x:x['created'],reverse=True)
     def start(self,p):
-        if not (os.getenv('GAI_DOUBAO_EP') or os.getenv('GAI_DEEPSEEK_EP')) and isinstance(self.model,Ark):raise ValueError('Configure local model endpoint')
+        if not endpoint() and isinstance(self.model,Ark):raise ValueError('Configure local model endpoint')
         if 'Cash' not in p['classes'] and max(p['liquidity'],p['reserve']):raise ValueError('Cash required')
         s=fresh(p)
         r=dict(id=uuid.uuid4().hex,profile=p,private=p['mode']=='market' and os.getenv('GAI_SAVE_DERIVED')!='1',

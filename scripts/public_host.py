@@ -29,8 +29,8 @@ def boot():
     lock=open('running.lock','a')
     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     for name in list(os.environ):
-        if name.startswith(('IFIND','GAI_')) and name not in ('GAI_DEEPSEEK_EP','GAI_DOUBAO_EP'):os.environ.pop(name)
-    if not re.fullmatch('ep-[a-z0-9-]+',os.environ.get('GAI_DOUBAO_EP') or os.environ.get('GAI_DEEPSEEK_EP','')):sys.exit('Endpoint not configured')
+        if name.startswith(('IFIND','GAI_')) and name != 'GAI_KIMI_EP':os.environ.pop(name)
+    if not re.fullmatch('ep-[a-z0-9-]+',os.environ.get('GAI_KIMI_EP','')):sys.exit('Endpoint not configured')
     sys.path.insert(0,str(BASE))
     from gai.api import PortfolioParams,api_preview
     from gai.desk.routes import RunParams,service

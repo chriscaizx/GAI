@@ -4,7 +4,7 @@ import json, os, hashlib, subprocess, datetime, sys
 def run(job):
     d=Path('docs/evidence/jobs')
     p=d/(job+'.txt')
-    model='doubao' if job.startswith('ui') else 'deepseek'
+    model='doubao' if job.startswith('ui') else 'kimi'
     ep=os.environ['GAI_'+model.upper()+'_EP']
     env={k:os.environ[k] for k in ['PATH','HOME','TMPDIR','LANG'] if k in os.environ}
     env.update(VE_CALLER_TYPE='ai_agent',VE_CALLER_NAME='codex',VE_SKILL_NAME='volcengine-ark')
@@ -14,6 +14,8 @@ def run(job):
         rec['exit']=r.returncode
         if r.returncode: print(job,'CLI failed',flush=True);return
         x=json.loads(r.stdout)
+        if x.get('status') != 'completed' or not (x.get('model') == 'kimi-k3-1-pro-261024' if model == 'kimi' else (x.get('model') or '').startswith('doubao-')):
+            raise ValueError('Unexpected provider response')
         raw=x.get('content','')
         rec.update(model=x.get('model'),status=x.get('status'),tokens=x.get('usage',{}).get('total_tokens'),sha256=hashlib.sha256(raw.encode()).hexdigest())
         Path('runtime',job+'.out').write_text(raw)

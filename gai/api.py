@@ -244,7 +244,8 @@ def feed():
 
 @app.get('/api/config')
 def config():
-    return dict(feed=feed(),research=bool(os.getenv("GAI_DOUBAO_EP") or os.getenv("GAI_DEEPSEEK_EP")),mode='market' if daily.token else 'demo',
+    from gai.desk.model import endpoint
+    return dict(feed=feed(),research=bool(endpoint()),mode='market' if daily.token else 'demo',
                 registry=registry('US','demo'),savePrivate=os.getenv('GAI_SAVE_DERIVED')=='1',
                 versions={k:v[0]['hash'] for k,v in daily.cases.items()})
 

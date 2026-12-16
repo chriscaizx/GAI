@@ -37,3 +37,7 @@ Explicit not-rated state (`null`) added to View and Committee scores; evidenced 
 
 ### 2.1.1 model and market refresh · 2026-12-16
 Local research model boundary now prefers `GAI_DOUBAO_EP` (Doubao Seed Evolving endpoint) with `GAI_DEEPSEEK_EP` fallback; model receipts accept doubao-* models and the CLI call retries once on timeout/error. Local 8798 test server launched with `--market` plus the operator's iFinD token: US/CN/GB panel 59/59 complete, latest observation 2026-12-15 (today's US close unavailable), BIS/FRED/World Bank factors loaded, homepage shows iFinD observations instead of the 2025-12-31 synthetic panel. Verified market-mode studies 5172ac27 and 8119b2ab with only Doubao model calls: all seven scores null, no active tilt, seven regional equities withheld. One earlier UI-started market study hit committee repair cap (transient reviewer loop, not reproduced); research desk remains at three repair rounds. 100 tests passed. Private market studies stay in memory; no licensed data persisted or sent to models. Local commit only.
+
+## 2.1.2 model migration
+
+Kimi 3.1 Pro on Ark is the engineering and runtime target. The local adapter requires GAI_KIMI_EP. Legacy endpoint variables do not enable AI research. Synthetic structured-response and native lookup calls passed on the verified Beijing endpoint. Backend task, provider receipt and the phased handoff are in docs/evidence/jobs/runtime212.* and docs/gai212-execution.md. The evidence registry, committee integration and Doubao work have separate acceptance gates.

@@ -1,10 +1,11 @@
 import json, os, re, hashlib, subprocess
 
-MODEL_PREFIXES = ("deepseek-", "doubao-")
+KIMI_MODEL = "kimi-k3-1-pro-261024"
 
 def endpoint():
-    """Local model endpoint. Doubao is preferred; DeepSeek stays as fallback."""
-    return os.environ.get("GAI_DOUBAO_EP") or os.environ.get("GAI_DEEPSEEK_EP", "")
+    """Local model endpoint. Kimi only; explicit endpoint identifier required."""
+    value = os.environ.get("GAI_KIMI_EP", "")
+    return value if re.fullmatch(r"ep-[a-z0-9-]+", value) else ""
 
 class Ark:
     def ask(self, system, payload, limit, tool=None):
@@ -36,7 +37,7 @@ class Ark:
         if out is None:
             raise RuntimeError("ark invocation failed")
         model = out.get("model","")
-        if not model.startswith(MODEL_PREFIXES) or out.get("status") != "completed":
+        if model != KIMI_MODEL or out.get("status") != "completed":
             raise RuntimeError("bad ark response")
         usage = out.get("usage") or {}
         tokens = usage.get("total_tokens")
