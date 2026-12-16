@@ -47,3 +47,16 @@ def test_unknown_model_and_bad_endpoint_rejected(monkeypatch):
                                       "content": '{"ok":true}', "usage": {"total_tokens": 12}})
     with pytest.raises(RuntimeError, match="bad ark response"):
         model.Ark().ask("sys", {"task": "x"}, 64)
+
+def test_transport_failure_spends_only_one_controller_call(monkeypatch):
+    calls = []
+
+    def fail(cmd, **kw):
+        calls.append(cmd)
+        return model.subprocess.CompletedProcess(cmd, 1, stdout='', stderr='private detail')
+
+    monkeypatch.setenv('GAI_KIMI_EP', 'ep-kimi-test')
+    monkeypatch.setattr(model.subprocess, 'run', fail)
+    with pytest.raises(RuntimeError, match='^ark cli error$'):
+        model.Ark().ask('sys', {}, 64)
+    assert len(calls) == 1

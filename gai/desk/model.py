@@ -19,23 +19,20 @@ class Ark:
                "--format","json","--no-progress","--",json.dumps(payload,ensure_ascii=False)]
         if tool:
             cmd[cmd.index("--"):cmd.index("--")] = ["--tools-file",str(tool),"--tool-choice","required"]
-        out = None
-        for attempt in range(2):
-            try:
-                p = subprocess.run(["ve"]+cmd, capture_output=True, text=True, timeout=90, env=env, shell=False)
-            except Exception:
-                if attempt: raise RuntimeError("ark invocation failed") from None
-                continue
-            if p.returncode != 0:
-                if attempt: raise RuntimeError("ark cli error")
-                continue
-            try:
-                out = json.loads(p.stdout)
-                break
-            except Exception:
-                if attempt: raise RuntimeError("invalid ark output") from None
-        if out is None:
-            raise RuntimeError("ark invocation failed")
+        # The workflow owns retries so each billed invocation has its own receipt.
+        try:
+            p = subprocess.run(["ve"]+cmd, capture_output=True, text=True,
+                               timeout=90, env=env, shell=False)
+        except (OSError, subprocess.TimeoutExpired):
+            raise RuntimeError("ark invocation failed") from None
+        if p.returncode != 0:
+            raise RuntimeError("ark cli error")
+        try:
+            out = json.loads(p.stdout)
+        except (TypeError, ValueError):
+            raise RuntimeError("invalid ark output") from None
+        if not isinstance(out, dict):
+            raise RuntimeError("invalid ark output")
         model = out.get("model","")
         if model != KIMI_MODEL or out.get("status") != "completed":
             raise RuntimeError("bad ark response")
