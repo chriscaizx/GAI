@@ -33,7 +33,7 @@ export function Desk({p,available,go}:any){
  <h3>New mandate · {p.country} / {ccy} {p.capital.toLocaleString()}</h3>
  <p>{p.risk} · {p.horizon===10?'10+':p.horizon} years · {pct(p.target)} goal · {p.method} · {p.classes.join(' / ')} {p.exclude.length?' · Exclude '+p.exclude.join(', '):''}</p>
  <details><summary>Advanced preferences</summary><div className="drGrid">{Object.entries({liquidity:'Near-term liquidity',reserve:'Cash reserve',loss:'Maximum acceptable loss'}).map(([k,label])=><label key={k}>{label} (%)<input type="number" min="0" max="100" step=".01" placeholder="Optional" value={extra[k]} onChange={e=>setExtra({...extra,[k]:e.target.value})}/></label>)}</div>
- <p>Cash floors overlap. A loss limit screens modeled stress and past month-end drawdown only. No loss guarantee.</p></details>
+ <p>Cash floors overlap. The optional loss limit applies only to forward scenarios. Actual losses may be greater.</p></details>
  <p>DeepSeek · public evidence + {p.mode==='demo'?'synthetic risk panel':'private local market calculations'}. Sends mandate categories and public research. {shared?'Hosted DeepSeek · No API key needed. Shared trial pool of 120 calls. One study at a time.':'Paid model calls may apply.'}</p>
  <div className="drBtns"><button className="btn" disabled={busy||run?.status==='RUNNING'}>Start AI research</button><button type="button" className="secondary" onClick={()=>go('Build')}>Edit mandate</button>
  {list.length>0&&<select aria-label="Open study" value={run?.id||''} onChange={e=>open(e.target.value)}><option value="" disabled>Past studies</option>{list.map(x=><option key={x.id} value={x.id}>{x.created.slice(0,16)} · {x.status} · {x.id.slice(0,5)}</option>)}</select>}</div>
@@ -58,9 +58,9 @@ export function Desk({p,available,go}:any){
  <p><b>Committee</b> · {z.committee.reason}</p></section>
  <Matrix views={z.ratings}/>
  <section className="panel"><h2>Personal allocation · {q.currency} {r.profile.capital.toLocaleString()}</h2><p>{z.strategist.rationale}</p>
- <div className="drGrid">{Object.entries({'Estimated return':q.expected,'Volatility':q.audit.vol,'Risk ceiling':q.audit.cap,'Return less goal':q.gap,'Feasible maximum':q.maximum,'Simulated drawdown':q.audit.dd}).map(([k,v]:any)=><div key={k}><small>{k}</small><h3>{pct(v)}</h3></div>)}</div>
+ <div className="drGrid">{Object.entries({'Estimated return':q.expected,'Volatility':q.audit.vol,'Risk ceiling':q.audit.cap,'Return less goal':q.gap,'Feasible maximum':q.maximum,'Largest scenario loss':Math.max(...q.scenarios.map((s:any)=>s.loss))/r.profile.capital}).map(([k,v]:any)=><div key={k}><small>{k}</small><h3>{pct(v)}</h3></div>)}</div>
  <p>{q.audit.goalFeasible?'Goal within estimated range.':'Target exceeds the estimated feasible maximum.'} Estimates use historical inputs. No guarantees.</p>
- <p>Simulated drawdown on capital {q.currency} {q.drawdownAmount.toFixed(2)} · Illustrative ticket {q.ticket} · Extra cash {q.residual.toFixed(2)}. Fractional holdings assumed. Actual minimums, fees and eligibility unverified.</p>
+ <p>Illustrative ticket {q.ticket} · Extra cash {q.residual.toFixed(2)}. Fractional holdings assumed. Actual minimums, fees and eligibility unverified.</p>
  <p>Cash floor requested {pct(Math.max(r.profile.reserve,r.profile.liquidity))} · Turnover budget up to 6% · {z.strategist.intensity} intensity. Scenarios are conditional illustrations with flat FX, zero cash interest and assumed duration. No probabilities.</p>
  <Attribution portfolio={q}/></section>
  <section className="panel"><h3>Evidence ledger</h3>{z.lookup.map((f:any)=><details key={f.id}><summary>{f.id} · {f.date||f.status} · {f.indicator}</summary>{f.url&&<p>{f.value} {f.unit} · previous {f.previous} on {f.previousDate} · <a href={f.url}>FRED</a> · retrieved {f.retrieved} · release date unverified</p>}</details>)}

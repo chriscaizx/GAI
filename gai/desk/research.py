@@ -106,7 +106,7 @@ class Session:
         if stage=='report':
             payload['format']+=' No numerical or percentage claims or weights. Only qualitative conclusions. See local table for facts.'
         if stage in ('risk','strategist','report'):
-            payload['mandateRules']='The ceiling applies ONLY to model annual portfolio volatility. Never apply it to individual position sizes or historical drawdown. Review concentrations separately. Investor may request a high cash reserve. Goal is a feasibility question. Identify significant adverse risk independently.'
+            payload['mandateRules']='The ceiling applies ONLY to model annual portfolio volatility. Review current positioning and forward scenarios. Never veto based on historical drawdown. The optional loss screen applies only to modeled scenarios. Review concentrations separately. Investor may request a high cash reserve. Goal is a feasibility question. Identify significant adverse risk independently.'
             payload['scope']='Licensed portfolio details withheld. Audit public research, proposed directions and mandate only. Local gates exclusively handle private financial risks.' if p['mode']=='market' else 'Simulated risk panel, no claim of current performance.'
             if p['mode']=='demo':
                 payload['requestedCashFloor']=max(p['liquidity'],p['reserve'])

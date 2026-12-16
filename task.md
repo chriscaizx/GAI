@@ -24,3 +24,6 @@ Resume from the latest committed checkpoint and inspect git status. Review docs/
 - 2.0 phase 5 · Browser POST reached real CIO. First plan paused on extra fields. Explicit key contracts deployed, native macro and asset lookups observed. End-to-end QA pending.
 - 2.0 phase 6 · Private browser run 49e4fd70 verified in 9 real model calls. Negative paths retained. Re-review isolated from superseded drafts. Snapshot age and budget guard tests added.
 - 2.0 phase 7 · Final cold start 2026-12-15, three complete rate panels. 70 tests, 33 baseline layout checks, offline export and screenshot checks passed. See docs/evidence/review20.md. Owner identity, data rights and remote approval pending.
+
+### Current allocation policy · 2026-12-16
+Founder removed the fixed historical drawdown veto. AI Desk now checks any optional loss tolerance against the worst forward scenario on implemented holdings. No current-weight history enters the AI risk packet. Quantitative history remains separate. Two blocked synthetic studies reproduced at −43.34% and −43.46% historical drawdown and passed the revised portfolio gate with original mandates and approved inputs. No downstream model reviews were rerun. Regression suite 73 passed.

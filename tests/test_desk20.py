@@ -30,10 +30,7 @@ def test_research_direction(country):
     assert all(x['strategic']==y['strategic'] for x,y in zip(neutral['rows'],med['rows']))
     w=np.array([x['implemented'] for x in med['rows']])
     assert w.min()>=0 and w.sum()==pytest.approx(1)
-    returns=np.array(demo_case(country)[0]['returns'])
-    nav=np.r_[1,np.cumprod(1+returns@w)]
-    assert med['audit']['dd']==pytest.approx((nav/np.maximum.accumulate(nav)-1).min())
-    assert med['drawdownAmount']==pytest.approx(-med['audit']['dd']*100000)
+    assert med['worstScenarioLoss']==pytest.approx(max(0,-min(x['returnRate'] for x in med['scenarios']))*100000)
     assert sum(med['riskShares'])==pytest.approx(1)
     assert med['audit']['vol']>case(country,horizon=1)['audit']['vol']
 
@@ -166,3 +163,18 @@ def test_archived_result_and_recompute():
     assert np.allclose([x['weight'] for x in a['portfolio']['rows']],[x['weight'] for x in out['rows']],atol=1e-8)
     assert sum(abs(x['active']) for x in out['rows'])>.001
     assert all(x['implementationAmount']==y['implementationAmount'] for x,y in zip(out['rows'],a['portfolio']['rows']))
+
+@pytest.mark.parametrize('horizon,method', [(3,'goal'),(5,'strategic')])
+def test_point_in_time_recommendation(horizon,method):
+    args=dict(country='CN',score=0,risk='Moderate',horizon=horizon,method=method,
+              classes=['Equity','Government','Gold','Cash'])
+    q=case(**args)
+    w=np.array([x['implemented'] for x in q['rows']])
+    nav=np.r_[1,np.cumprod(1+np.array(demo_case('CN')[0]['returns'])@w)]
+    assert (nav/np.maximum.accumulate(nav)-1).min() < -.40
+    assert 'dd' not in q['audit'] and 'drawdownAmount' not in q
+    threshold=q['worstScenarioLoss']/100000
+    assert threshold < .40
+    assert all(case(**args,loss=threshold)['checks'].values())
+    with pytest.raises(ValueError,match='scenario loss'):
+        case(**args,loss=threshold-.001)

@@ -3,7 +3,6 @@ from gai.optimizer import _make_constraints, _solve,_class_sleeves,allocation,_v
 from gai.registry import IDS,CLASS,NAMES,EQUITIES
 from gai.policy import estimate
 from gai.engine import _amounts
-from gai.history import metrics
 from .mapping import tilt,scenarios
 from datetime import date,timedelta
 
@@ -86,11 +85,10 @@ def construct(p,s,a):
     _verify(impl,cov,bounds,mu,cons[:-1],p)
     if abs(impl-w).max()>.030001:raise ValueError('Ticket rounding exceeds implementation tolerance')
     paths=scenarios(impl,CLASS,capital,a['committee']['cycle'])
-    dd=metrics(R@impl,s['rf'])['dd']
+    worst_loss=max(x['loss'] for x in paths)
     vol=float(np.sqrt(max(0,impl@cov@impl)))
-    if dd<-.40:raise ValueError('Historical month-end drawdown exceeds committee veto')
-    if p['loss'] is not None and max(-dd,max(x['loss']/capital for x in paths))>p['loss']:
-        raise ValueError('Historical or scenario loss exceeds stated tolerance')
+    if p['loss'] is not None and worst_loss/capital > p['loss'] + 1e-12:
+        raise ValueError('Modeled scenario loss exceeds stated tolerance')
     rows=[]
     for i,k in enumerate(IDS):
         active=float(w[i]-strategic_w[i])
@@ -101,7 +99,7 @@ def construct(p,s,a):
         rows.append(dict(id=k,name=NAMES[i],strategic=float(strategic_w[i]),proposed=float(delta[i]),
                        active=active,weight=float(w[i]),amount=target[i],implemented=float(impl[i]),
                        implementationAmount=amounts[i],impact=impact))
-    audit=dict(weights={k:round(float(x),6) for k,x in zip(IDS,impl)},cap=cap,vol=vol,dd=dd,
+    audit=dict(weights={k:round(float(x),6) for k,x in zip(IDS,impl)},cap=cap,vol=vol,
                hhi=float(impl@impl),goalFeasible=bool(maximum>=p['target']),
                stresses={x['name']:x['returnRate'] for x in paths})
     cents=round(capital*100)
@@ -111,6 +109,6 @@ def construct(p,s,a):
     if not all(checks.values()):raise ValueError('Financial checks failed')
     return dict(currency=s['currency'],rows=rows,scenarios=paths,audit=audit,checks=checks,
                 expected=float(impl@mu),gap=float(impl@mu-p['target']),maximum=maximum,
-                ticket=ticket,residual=round(amounts[j]-target[j],2),drawdownAmount=-dd*capital,
+                ticket=ticket,residual=round(amounts[j]-target[j],2),worstScenarioLoss=worst_loss,
                 riskShares=(impl*(cov@impl)/vol**2).tolist() if vol>1e-12 else None,
                 activeBudget=scale)
