@@ -6,6 +6,7 @@ from pydantic import ValidationError
 from .roles import ROOT,system,SCHEMA,ROLES,Book
 from .contracts import View
 from .graph import packet
+from .guard import check_evidence
 from .feeds import collect, CAT
 from gai.registry import CLASS, EQUITIES
 
@@ -83,7 +84,7 @@ class Session:
         with ThreadPoolExecutor(2) as pool:requests=list(pool.map(worker,['macro','assets']))
         self.check()
         observations=collect(requests[0]+requests[1])
-        ids=[x['id'] for x in observations if x['status']=='observed']
+        ids=sorted(check_evidence(observations,now()))
         self.r['tools'].append(dict(tool='lookup',requested=requests,returned=ids,time=now().isoformat()))
         if len(ids)<4 or any(not set(group)&set(ids) for group in requests):
             raise RuntimeError('Insufficient fresh public observations')
@@ -93,24 +94,31 @@ class Session:
         facts=[{k:v for k,v in x.items() if k in ('id','indicator','unit','date','previousDate','value','previous')}
                for x in a.get('lookup',[]) if x['status']=='observed']
         payload=dict(date=self.r['created'][:10],profile={k:p[k] for k in ('country','risk','horizon','classes','exclude','method')},
-                     liquidityRequired=bool(p['reserve'] or p['liquidity']),goalBand='above 8%' if p['target']>.08 else 'up to 8%',
+                     liquidityRequired=bool(p['reserve'] or p['liquidity']),goalBand='higher' if p['target']>.08 else 'standard',lossScreen=p['loss'] is not None,
                      coverage=self.keys,observations=facts,requiredFields=spec(SCHEMA[stage]),
                      format='All fields required. Text strings 3-350 chars. evidence arrays of exact indicator codes. scores object keyed by coverage. Keep each asset text under twelve words. No numerical claims.')
         for k in dict(plan=[],macro=['plan'],assets=['plan','macro'],committee=['plan','macro','assets'],
                       strategist=['macro','assets','committee'],risk=['macro','assets','committee','strategist'],
                       report=['macro','assets','committee','strategist','risk'])[stage]:
             payload[k]=a[k]
+        if stage=='strategist':
+            payload['format']+=' No digits, percent signs or numbers in rationale. Acknowledge risk, mandate cash floor, possible shortfall and any requested remediation qualitatively. If score evidence is weak reduce intensity. Never claim a guaranteed outcome.'
         if stage in ('risk','report'):
             payload['scope']='Licensed portfolio details withheld. Audit public research, proposed directions and mandate only. Local gates exclusively handle private financial risks.' if p['mode']=='market' else 'Simulated risk panel, no claim of current performance.'
             if p['mode']=='demo':payload['simulation']=a['portfolio']['audit']
-        if self.r['repairs']:payload['repair']=self.r['repairs'][-1]
+        if stage in ('macro','committee'):
+            payload['format']+=' cycle MUST be exactly one lowercase string: growth, slowdown, balanced.'
+        if self.r['repairs'] and stage not in ('committee','risk','report'):
+            payload['repair']={k:v for k,v in self.r['repairs'][-1].items() if k in ('problem','evidence','requiredRepair','owner','acceptance')}
         payload['format']='Replace field types with content. Only keys in requiredFields, no extra keys. Enum arrays mean choose ONE literal. Evidence must always be a list of exact indicator IDs, not a single string. Use 3-350 chars per text field.'
         if stage=='plan':
             payload['format']='Exactly {"focus":"brief mandate","macro":"assign a macro question","assets":"assign an asset question"}. Three strings only, no additional keys.'
         if stage=='assets':
-            payload['format']+=' One object per coverage key in views. asset is the exact key. evidence is list of codes. score is an integer. Use 3 to 9 words per string except asset and evidence.'
+            payload['format']+=' One object per coverage key in views. asset is the exact key. evidence is list of codes. score is an integer. Use 3 to 9 words per string except asset and evidence. Keep regions neutral absent local fundamental evidence. DM means Canada, EU euro area, EM emerging ex China.'
         if stage=='committee':payload['format']+=' scores is an object mapping every coverage key to the integer proposed in views. If inconsistent request REVISE.'
         if stage in ('committee','risk'):payload['format']+=' owner is always one of macro, assets, strategist even on PASS. repair string "none" for PASS.'
+        if stage in ('committee','risk') and self.r['repairs']:
+            payload['review']='Fresh re-review. Evaluate only current artifacts. The older version was discarded.'
         for attempt in range(2):
             try:
                 x=validate(stage,self.ask(stage,payload),{v['id'] for v in facts},self.keys)
@@ -121,8 +129,10 @@ class Session:
             except (RuntimeError,ValueError) as err:
 
                 reason=str(err)[:155] if type(err)==ValueError else 'Model or schema failure. Return complete JSON.'
+                if isinstance(err,ValueError) and "budget exhausted" in str(err):raise
                 if isinstance(err,ValidationError):
                     reason=str([(e['loc'],e['type']) for e in err.errors()[:4]])[:190]
+                if reason=='Unsupported projection or link':reason='Remove all numbers, percentages, URLs and guarantees from prose.'
                 if attempt:raise RuntimeError('Handoff '+stage+' · '+reason) from None
                 payload['correction']=reason
                 self.event('Retry · '+reason)

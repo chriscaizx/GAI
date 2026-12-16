@@ -11,15 +11,20 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:ass
  page.on('pageerror',e=>errors.push(e.name))
  await page.goto(base)
  await click('Build')
+ if(mode==='demo'&&!process.env.RESUME_ID)await page.getByLabel(/Target annual return/).fill('2')
  if(mode==='demo'&&process.env.DESK_PORT!=='8775'){
    await page.getByRole('button',{name:/Demo/i}).first().click()
  }
  await click('AI research desk →')
  if(mode!=='offline'){
    await page.getByText('Advanced preferences',{exact:true}).first().click()
-   await page.getByLabel('Cash reserve (%)').fill('10')
-   const pending=page.waitForResponse(r=>r.url().endsWith('/research/runs')&&r.request().method()==='POST')
-   await click('Start AI research')
+   await page.getByLabel('Cash reserve (%)').fill(mode==='demo'?'40':'10')
+   if(process.env.RESUME_ID){
+     await page.locator('select[aria-label="Open study"]').selectOption(process.env.RESUME_ID)
+     await page.getByRole('button',{name:'Resume',exact:true}).waitFor()
+   }
+   const pending=page.waitForResponse(r=>r.url().endsWith(process.env.RESUME_ID?'/resume':'/research/runs')&&r.request().method()==='POST')
+   await click(process.env.RESUME_ID?'Resume':'Start AI research')
    const resp=await pending
    if(!resp.ok())throw Error('POST '+resp.status())
    const first=await resp.json()

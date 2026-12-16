@@ -1,0 +1,318 @@
+{
+  "id": "49e4fd707999422cb66c6eaf808e3fd8",
+  "status": "VERIFIED",
+  "source": "iFinD CPS2 / ECB FX",
+  "asof": "2026-11-30",
+  "events": [
+    {
+      "time": "2026-12-15T16:16:34.610011+00:00",
+      "stage": "plan",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-15T16:16:34.611668+00:00",
+      "stage": "plan",
+      "message": "cio · research submitted"
+    },
+    {
+      "time": "2026-12-15T16:16:36.840665+00:00",
+      "stage": "plan",
+      "message": "Checkpoint · accepted"
+    },
+    {
+      "time": "2026-12-15T16:16:36.840705+00:00",
+      "stage": "lookup",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-15T16:16:36.842449+00:00",
+      "stage": "lookup",
+      "message": "assets · function submitted"
+    },
+    {
+      "time": "2026-12-15T16:16:36.846507+00:00",
+      "stage": "lookup",
+      "message": "macro · function submitted"
+    },
+    {
+      "time": "2026-12-15T16:16:38.735519+00:00",
+      "stage": "lookup",
+      "message": "macro selected UNRATE, CPIAUCSL, FEDFUNDS, DEXUSUK, DEXCHUS"
+    },
+    {
+      "time": "2026-12-15T16:16:38.807642+00:00",
+      "stage": "lookup",
+      "message": "assets selected DGS10, DGS2, DFII10, DTWEXBGS"
+    },
+    {
+      "time": "2026-12-15T16:17:05.015594+00:00",
+      "stage": "lookup",
+      "message": "Checkpoint · observations checked"
+    },
+    {
+      "time": "2026-12-15T16:17:05.015879+00:00",
+      "stage": "macro",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-15T16:17:05.019968+00:00",
+      "stage": "macro",
+      "message": "macro · research submitted"
+    },
+    {
+      "time": "2026-12-15T16:17:08.351843+00:00",
+      "stage": "macro",
+      "message": "Checkpoint · accepted"
+    },
+    {
+      "time": "2026-12-15T16:17:08.352120+00:00",
+      "stage": "assets",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-15T16:17:08.355565+00:00",
+      "stage": "assets",
+      "message": "assets · research submitted"
+    },
+    {
+      "time": "2026-12-15T16:17:19.832212+00:00",
+      "stage": "assets",
+      "message": "Checkpoint · accepted"
+    },
+    {
+      "time": "2026-12-15T16:17:19.832500+00:00",
+      "stage": "committee",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-15T16:17:19.834833+00:00",
+      "stage": "committee",
+      "message": "cio · research submitted"
+    },
+    {
+      "time": "2026-12-15T16:17:22.216225+00:00",
+      "stage": "committee",
+      "message": "Checkpoint · PASS"
+    },
+    {
+      "time": "2026-12-15T16:17:22.216764+00:00",
+      "stage": "strategist",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-15T16:17:22.219729+00:00",
+      "stage": "strategist",
+      "message": "strategist · research submitted"
+    },
+    {
+      "time": "2026-12-15T16:17:24.200556+00:00",
+      "stage": "strategist",
+      "message": "Checkpoint · accepted"
+    },
+    {
+      "time": "2026-12-15T16:17:24.201208+00:00",
+      "stage": "portfolio",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-15T16:17:24.215555+00:00",
+      "stage": "portfolio",
+      "message": "Checkpoint · accepted"
+    },
+    {
+      "time": "2026-12-15T16:17:24.216156+00:00",
+      "stage": "risk",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-15T16:17:24.218007+00:00",
+      "stage": "risk",
+      "message": "risk · research submitted"
+    },
+    {
+      "time": "2026-12-15T16:17:26.276317+00:00",
+      "stage": "risk",
+      "message": "Checkpoint · PASS"
+    },
+    {
+      "time": "2026-12-15T16:17:26.277383+00:00",
+      "stage": "report",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-15T16:17:26.280974+00:00",
+      "stage": "report",
+      "message": "cio · research submitted"
+    },
+    {
+      "time": "2026-12-15T16:17:29.243873+00:00",
+      "stage": "report",
+      "message": "Checkpoint · accepted"
+    },
+    {
+      "time": "2026-12-15T16:17:29.244449+00:00",
+      "stage": "report",
+      "message": "VERIFIED"
+    }
+  ],
+  "calls": [
+    {
+      "role": "cio",
+      "stage": "plan",
+      "kind": "research",
+      "inputHash": "b29e151dc4238bc3c4e3a48cd9dc5e4640011735a45ba813a453243e2b863fd0",
+      "promptHash": "70bf47c0157e353a403fcca059d34dc5cc57af69c5fcb306564991a0ba2f4591",
+      "time": "2026-12-15T16:16:34.611664+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 542,
+      "sha256": "58fc8ae7f8216d27b52b363be7cc091217945e9c76d1f8c3691816874204636f"
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "function",
+      "inputHash": "8d00f94a126b6c03ae6fab090c2dc286c8d6afda467de4399fd17de78eb7a054",
+      "promptHash": "c041f0898065f907326697cefba448fcab18d36dd29f1e5f61bae84e9bae7e3d",
+      "time": "2026-12-15T16:16:36.842444+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 633,
+      "sha256": "419c603abec3061ff5838b7d8423734f9643f6729b50ffa183fa252fe41fdc26"
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "function",
+      "inputHash": "8495ae10ef6d6049cab5f2a33fa44518139d606ab13d264212b5dc83d0f37fa8",
+      "promptHash": "b46207d81303ccc477d9cee29ef8d7bc86719f316cd39455bb3093c946b4ef72",
+      "time": "2026-12-15T16:16:36.846475+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 636,
+      "sha256": "8035fddbbb417c93f2bb132fc79d4bf563d45dc3be6f3c30b0248cda55638161"
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "research",
+      "inputHash": "e0f0936cf5644e8d2f4b0bcae683d538198b78725edc6677346d5207aeaeb070",
+      "promptHash": "35c72c8049c4f424e54c454ed54f45146f74b4a705c64dfa882f531da731d57d",
+      "time": "2026-12-15T16:17:05.019952+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 1543,
+      "sha256": "86a5d57152ebe16ae5e2a78d2b293aa9253b1b676034c8c1ce8aad1b9766d576"
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "research",
+      "inputHash": "d3b90e02354fa56f57d8322f96f5fa5bd858e5c3b2d88f43ef72f1406578bddc",
+      "promptHash": "a616b914db4b18956e2a0d7c6e2a26b6f51e63c88d425917e0d9f7193d17e8f4",
+      "time": "2026-12-15T16:17:08.355548+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 3519,
+      "sha256": "0bd5e811bccf671feb2d6ad9abc423b88ae572090ca690adf24641a8de15fb8d"
+    },
+    {
+      "role": "cio",
+      "stage": "committee",
+      "kind": "research",
+      "inputHash": "c74a175f3251497bf2a19e44d19b688c3db2a0a0ec979d82f7b780e055706b82",
+      "promptHash": "fdd0bc13be76fbf09838f3e6a7caa4d159a3ceb344c9110185092d61a8f2f32a",
+      "time": "2026-12-15T16:17:19.834826+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 3713,
+      "sha256": "b2589cd74057b08bf62c53f19cbfc88c26935f5ebbef10063f428737c282d59c"
+    },
+    {
+      "role": "strategist",
+      "stage": "strategist",
+      "kind": "research",
+      "inputHash": "d6bcc89b2b5ddab196b49c33db68c0b2fae21b956b5cb96e52ca0e79981ecb07",
+      "promptHash": "266754329c9e4f1c7535fcef2c8ed09aee5c182da70c0c926fbc7869b73710e8",
+      "time": "2026-12-15T16:17:22.219718+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 3558,
+      "sha256": "8fce553fe08ea2d2dde18a84b558f1cd24f3479131b4f65c4647e3db6a7f287f"
+    },
+    {
+      "role": "risk",
+      "stage": "risk",
+      "kind": "research",
+      "inputHash": "25de88d6b9408318e914a37fbee72b239747cfaf1a50274d573511c75dc28cab",
+      "promptHash": "5819b8e04edf7423cb24c30f1388d06b9dea4b817eb5eca68e6f0dcaf648b519",
+      "time": "2026-12-15T16:17:24.218000+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 3793,
+      "sha256": "06b49bfbfad033456b7c87986ef213445fbe8974aa8fa853b444e6b9f85a9535"
+    },
+    {
+      "role": "cio",
+      "stage": "report",
+      "kind": "research",
+      "inputHash": "d870b308a54051dcfbb14d4472457f57be56488875d537eb812a6076da76d174",
+      "promptHash": "64d78ea7493f6a7656507ead2e53c361fea2c10dde2ab990649631ffbcc6f2fb",
+      "time": "2026-12-15T16:17:26.280962+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 3971,
+      "sha256": "aa5768dbd40042fc4055f0adc69e97dcf1340043f1e1fb9a79d66a4e57ab4238"
+    }
+  ],
+  "tools": [
+    {
+      "tool": "lookup",
+      "requested": [
+        [
+          "UNRATE",
+          "CPIAUCSL",
+          "FEDFUNDS",
+          "DEXUSUK",
+          "DEXCHUS"
+        ],
+        [
+          "DGS10",
+          "DGS2",
+          "DFII10",
+          "DTWEXBGS"
+        ]
+      ],
+      "returned": [
+        "CPIAUCSL",
+        "DEXCHUS",
+        "DEXUSUK",
+        "DFII10",
+        "DGS10",
+        "DGS2",
+        "DTWEXBGS",
+        "FEDFUNDS",
+        "UNRATE"
+      ],
+      "time": "2026-12-15T16:17:05.015438+00:00"
+    },
+    {
+      "tool": "optimize",
+      "time": "2026-12-15T16:17:24.215324+00:00",
+      "digest": "c70c57523977f576de7291a6795c8b2974f702165df900668944ee00111fcdcd"
+    }
+  ],
+  "completed": [
+    "plan",
+    "lookup",
+    "macro",
+    "assets",
+    "committee",
+    "strategist",
+    "portfolio",
+    "risk",
+    "report"
+  ],
+  "repairs": [],
+  "resultHash": "7d0702a68bd218af06379a210ac49b3247a36594099ab51f7ab08979ac2bacdc"
+}

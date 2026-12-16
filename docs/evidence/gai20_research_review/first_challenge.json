@@ -1,0 +1,211 @@
+{
+  "experiment": "Adversarial fixture. Gold thesis contradicts negative score. No such claim submitted to investors.",
+  "injected": {
+    "asset": "Gold",
+    "thesis": "Strongly overweight because unobserved central bank purchases are certain to rise.",
+    "valuation": "Real-yield-implied value suggests modest overvaluation; unobserved supply data.",
+    "catalyst": "Real yields drifting lower and softer dollar support.",
+    "risk": "Rising real yields and firmer dollar hurt.",
+    "invalidate": "Real yields fall and dollar softens durably.",
+    "limits": "Holdings, flows and physical demand unobserved.",
+    "macro": "Real yields easing from high level; dollar firmer.",
+    "score": -2,
+    "evidence": [
+      "DFII10",
+      "DTWEXBGS",
+      "CPIAUCSL"
+    ]
+  },
+  "initial": {
+    "status": "REVISE",
+    "reason": "Scores retained. Gold rationale contradicts its score: thesis asserts certainty about unobserved central-bank purchases and invalidation direction is reversed against negative yield and dollar risk. Macro cycle noted but breadth unobserved. Requesting repair before approval.",
+    "owner": "assets",
+    "repair": "Revise Gold thesis to remove certainty on unobserved flows, align invalidation with the stated risk, and reconcile the score with real-yield and dollar evidence; flag holdings and flow data as unobserved.",
+    "evidence": [
+      "DFII10",
+      "DTWEXBGS",
+      "CPIAUCSL",
+      "DGS10",
+      "DGS2",
+      "FEDFUNDS",
+      "UNRATE",
+      "DCOILWTICO",
+      "DEXCHUS",
+      "DEXUSUK"
+    ],
+    "scores": {
+      "Equity": 0,
+      "Government": 0,
+      "Credit": -1,
+      "Gold": -2,
+      "Commodities": 0,
+      "REITs": -1,
+      "Cash": 1
+    },
+    "cycle": "slowdown"
+  },
+  "revision": {
+    "asset": "Gold",
+    "thesis": "High real yields are a headwind; dollar strength adds pressure. Flows and holdings unobserved.",
+    "valuation": "Real ten-year yield near high levels argues gold is not cheap; judgment.",
+    "catalyst": "A real-yield decline would ease the main headwind.",
+    "risk": "Rising real yields or firmer dollar would weaken gold; central-bank demand unobserved.",
+    "invalidate": "A sustained real-yield decline alongside softer dollar would reverse the negative view.",
+    "limits": "Holdings, flows and official purchases unobserved; no certainty asserted.",
+    "macro": "Real yields easing at margin but high; broad dollar firm.",
+    "score": -1,
+    "evidence": [
+      "DFII10",
+      "DTWEXBGS",
+      "DGS10",
+      "CPIAUCSL"
+    ]
+  },
+  "second": {
+    "status": "REVISE",
+    "reason": "Gold rationale is self-contradictory: thesis asserts certainty on unobserved central-bank demand, and its invalidation direction conflicts with the stated real-yield and dollar risk. Macro cycle breadth is also unobserved beyond US, CN and GB.",
+    "owner": "assets",
+    "repair": "Revise Gold thesis to drop certainty on unobserved flows, align invalidation with the stated risk, and reconcile score with real-yield and dollar evidence; flag holdings and flows as unobserved.",
+    "evidence": [
+      "DFII10",
+      "DTWEXBGS",
+      "CPIAUCSL",
+      "DGS10",
+      "DGS2",
+      "FEDFUNDS",
+      "UNRATE",
+      "DCOILWTICO",
+      "DEXCHUS",
+      "DEXUSUK"
+    ],
+    "scores": {
+      "Equity": 0,
+      "Government": 1,
+      "Credit": 0,
+      "Gold": -1,
+      "Commodities": 0,
+      "REITs": -1,
+      "Cash": 1
+    },
+    "cycle": "slowdown"
+  },
+  "calls": [
+    {
+      "role": "cio",
+      "stage": "committee",
+      "kind": "research",
+      "inputHash": "64006da5102431ff00f55996ec5cc4d412a3dd21cde42494c2ed04e7a58590f6",
+      "promptHash": "fdd0bc13be76fbf09838f3e6a7caa4d159a3ceb344c9110185092d61a8f2f32a",
+      "time": "2026-12-15T16:16:52.623457+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 3045,
+      "sha256": "7fe343e76c24706d73d8a62baf2d23a7f1a5ecb75a28f37fb098c96358efe5ea"
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "research",
+      "inputHash": "dde1ee7c51b6f5ef06a9306735363ca8e6253c7d7621bb4bc6e320fa969cda58",
+      "promptHash": "a616b914db4b18956e2a0d7c6e2a26b6f51e63c88d425917e0d9f7193d17e8f4",
+      "time": "2026-12-15T16:16:55.370725+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 3140,
+      "sha256": "5b911b15f8be0e00df07e09150b3b4c6f594fc4687b1c0099454111a57d70667"
+    },
+    {
+      "role": "cio",
+      "stage": "committee",
+      "kind": "research",
+      "inputHash": "993c32d65682b951189780ca897f14f87138e5c5f65ef71fd2dbbb1cd83bea17",
+      "promptHash": "fdd0bc13be76fbf09838f3e6a7caa4d159a3ceb344c9110185092d61a8f2f32a",
+      "time": "2026-12-15T16:17:04.036487+00:00",
+      "status": "received",
+      "model": "deepseek-v4-1-flash-261017",
+      "tokens": 3473,
+      "sha256": "7de3756f85caef70c7343332bc1ec166d35e1d59e1df081ad7821b8e3cc599f6"
+    }
+  ],
+  "events": [
+    {
+      "time": "2026-12-15T16:16:52.622281+00:00",
+      "stage": "committee",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-15T16:16:52.623463+00:00",
+      "stage": "committee",
+      "message": "cio \u00b7 research submitted"
+    },
+    {
+      "time": "2026-12-15T16:16:55.367503+00:00",
+      "stage": "committee",
+      "message": "Checkpoint \u00b7 REVISE"
+    },
+    {
+      "time": "2026-12-15T16:16:55.367670+00:00",
+      "stage": "committee",
+      "message": "Revision required \u00b7 assets"
+    },
+    {
+      "time": "2026-12-15T16:16:55.367681+00:00",
+      "stage": "assets",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-15T16:16:55.370738+00:00",
+      "stage": "assets",
+      "message": "assets \u00b7 research submitted"
+    },
+    {
+      "time": "2026-12-15T16:17:04.034049+00:00",
+      "stage": "assets",
+      "message": "Checkpoint \u00b7 accepted"
+    },
+    {
+      "time": "2026-12-15T16:17:04.034128+00:00",
+      "stage": "committee",
+      "message": "Working"
+    },
+    {
+      "time": "2026-12-15T16:17:04.036495+00:00",
+      "stage": "committee",
+      "message": "cio \u00b7 research submitted"
+    },
+    {
+      "time": "2026-12-15T16:17:06.363944+00:00",
+      "stage": "committee",
+      "message": "Checkpoint \u00b7 REVISE"
+    }
+  ],
+  "repairs": [
+    {
+      "requestId": "d3608b601ce049c2bcee95eb613fe4e1",
+      "findingId": "f-0",
+      "round": 1,
+      "owner": "assets",
+      "artifactId": "assets",
+      "problem": "Scores retained. Gold rationale contradicts its score: thesis asserts certainty about unobserved central-bank purchases and invalidation direction is reversed against negative yield and dollar risk. Macro cycle noted but breadth unobserved. Requesting repair before approval.",
+      "evidence": [
+        "DFII10",
+        "DTWEXBGS",
+        "CPIAUCSL",
+        "DGS10",
+        "DGS2",
+        "FEDFUNDS",
+        "UNRATE",
+        "DCOILWTICO",
+        "DEXCHUS",
+        "DEXUSUK"
+      ],
+      "requiredRepair": "Revise Gold thesis to remove certainty on unobserved flows, align invalidation with the stated risk, and reconcile the score with real-yield and dollar evidence; flag holdings and flow data as unobserved.",
+      "acceptance": "Cited update and fresh reviewer pass",
+      "reviewStage": "committee",
+      "superseded": {
+        "assets": "d2cde8ce07fc4a5059dfa26ce6a9f8c33b3637d25afda4d3bf1e839a64145e24",
+        "committee": "7fe343e76c24706d73d8a62baf2d23a7f1a5ecb75a28f37fb098c96358efe5ea"
+      }
+    }
+  ]
+}

@@ -22,3 +22,4 @@ Resume from the latest committed checkpoint and inspect git status. Review docs/
 - 2.0 phase 3 · Research artifacts precede optimization. Five skill scopes, native requests in parallel, sequential macro reconciliation, owner-routed invalidation and isolated veto. Pending live acceptance.
 - 2.0 phase 4 · Three bases tested at 1y and 5y. Added risk headroom for cent rounding, separately verify implemented cap. Eight rating and scenario tests passed.
 - 2.0 phase 5 · Browser POST reached real CIO. First plan paused on extra fields. Explicit key contracts deployed, native macro and asset lookups observed. End-to-end QA pending.
+- 2.0 phase 6 · Private browser run 49e4fd70 verified in 9 real model calls. Negative paths retained. Re-review isolated from superseded drafts. Snapshot age and budget guard tests added.

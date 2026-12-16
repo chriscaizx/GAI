@@ -1,0 +1,830 @@
+[
+  {
+    "country": "US",
+    "hash": "ffa8aad87770fc7d59e48e136a195f97b6a08392903b4b03162db495549f6db5",
+    "score": 0,
+    "refs": 1,
+    "horizon": 5,
+    "capital": 100000,
+    "equityDeltaPP": 0.0,
+    "extraCash": 0.0,
+    "audit": {
+      "weights": {
+        "US": 0.075,
+        "CN": 0.015,
+        "GB": 0.0075,
+        "EU": 0.0225,
+        "JP": 0.012,
+        "DM": 0.0075,
+        "EM": 0.0105,
+        "UST": 0.2,
+        "GOV": 0.2,
+        "IG": 0.15,
+        "GOLD": 0.1,
+        "CMD": 0.0,
+        "REIT": 0.05,
+        "CASH": 0.15
+      },
+      "cap": 0.08,
+      "vol": 0.06203959766280733,
+      "dd": -0.2924183281350714,
+      "hhi": 0.144223,
+      "goalFeasible": false,
+      "stresses": {
+        "Base": 0.033,
+        "Bull": 0.09450000000000001,
+        "Bear": -0.087,
+        "Stress": -0.18125000000000002
+      }
+    },
+    "checks": {
+      "budget": true,
+      "volatility": true,
+      "weights": true,
+      "active": true,
+      "stress": true
+    }
+  },
+  {
+    "country": "US",
+    "hash": "ffa8aad87770fc7d59e48e136a195f97b6a08392903b4b03162db495549f6db5",
+    "score": 1,
+    "refs": 1,
+    "horizon": 5,
+    "capital": 100000,
+    "equityDeltaPP": 0.5000000000000002,
+    "extraCash": 0.0,
+    "audit": {
+      "weights": {
+        "US": 0.0775,
+        "CN": 0.0155,
+        "GB": 0.00775,
+        "EU": 0.02325,
+        "JP": 0.0124,
+        "DM": 0.00775,
+        "EM": 0.01085,
+        "UST": 0.1975,
+        "GOV": 0.1975,
+        "IG": 0.15,
+        "GOLD": 0.1,
+        "CMD": 0.0,
+        "REIT": 0.05,
+        "CASH": 0.15
+      },
+      "cap": 0.08,
+      "vol": 0.062458348567322484,
+      "dd": -0.29414207323919994,
+      "hhi": 0.14269117,
+      "goalFeasible": false,
+      "stresses": {
+        "Base": 0.0332,
+        "Bull": 0.09495000000000002,
+        "Bear": -0.0873,
+        "Stress": -0.1821
+      }
+    },
+    "checks": {
+      "budget": true,
+      "volatility": true,
+      "weights": true,
+      "active": true,
+      "stress": true
+    }
+  },
+  {
+    "country": "US",
+    "hash": "ffa8aad87770fc7d59e48e136a195f97b6a08392903b4b03162db495549f6db5",
+    "score": 1,
+    "refs": 2,
+    "horizon": 5,
+    "capital": 100000,
+    "equityDeltaPP": 1.3000000000000003,
+    "extraCash": 0.0,
+    "audit": {
+      "weights": {
+        "US": 0.0815,
+        "CN": 0.0163,
+        "GB": 0.00815,
+        "EU": 0.02445,
+        "JP": 0.01304,
+        "DM": 0.00815,
+        "EM": 0.01141,
+        "UST": 0.1935,
+        "GOV": 0.1935,
+        "IG": 0.15,
+        "GOLD": 0.1,
+        "CMD": 0.0,
+        "REIT": 0.05,
+        "CASH": 0.15
+      },
+      "cap": 0.08,
+      "vol": 0.063155623666966,
+      "dd": -0.29690377572484117,
+      "hhi": 0.1403233172,
+      "goalFeasible": false,
+      "stresses": {
+        "Base": 0.03352,
+        "Bull": 0.09567,
+        "Bear": -0.08778,
+        "Stress": -0.18346
+      }
+    },
+    "checks": {
+      "budget": true,
+      "volatility": true,
+      "weights": true,
+      "active": true,
+      "stress": true
+    }
+  },
+  {
+    "country": "US",
+    "hash": "ffa8aad87770fc7d59e48e136a195f97b6a08392903b4b03162db495549f6db5",
+    "score": -1,
+    "refs": 2,
+    "horizon": 5,
+    "capital": 100000,
+    "equityDeltaPP": -1.3000000000000003,
+    "extraCash": 0.0,
+    "audit": {
+      "weights": {
+        "US": 0.0685,
+        "CN": 0.0137,
+        "GB": 0.00685,
+        "EU": 0.02055,
+        "JP": 0.01096,
+        "DM": 0.00685,
+        "EM": 0.00959,
+        "UST": 0.2065,
+        "GOV": 0.2065,
+        "IG": 0.15,
+        "GOLD": 0.1,
+        "CMD": 0.0,
+        "REIT": 0.05,
+        "CASH": 0.15
+      },
+      "cap": 0.08,
+      "vol": 0.06101438396676181,
+      "dd": -0.28794519089295145,
+      "hhi": 0.14839267719999996,
+      "goalFeasible": false,
+      "stresses": {
+        "Base": 0.03248,
+        "Bull": 0.09333000000000001,
+        "Bear": -0.08621999999999999,
+        "Stress": -0.17904
+      }
+    },
+    "checks": {
+      "budget": true,
+      "volatility": true,
+      "weights": true,
+      "active": true,
+      "stress": true
+    }
+  },
+  {
+    "country": "US",
+    "hash": "ffa8aad87770fc7d59e48e136a195f97b6a08392903b4b03162db495549f6db5",
+    "score": 1,
+    "refs": 2,
+    "horizon": 1,
+    "capital": 100000,
+    "equityDeltaPP": 9.96747391582395e-05,
+    "extraCash": 0.0,
+    "audit": {
+      "weights": {
+        "US": 0.064,
+        "CN": 0.001664,
+        "GB": 0.00223,
+        "EU": 0.015736,
+        "JP": 0.007531,
+        "DM": 0.000904,
+        "EM": 0.000589,
+        "UST": 0.209298,
+        "GOV": 0.207893,
+        "IG": 0.159122,
+        "GOLD": 0.112628,
+        "CMD": 0.0,
+        "REIT": 0.040377,
+        "CASH": 0.178027
+      },
+      "cap": 0.055999999999999994,
+      "vol": 0.05599005006795875,
+      "dd": -0.25637029830815816,
+      "hhi": 0.16276359598304002,
+      "goalFeasible": false,
+      "stresses": {
+        "Base": 0.029637827000000002,
+        "Bull": 0.08593744400000002,
+        "Bear": -0.079888411,
+        "Stress": -0.16319668850000002
+      }
+    },
+    "checks": {
+      "budget": true,
+      "volatility": true,
+      "weights": true,
+      "active": true,
+      "stress": true
+    }
+  },
+  {
+    "country": "US",
+    "hash": "ffa8aad87770fc7d59e48e136a195f97b6a08392903b4b03162db495549f6db5",
+    "score": 1,
+    "refs": 2,
+    "horizon": 5,
+    "capital": 1000,
+    "equityDeltaPP": 1.3000000000000003,
+    "extraCash": 8.15,
+    "audit": {
+      "weights": {
+        "US": 0.0815,
+        "CN": 0.0163,
+        "GB": 0.0,
+        "EU": 0.02445,
+        "JP": 0.01304,
+        "DM": 0.00815,
+        "EM": 0.01141,
+        "UST": 0.1935,
+        "GOV": 0.1935,
+        "IG": 0.15,
+        "GOLD": 0.1,
+        "CMD": 0.0,
+        "REIT": 0.05,
+        "CASH": 0.15815
+      },
+      "cap": 0.08,
+      "vol": 0.06218204065201773,
+      "dd": -0.29223969375307957,
+      "hhi": 0.1427683172,
+      "goalFeasible": false,
+      "stresses": {
+        "Base": 0.0329495,
+        "Bull": 0.09420300000000001,
+        "Bear": -0.0865575,
+        "Stress": -0.1806075
+      }
+    },
+    "checks": {
+      "budget": true,
+      "volatility": true,
+      "weights": true,
+      "active": true,
+      "stress": true
+    }
+  },
+  {
+    "country": "GB",
+    "hash": "2463dd1ba242181be766d035027c3612f868ce68d5cd63c1c8af6e6d1110573b",
+    "score": 0,
+    "refs": 1,
+    "horizon": 5,
+    "capital": 100000,
+    "equityDeltaPP": 0.0,
+    "extraCash": 0.0,
+    "audit": {
+      "weights": {
+        "US": 0.07275,
+        "CN": 0.01455,
+        "GB": 0.007275,
+        "EU": 0.021825,
+        "JP": 0.01164,
+        "DM": 0.007275,
+        "EM": 0.010185,
+        "UST": 0.194,
+        "GOV": 0.194,
+        "IG": 0.1455,
+        "GOLD": 0.097,
+        "CMD": 0.0,
+        "REIT": 0.0485,
+        "CASH": 0.1755
+      },
+      "cap": 0.08,
+      "vol": 0.06537758073292702,
+      "dd": -0.29183491614064383,
+      "hhi": 0.1453294207,
+      "goalFeasible": false,
+      "stresses": {
+        "Base": 0.03201,
+        "Bull": 0.09166500000000001,
+        "Bear": -0.08438999999999999,
+        "Stress": -0.1758125
+      }
+    },
+    "checks": {
+      "budget": true,
+      "volatility": true,
+      "weights": true,
+      "active": true,
+      "stress": true
+    }
+  },
+  {
+    "country": "GB",
+    "hash": "2463dd1ba242181be766d035027c3612f868ce68d5cd63c1c8af6e6d1110573b",
+    "score": 1,
+    "refs": 1,
+    "horizon": 5,
+    "capital": 100000,
+    "equityDeltaPP": 0.5000000000000002,
+    "extraCash": 0.0,
+    "audit": {
+      "weights": {
+        "US": 0.07525,
+        "CN": 0.01505,
+        "GB": 0.007525,
+        "EU": 0.022575,
+        "JP": 0.01204,
+        "DM": 0.007525,
+        "EM": 0.010535,
+        "UST": 0.1915,
+        "GOV": 0.1915,
+        "IG": 0.1455,
+        "GOLD": 0.097,
+        "CMD": 0.0,
+        "REIT": 0.0485,
+        "CASH": 0.1755
+      },
+      "cap": 0.08,
+      "vol": 0.06565828335567345,
+      "dd": -0.2935564285404072,
+      "hhi": 0.1438441447,
+      "goalFeasible": false,
+      "stresses": {
+        "Base": 0.03221000000000001,
+        "Bull": 0.09211500000000002,
+        "Bear": -0.08468999999999999,
+        "Stress": -0.17666250000000003
+      }
+    },
+    "checks": {
+      "budget": true,
+      "volatility": true,
+      "weights": true,
+      "active": true,
+      "stress": true
+    }
+  },
+  {
+    "country": "GB",
+    "hash": "2463dd1ba242181be766d035027c3612f868ce68d5cd63c1c8af6e6d1110573b",
+    "score": 1,
+    "refs": 2,
+    "horizon": 5,
+    "capital": 100000,
+    "equityDeltaPP": 1.3000000000000003,
+    "extraCash": 0.0,
+    "audit": {
+      "weights": {
+        "US": 0.07925,
+        "CN": 0.01585,
+        "GB": 0.007925,
+        "EU": 0.023775,
+        "JP": 0.01268,
+        "DM": 0.007925,
+        "EM": 0.011095,
+        "UST": 0.1875,
+        "GOV": 0.1875,
+        "IG": 0.1455,
+        "GOLD": 0.097,
+        "CMD": 0.0,
+        "REIT": 0.0485,
+        "CASH": 0.1755
+      },
+      "cap": 0.08,
+      "vol": 0.06613638037824378,
+      "dd": -0.29631459789240155,
+      "hhi": 0.1415507783,
+      "goalFeasible": false,
+      "stresses": {
+        "Base": 0.03253,
+        "Bull": 0.09283500000000001,
+        "Bear": -0.08517,
+        "Stress": -0.17802250000000003
+      }
+    },
+    "checks": {
+      "budget": true,
+      "volatility": true,
+      "weights": true,
+      "active": true,
+      "stress": true
+    }
+  },
+  {
+    "country": "GB",
+    "hash": "2463dd1ba242181be766d035027c3612f868ce68d5cd63c1c8af6e6d1110573b",
+    "score": -1,
+    "refs": 2,
+    "horizon": 5,
+    "capital": 100000,
+    "equityDeltaPP": -1.3000000000000003,
+    "extraCash": 0.0,
+    "audit": {
+      "weights": {
+        "US": 0.06625,
+        "CN": 0.01325,
+        "GB": 0.006625,
+        "EU": 0.019875,
+        "JP": 0.0106,
+        "DM": 0.006625,
+        "EM": 0.009275,
+        "UST": 0.2005,
+        "GOV": 0.2005,
+        "IG": 0.1455,
+        "GOLD": 0.097,
+        "CMD": 0.0,
+        "REIT": 0.0485,
+        "CASH": 0.1755
+      },
+      "cap": 0.08,
+      "vol": 0.06471439490351996,
+      "dd": -0.2873676721877444,
+      "hhi": 0.1493780575,
+      "goalFeasible": false,
+      "stresses": {
+        "Base": 0.031490000000000004,
+        "Bull": 0.090495,
+        "Bear": -0.08360999999999999,
+        "Stress": -0.17360250000000002
+      }
+    },
+    "checks": {
+      "budget": true,
+      "volatility": true,
+      "weights": true,
+      "active": true,
+      "stress": true
+    }
+  },
+  {
+    "country": "GB",
+    "hash": "2463dd1ba242181be766d035027c3612f868ce68d5cd63c1c8af6e6d1110573b",
+    "score": 1,
+    "refs": 2,
+    "horizon": 1,
+    "capital": 100000,
+    "equityDeltaPP": 0.0004594348818500253,
+    "extraCash": 0.0,
+    "audit": {
+      "weights": {
+        "US": 0.044925,
+        "CN": 0.0,
+        "GB": 0.005598,
+        "EU": 0.011346,
+        "JP": 0.011623,
+        "DM": 0.0,
+        "EM": 0.004551,
+        "UST": 0.195697,
+        "GOV": 0.188869,
+        "IG": 0.153745,
+        "GOLD": 0.098708,
+        "CMD": 0.0,
+        "REIT": 0.017016,
+        "CASH": 0.267922
+      },
+      "cap": 0.055999999999999994,
+      "vol": 0.055990048749332375,
+      "dd": -0.2168362926909233,
+      "hhi": 0.18175530244262,
+      "goalFeasible": false,
+      "stresses": {
+        "Base": 0.025974774,
+        "Bull": 0.07569666700000001,
+        "Bear": -0.07240880799999999,
+        "Stress": -0.14568710950000002
+      }
+    },
+    "checks": {
+      "budget": true,
+      "volatility": true,
+      "weights": true,
+      "active": true,
+      "stress": true
+    }
+  },
+  {
+    "country": "GB",
+    "hash": "2463dd1ba242181be766d035027c3612f868ce68d5cd63c1c8af6e6d1110573b",
+    "score": 1,
+    "refs": 2,
+    "horizon": 5,
+    "capital": 1000,
+    "equityDeltaPP": 1.3000000000000003,
+    "extraCash": 7.92,
+    "audit": {
+      "weights": {
+        "US": 0.07925,
+        "CN": 0.01585,
+        "GB": 0.0,
+        "EU": 0.02378,
+        "JP": 0.01268,
+        "DM": 0.00793,
+        "EM": 0.01109,
+        "UST": 0.1875,
+        "GOV": 0.1875,
+        "IG": 0.1455,
+        "GOLD": 0.097,
+        "CMD": 0.0,
+        "REIT": 0.0485,
+        "CASH": 0.18342
+      },
+      "cap": 0.08,
+      "vol": 0.06533870515428657,
+      "dd": -0.29152448004353226,
+      "hhi": 0.1443308252,
+      "goalFeasible": false,
+      "stresses": {
+        "Base": 0.03197560000000001,
+        "Bull": 0.09140940000000002,
+        "Bear": -0.083982,
+        "Stress": -0.17525050000000003
+      }
+    },
+    "checks": {
+      "budget": true,
+      "volatility": true,
+      "weights": true,
+      "active": true,
+      "stress": true
+    }
+  },
+  {
+    "country": "CN",
+    "hash": "03cef343a1039b5a4a3b965f4bf2741c13875ed86ae8fbd1c5a74185125884da",
+    "score": 0,
+    "refs": 1,
+    "horizon": 5,
+    "capital": 100000,
+    "equityDeltaPP": 0.0,
+    "extraCash": 0.0,
+    "audit": {
+      "weights": {
+        "US": 0.07275,
+        "CN": 0.01455,
+        "GB": 0.007275,
+        "EU": 0.021825,
+        "JP": 0.01164,
+        "DM": 0.007275,
+        "EM": 0.010185,
+        "UST": 0.194,
+        "GOV": 0.194,
+        "IG": 0.1455,
+        "GOLD": 0.097,
+        "CMD": 0.0,
+        "REIT": 0.0485,
+        "CASH": 0.1755
+      },
+      "cap": 0.08,
+      "vol": 0.06893464113525768,
+      "dd": -0.2985427370647513,
+      "hhi": 0.1453294207,
+      "goalFeasible": false,
+      "stresses": {
+        "Base": 0.03201,
+        "Bull": 0.09166500000000001,
+        "Bear": -0.08438999999999999,
+        "Stress": -0.1758125
+      }
+    },
+    "checks": {
+      "budget": true,
+      "volatility": true,
+      "weights": true,
+      "active": true,
+      "stress": true
+    }
+  },
+  {
+    "country": "CN",
+    "hash": "03cef343a1039b5a4a3b965f4bf2741c13875ed86ae8fbd1c5a74185125884da",
+    "score": 1,
+    "refs": 1,
+    "horizon": 5,
+    "capital": 100000,
+    "equityDeltaPP": 0.5000000000000002,
+    "extraCash": 0.0,
+    "audit": {
+      "weights": {
+        "US": 0.07525,
+        "CN": 0.01505,
+        "GB": 0.007525,
+        "EU": 0.022575,
+        "JP": 0.01204,
+        "DM": 0.007525,
+        "EM": 0.010535,
+        "UST": 0.1915,
+        "GOV": 0.1915,
+        "IG": 0.1455,
+        "GOLD": 0.097,
+        "CMD": 0.0,
+        "REIT": 0.0485,
+        "CASH": 0.1755
+      },
+      "cap": 0.08,
+      "vol": 0.06936627187918541,
+      "dd": -0.3002472947029582,
+      "hhi": 0.1438441447,
+      "goalFeasible": false,
+      "stresses": {
+        "Base": 0.03221000000000001,
+        "Bull": 0.09211500000000002,
+        "Bear": -0.08468999999999999,
+        "Stress": -0.17666250000000003
+      }
+    },
+    "checks": {
+      "budget": true,
+      "volatility": true,
+      "weights": true,
+      "active": true,
+      "stress": true
+    }
+  },
+  {
+    "country": "CN",
+    "hash": "03cef343a1039b5a4a3b965f4bf2741c13875ed86ae8fbd1c5a74185125884da",
+    "score": 1,
+    "refs": 2,
+    "horizon": 5,
+    "capital": 100000,
+    "equityDeltaPP": 1.3000000000000003,
+    "extraCash": 0.0,
+    "audit": {
+      "weights": {
+        "US": 0.07925,
+        "CN": 0.01585,
+        "GB": 0.007925,
+        "EU": 0.023775,
+        "JP": 0.01268,
+        "DM": 0.007925,
+        "EM": 0.011095,
+        "UST": 0.1875,
+        "GOV": 0.1875,
+        "IG": 0.1455,
+        "GOLD": 0.097,
+        "CMD": 0.0,
+        "REIT": 0.0485,
+        "CASH": 0.1755
+      },
+      "cap": 0.08,
+      "vol": 0.07008125301171413,
+      "dd": -0.30297829835165946,
+      "hhi": 0.1415507783,
+      "goalFeasible": false,
+      "stresses": {
+        "Base": 0.03253,
+        "Bull": 0.09283500000000001,
+        "Bear": -0.08517,
+        "Stress": -0.17802250000000003
+      }
+    },
+    "checks": {
+      "budget": true,
+      "volatility": true,
+      "weights": true,
+      "active": true,
+      "stress": true
+    }
+  },
+  {
+    "country": "CN",
+    "hash": "03cef343a1039b5a4a3b965f4bf2741c13875ed86ae8fbd1c5a74185125884da",
+    "score": -1,
+    "refs": 2,
+    "horizon": 5,
+    "capital": 100000,
+    "equityDeltaPP": -1.3000000000000003,
+    "extraCash": 0.0,
+    "audit": {
+      "weights": {
+        "US": 0.06625,
+        "CN": 0.01325,
+        "GB": 0.006625,
+        "EU": 0.019875,
+        "JP": 0.0106,
+        "DM": 0.006625,
+        "EM": 0.009275,
+        "UST": 0.2005,
+        "GOV": 0.2005,
+        "IG": 0.1455,
+        "GOLD": 0.097,
+        "CMD": 0.0,
+        "REIT": 0.0485,
+        "CASH": 0.1755
+      },
+      "cap": 0.08,
+      "vol": 0.0678690392837499,
+      "dd": -0.29411948712045566,
+      "hhi": 0.1493780575,
+      "goalFeasible": false,
+      "stresses": {
+        "Base": 0.031490000000000004,
+        "Bull": 0.090495,
+        "Bear": -0.08360999999999999,
+        "Stress": -0.17360250000000002
+      }
+    },
+    "checks": {
+      "budget": true,
+      "volatility": true,
+      "weights": true,
+      "active": true,
+      "stress": true
+    }
+  },
+  {
+    "country": "CN",
+    "hash": "03cef343a1039b5a4a3b965f4bf2741c13875ed86ae8fbd1c5a74185125884da",
+    "score": 1,
+    "refs": 2,
+    "horizon": 1,
+    "capital": 100000,
+    "equityDeltaPP": 0.00016670776349183482,
+    "extraCash": 0.0,
+    "audit": {
+      "weights": {
+        "US": 0.0383,
+        "CN": 0.0,
+        "GB": 0.0,
+        "EU": 0.005566,
+        "JP": 6.6e-05,
+        "DM": 0.0,
+        "EM": 0.0,
+        "UST": 0.202678,
+        "GOV": 0.198423,
+        "IG": 0.160057,
+        "GOLD": 0.116046,
+        "CMD": 0.0,
+        "REIT": 0.017743,
+        "CASH": 0.26112
+      },
+      "cap": 0.055999999999999994,
+      "vol": 0.05599005053688858,
+      "dd": -0.21943262611594705,
+      "hhi": 0.18953169821291996,
+      "goalFeasible": false,
+      "stresses": {
+        "Base": 0.024718638000000005,
+        "Bull": 0.07255772600000003,
+        "Bear": -0.068791553,
+        "Stress": -0.13675762250000004
+      }
+    },
+    "checks": {
+      "budget": true,
+      "volatility": true,
+      "weights": true,
+      "active": true,
+      "stress": true
+    }
+  },
+  {
+    "country": "CN",
+    "hash": "03cef343a1039b5a4a3b965f4bf2741c13875ed86ae8fbd1c5a74185125884da",
+    "score": 1,
+    "refs": 2,
+    "horizon": 5,
+    "capital": 1000,
+    "equityDeltaPP": 1.3000000000000003,
+    "extraCash": 7.92,
+    "audit": {
+      "weights": {
+        "US": 0.07925,
+        "CN": 0.01585,
+        "GB": 0.0,
+        "EU": 0.02378,
+        "JP": 0.01268,
+        "DM": 0.00793,
+        "EM": 0.01109,
+        "UST": 0.1875,
+        "GOV": 0.1875,
+        "IG": 0.1455,
+        "GOLD": 0.097,
+        "CMD": 0.0,
+        "REIT": 0.0485,
+        "CASH": 0.18342
+      },
+      "cap": 0.08,
+      "vol": 0.06902810738274524,
+      "dd": -0.2985189934238175,
+      "hhi": 0.1443308252,
+      "goalFeasible": false,
+      "stresses": {
+        "Base": 0.03197560000000001,
+        "Bull": 0.09140940000000002,
+        "Bear": -0.083982,
+        "Stress": -0.17525050000000003
+      }
+    },
+    "checks": {
+      "budget": true,
+      "volatility": true,
+      "weights": true,
+      "active": true,
+      "stress": true
+    }
+  }
+]

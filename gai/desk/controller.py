@@ -17,6 +17,8 @@ def deliver(r):
     if not all(k in a for k in STAGES) or not all(a[k]['status']=='PASS' for k in ('committee','risk')):
         raise ValueError('Incomplete reviews')
     if r['snapshot']!=fresh(r['profile'])['hash']:raise ValueError('New snapshot. Restart.')
+    from .guard import check_evidence
+    check_evidence(a["lookup"],now())
     if digest(a['portfolio'])!=r['tools'][-1]['digest']:raise ValueError('Candidate changed')
     if not all(a['portfolio']['checks'].values()):raise ValueError('Financial gate')
     from .finance import confidence
@@ -28,7 +30,7 @@ def deliver(r):
 
 class Service:
     def __init__(self,store=None,model=None):
-        self.db=store or Store()
+        self.db=store or Store('runtime/desk-market' if daily.token else 'runtime/desk')
         self.model=model or Ark()
         self.lock=threading.RLock()
         self.active={}

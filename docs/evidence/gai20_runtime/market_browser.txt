@@ -1,0 +1,13 @@
+49e4fd707999422cb66c6eaf808e3fd8 RUNNING
+RUNNING plan 1 cio · research submitted
+RUNNING lookup 3 assets selected DGS10, DGS2, DFII10, DTWEXBGS
+RUNNING lookup 3 assets selected DGS10, DGS2, DFII10, DTWEXBGS
+RUNNING lookup 3 assets selected DGS10, DGS2, DFII10, DTWEXBGS
+RUNNING macro 4 macro · research submitted
+RUNNING assets 5 assets · research submitted
+RUNNING strategist 7 strategist · research submitted
+VERIFIED report 9 VERIFIED
+five roles, lookup, nonzero active allocation, review PASS
+1440 [ 1440, 14, 14, 4 ]
+390 [ 390, 14, 14, 4 ]
+320 [ 320, 14, 14, 4 ]
