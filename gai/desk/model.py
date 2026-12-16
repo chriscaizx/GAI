@@ -1,28 +1,42 @@
 import json, os, re, hashlib, subprocess
 
+MODEL_PREFIXES = ("deepseek-", "doubao-")
+
+def endpoint():
+    """Local model endpoint. Doubao is preferred; DeepSeek stays as fallback."""
+    return os.environ.get("GAI_DOUBAO_EP") or os.environ.get("GAI_DEEPSEEK_EP", "")
+
 class Ark:
     def ask(self, system, payload, limit, tool=None):
         env = {k: os.environ[k] for k in ("PATH","HOME","TMPDIR","LANG") if k in os.environ}
         env.update(VE_CALLER_TYPE="ai_agent", VE_CALLER_NAME="codex", VE_SKILL_NAME="volcengine-ark")
-        cmd = ["arkcli","+chat","--model",env.get("GAI_DEEPSEEK_EP","") or os.environ.get("GAI_DEEPSEEK_EP",""),
+        ep = endpoint()
+        if not re.fullmatch(r"ep-[a-z0-9-]+", ep or ""):
+            raise RuntimeError("invalid endpoint")
+        cmd = ["arkcli","+chat","--model",ep,
                "--instructions",system,"--thinking","disabled","--max-output-tokens",str(limit),
                "--format","json","--no-progress","--",json.dumps(payload,ensure_ascii=False)]
-        if not re.fullmatch(r"ep-[a-z0-9-]+", cmd[3] or ""):
-            raise RuntimeError("invalid endpoint")
-        try:
-            if tool:
-                cmd[cmd.index("--"):cmd.index("--")] = ["--tools-file",str(tool),"--tool-choice","required"]
-            p = subprocess.run(["ve"]+cmd, capture_output=True, text=True, timeout=120, env=env, shell=False)
-        except Exception as e:
-            raise RuntimeError("ark invocation failed") from None
-        if p.returncode != 0:
-            raise RuntimeError("ark cli error")
-        try:
-            out = json.loads(p.stdout)
-        except Exception:
-            raise RuntimeError("invalid ark output") from None
+        if tool:
+            cmd[cmd.index("--"):cmd.index("--")] = ["--tools-file",str(tool),"--tool-choice","required"]
+        out = None
+        for attempt in range(2):
+            try:
+                p = subprocess.run(["ve"]+cmd, capture_output=True, text=True, timeout=90, env=env, shell=False)
+            except Exception:
+                if attempt: raise RuntimeError("ark invocation failed") from None
+                continue
+            if p.returncode != 0:
+                if attempt: raise RuntimeError("ark cli error")
+                continue
+            try:
+                out = json.loads(p.stdout)
+                break
+            except Exception:
+                if attempt: raise RuntimeError("invalid ark output") from None
+        if out is None:
+            raise RuntimeError("ark invocation failed")
         model = out.get("model","")
-        if not model.startswith("deepseek-") or out.get("status") != "completed":
+        if not model.startswith(MODEL_PREFIXES) or out.get("status") != "completed":
             raise RuntimeError("bad ark response")
         usage = out.get("usage") or {}
         tokens = usage.get("total_tokens")
