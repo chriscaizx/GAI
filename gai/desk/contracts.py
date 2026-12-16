@@ -34,6 +34,7 @@ class Macro(Base):
 
 class View(Base):
     asset: str
+    contrary: list[Text] = Field(default_factory=list)
     thesis: Text
     valuation: Text
     catalyst: Text

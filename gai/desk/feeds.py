@@ -34,6 +34,9 @@ from concurrent.futures import ThreadPoolExecutor
 import json, time, threading
 from .roles import ROOT
 CAT={
+ 'PCEPI':('US personal consumption price index','index','monthly'),
+ 'M2SL':('US M2 seasonally adjusted','USD billions','monthly'),
+ 'DGS3MO':('US Treasury three month','%','daily'),
  'UNRATE':('US unemployment rate','%','monthly'),
  'CPIAUCSL':('US urban consumer prices SA','index','monthly'),
  'FEDFUNDS':('Effective federal funds','%','monthly'),

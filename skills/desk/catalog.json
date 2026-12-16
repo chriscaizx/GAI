@@ -1,0 +1,137 @@
+{
+  "Equity": {
+    "proxyCodes": [
+      "UNRATE",
+      "CPIAUCSL",
+      "FEDFUNDS",
+      "PCEPI",
+      "M2SL",
+      "DGS10",
+      "DGS2",
+      "DFII10"
+    ],
+    "missingDirect": [
+      "Stock prices and index levels",
+      "Corporate earnings and sales",
+      "Equity dividends and total return",
+      "Equity risk premium",
+      "Sector and regional equity exposures",
+      "Valuation multiples"
+    ],
+    "limitations": "Macroeconomic and interest-rate proxies only; no equity price, earnings, dividend, or total-return observations are provided."
+  },
+  "Government": {
+    "proxyCodes": [
+      "DGS10",
+      "DGS2",
+      "DFII10",
+      "DGS3MO",
+      "FEDFUNDS",
+      "CPIAUCSL",
+      "PCEPI"
+    ],
+    "missingDirect": [
+      "Treasury bond prices",
+      "Government bond total returns",
+      "Duration and convexity",
+      "Credit spreads",
+      "Non-US government yields and returns"
+    ],
+    "limitations": "Constant-maturity yields and policy rates are not bond total returns and do not capture price changes, coupons, or regional government bond markets."
+  },
+  "Credit": {
+    "proxyCodes": [
+      "DGS10",
+      "DGS2",
+      "DGS3MO",
+      "FEDFUNDS",
+      "UNRATE",
+      "CPIAUCSL",
+      "PCEPI"
+    ],
+    "missingDirect": [
+      "Corporate credit spreads",
+      "Investment-grade and high-yield index levels",
+      "Default and recovery rates",
+      "Credit total returns",
+      "Issuer and sector fundamentals"
+    ],
+    "limitations": "Treasury yields and macro indicators are insufficient to measure credit spreads, defaults, or credit total returns."
+  },
+  "Gold": {
+    "proxyCodes": [
+      "DFII10",
+      "DGS10",
+      "DGS2",
+      "DTWEXBGS",
+      "CPIAUCSL",
+      "PCEPI",
+      "FEDFUNDS"
+    ],
+    "missingDirect": [
+      "Gold spot and futures prices",
+      "Gold physical supply and demand",
+      "Central-bank gold holdings",
+      "Gold lease rates",
+      "Gold total returns"
+    ],
+    "limitations": "Real yields and dollar indices are indirect macro proxies; no gold price, flow, inventory, or return observations are provided."
+  },
+  "Commodities": {
+    "proxyCodes": [
+      "DCOILWTICO",
+      "DTWEXBGS",
+      "CPIAUCSL",
+      "PCEPI",
+      "UNRATE",
+      "DGS10",
+      "FEDFUNDS"
+    ],
+    "missingDirect": [
+      "Broad commodity index levels",
+      "Crude oil inventories and supply-demand balances",
+      "Natural gas, metals, and agricultural prices",
+      "Commodity futures curves and roll yields",
+      "Commodity total returns"
+    ],
+    "limitations": "Only WTI crude oil is available as a direct commodity price proxy; broad commodity exposure, inventories, futures curves, and total returns are missing."
+  },
+  "REITs": {
+    "proxyCodes": [
+      "DGS10",
+      "DGS2",
+      "DFII10",
+      "FEDFUNDS",
+      "CPIAUCSL",
+      "PCEPI",
+      "UNRATE",
+      "M2SL"
+    ],
+    "missingDirect": [
+      "REIT index levels and total returns",
+      "Property prices and rents",
+      "Occupancy and vacancy rates",
+      "Cap rates and net operating income",
+      "REIT dividends and leverage"
+    ],
+    "limitations": "Interest rates and macro indicators are indirect proxies; no REIT prices, property fundamentals, dividends, or total returns are provided."
+  },
+  "Cash": {
+    "proxyCodes": [
+      "FEDFUNDS",
+      "DGS3MO",
+      "CPIAUCSL",
+      "PCEPI",
+      "M2SL",
+      "UNRATE"
+    ],
+    "missingDirect": [
+      "Money market fund yields and total returns",
+      "Treasury bill auction yields and returns",
+      "Bank deposit rates",
+      "Non-US cash rates",
+      "Liquidity and redemption terms"
+    ],
+    "limitations": "Policy and short-term Treasury rates are proxies only; money market yields, deposit rates, fees, and cash total returns are missing."
+  }
+}

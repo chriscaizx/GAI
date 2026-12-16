@@ -6,6 +6,7 @@ from pydantic import ValidationError
 from .roles import ROOT,system,SCHEMA,ROLES,Book
 from .contracts import View
 from .graph import packet
+from .quality import assess,check_revision
 from .guard import check_evidence,derived,check_macro
 from .feeds import collect, CAT
 from gai.registry import CLASS, EQUITIES
@@ -19,10 +20,26 @@ def spec(cls):
     props=cls.model_json_schema()['properties']
     return {k:v.get('enum',v.get('const',v.get('type'))) for k,v in props.items()} | (
         {'views':[spec(View)]} if cls is Book else {})
+def decode_evidence(out,ids):
+    # One stance per series. No ambiguous double-counted evidence.
+    for view in out.get('views',[]):
+        if not isinstance(view,dict):raise ValueError('Invalid research row')
+        labels=view.pop('signals',None)
+        if not isinstance(labels,dict) or not labels or 'contrary' in view or 'evidence' in view:
+            raise ValueError('Use signals only, a map of observed code to support or counter.')
+        if not set(labels)<=ids or not all(x in ('support','counter') for x in labels.values()):
+            raise ValueError('Use exact permittedEvidence keys mapped to support or counter only.')
+        view['evidence']=[k for k,v in labels.items() if v=='support']
+        view['contrary']=[k for k,v in labels.items() if v=='counter']
+    return out
+
 def validate(stage,out,ids,keys):
     x=SCHEMA[stage].model_validate(out).model_dump()
     for obj in x.get('views',[x]):
         if 'evidence' in obj and not set(obj['evidence'])<=ids:raise ValueError('Unknown evidence ID')
+        contrary=set(obj.get('contrary',[]))
+        if not contrary<=ids or contrary.intersection(obj.get('evidence',[])):
+            raise ValueError('For '+str(obj.get('asset'))[:16]+' use only observed IDs and separate contrary from support. Use [] if no distinct counterevidence.')
         for key,v in obj.items():
             if isinstance(v,str) and key!='asset' and re.search(r'\d+\.?\d*\s*%|guaranteed|risk.free profit|https?://',v,re.I):
                 raise ValueError('Unsupported projection or link')
@@ -73,10 +90,10 @@ class Session:
             if key in self.a:return self.a[key]
             tool=ROOT/(role+'.json')
             allowed=json.loads(tool.read_text())[0]['parameters']['properties']['codes']['items']['enum']
-            out=self.ask(role,dict(task=self.a['plan'][role],available={k:CAT[k][0] for k in allowed},
-                                    instruction='Choose all relevant series, including cross-border transmission.'),tool)
-            codes=out['codes']
-            if not codes or not set(codes)<=set(allowed):raise ValueError('Tool outside approved catalog')
+            from .quality import choose_codes
+            def retry(owner):
+                with self.lock:self.event('Revision required · '+owner+' must use permitted series')
+            codes=choose_codes(self.ask,role,tool,allowed,self.a['plan'][role],CAT,retry)
             with self.lock:
                 self.a[key]=codes
                 self.event(role+' selected '+', '.join(codes))
@@ -118,20 +135,33 @@ class Session:
             payload['format']+=' cycle MUST be exactly one lowercase string: growth, slowdown, balanced.'
         if self.r['repairs'] and stage not in ('committee','risk','report'):
             payload['repair']={k:v for k,v in self.r['repairs'][-1].items() if k in ('problem','evidence','requiredRepair','owner','acceptance')}
-        payload['format']='Replace field types with content. Only keys in requiredFields, no extra keys. Enum arrays mean choose ONE literal. Evidence must always be a list of exact indicator IDs, not a single string. Use 3-350 chars per text field.'
+        payload['format']+=' Replace field types with content. Only keys in requiredFields, no extra keys. Enum arrays mean choose ONE literal. Evidence must always be a list of exact indicator IDs, not a single string. Use 3-350 chars per text field.'
         if stage=='plan':
             payload['format']='Exactly {"focus":"brief mandate","macro":"assign a macro question","assets":"assign an asset question"}. Three strings only, no additional keys.'
         if stage=='strategist':
             payload['format']+=' Output ONLY {"tool":"optimize","intensity":"half","rationale":"brief English reason"}. intensity must be full or half or neutral. Explain in fewer than fifty words. Address any prior finding based on actual mandate rules.'
         if stage=='assets':
-            payload['format']+=' One object per coverage key in views. asset is the exact key. evidence is list of codes. score is an integer. Use 3 to 9 words per string except asset and evidence. Regional views need direct evidence. Treat FX transmission as tentative. DM means Canada, EU euro area, EM emerging ex China.'
+            payload['gaps']={k:v['missingDirect'][:2] for k,v in json.loads((ROOT/'catalog.json').read_text()).items()}
+            payload['permittedEvidence']=sorted(v['id'] for v in facts)
+            fields=payload['requiredFields']['views'][0]
+            del fields['evidence'],fields['contrary']
+            fields['signals']='object mapping each relevant observed ID to support or counter'
+            payload['format']='Return JSON with views and scenarios. One row per exact coverage key. Each text 3-8 words. Each signals is a JSON object with at least one support entry. Add counter entries for opposing indications when observed. Keys only from permittedEvidence. No separate evidence or contrary fields. For missing local data use neutral score 0 and cite relevant indirect macro context for caution, identify gap in limits. Canada=DM, euro area=EU. No unsupported valuations. Apply repair instructions to scores.'
+            payload['exampleSignals']={payload['permittedEvidence'][0]:'support',payload['permittedEvidence'][1]:'counter'}
         if stage=='committee':payload['format']+=' scores is an object mapping every coverage key to the integer proposed in views. If inconsistent request REVISE.'
         if stage in ('committee','risk'):payload['format']+=' owner is always one of macro, assets, strategist even on PASS. Prioritize the actual responsible author. repair string "none" for PASS.'
         if stage in ('committee','risk') and self.r['repairs']:
-            payload['review']='Fresh re-review. Evaluate only current artifacts. The older version was discarded.'
+            payload['review']={'instruction':'Explicitly check the requested correction in current artifacts and explain resolution in reason. REVISE or BLOCKED if unresolved.', 'finding':payload['repair'] if 'repair' in payload else {k:self.r['repairs'][-1][k] for k in ('problem','requiredRepair','evidence')}}
         for attempt in range(2):
             try:
-                x=validate(stage,self.ask(stage,payload),{v['id'] for v in facts},self.keys)
+                response=self.ask(stage,payload)
+                ids={v['id'] for v in facts}
+                if stage=='assets':response=decode_evidence(response,ids)
+                x=validate(stage,response,ids,self.keys)
+                if stage=='assets':
+                    for view in x['views']:
+                        view['quality']=assess(view,a['lookup'],self.r['created'][:10])
+                check_revision(stage,x,self.r['repairs'],digest)
                 if stage=='macro':check_macro(x,a['lookup'])
                 if stage=='committee' and x['status']=='PASS':
                     if x['scores']!={v['asset']:v['score'] for v in a['assets']['views']} or x['cycle']!=a['macro']['cycle']:
@@ -168,6 +198,8 @@ class Session:
         return out
     def repair(self,stage,v,invalidate):
         notice=packet(self.r,stage,v)
+        notice['owner']=invalidate[0]
+        notice['artifactId']=invalidate[0]
         notice['superseded']={k:digest(self.a[k]) for k in invalidate if k in self.a}
         self.r['repairs'].append(notice)
         for k in invalidate:

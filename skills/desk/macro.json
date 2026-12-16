@@ -15,7 +15,10 @@
               "CPIAUCSL",
               "FEDFUNDS",
               "DEXUSUK",
-              "DEXCHUS"
+              "DEXCHUS",
+              "DGS3MO",
+              "PCEPI",
+              "M2SL"
             ]
           }
         }

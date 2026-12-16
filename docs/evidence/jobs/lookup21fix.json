@@ -1,0 +1,11 @@
+{
+  "job": "lookup21fix",
+  "worker": "deepseek",
+  "start": "2026-12-16 07:31:03.108451+00:00",
+  "exit": 0,
+  "model": "deepseek-v4-1-flash-1214-261214",
+  "status": "completed",
+  "tokens": 427,
+  "sha256": "7a4229240883747516a4a0758241cd0b6af4debbf459262c06760edaad80f3a3",
+  "end": "2026-12-16 07:31:06.801585+00:00"
+}

@@ -29,7 +29,8 @@ def strategic(p, mu, cov):
     return s,cap,cons,bounds,float(best@mu)
 
 def confidence(v):
-    # Regional ratings remain provisional without local earnings evidence.
+    if 'quality' in v:return v['quality']['confidence']
+    # Frozen 2.0 reproduction only. Regional ratings remain provisional without local earnings evidence.
     return 'Medium' if len(set(v['evidence']))>=2 and v['asset'] not in EQUITIES else 'Low'
 
 def construct(p,s,a):

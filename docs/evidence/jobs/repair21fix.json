@@ -1,0 +1,11 @@
+{
+  "job": "repair21fix",
+  "worker": "deepseek",
+  "start": "2026-12-16 05:53:00.720299+00:00",
+  "exit": 0,
+  "model": "deepseek-v4-1-flash-1214-261214",
+  "status": "completed",
+  "tokens": 218,
+  "sha256": "c82abbcc76238389d36adf6d25ebf2cb368c15bf117389189eb0c3f3a4112ab6",
+  "end": "2026-12-16 05:53:03.085597+00:00"
+}

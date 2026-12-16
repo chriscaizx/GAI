@@ -94,7 +94,18 @@ def demo_case(country):
         pieces.append(noise-noise.mean(0)+np.log1p(row)/len(group))
     levels=pd.DataFrame(100*np.exp(np.vstack(pieces).cumsum(0)),index=days,columns=IDS)
     local=levels[[country]].mul(np.exp(rng.normal(0,.001,len(days)).cumsum()),axis=0)
-    return make_case(country,levels,local,pd.Timestamp('2026-01-01'),'2025-12-31T23:59:00Z','demo')
+    panel,pulse=make_case(country,levels,local,pd.Timestamp('2026-01-01'),'2025-12-31T23:59:00Z','demo')
+    if country=='US':
+        # Preserve the exact 2.0 serialized synthetic floats across libm builds.
+        import json
+        frozen=json.loads(Path(__file__).with_name('demo_us_v20.json').read_text())
+        if _canonical_hash({k:v for k,v in frozen.items() if k!='hash'})!=frozen['hash']:
+            raise ValueError('Corrupt synthetic fixture')
+        for key in ('returns','rf','domestic'):
+            np.testing.assert_allclose(panel[key],frozen[key],atol=1e-13,rtol=0)
+            panel[key]=frozen[key]
+        panel['hash']=_canonical_hash({k:v for k,v in panel.items() if k!='hash'})
+    return panel,pulse
 
 def derive(book,asof,stamp):
     px=book['funds'][CODES].copy()
