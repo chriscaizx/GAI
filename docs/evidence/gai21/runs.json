@@ -1,0 +1,1197 @@
+[
+  {
+    "status": "VERIFIED",
+    "stage": "report",
+    "created": "2026-12-16T07:45:20.944237+00:00",
+    "snapshot": "ffa8aad87770fc7d59e48e136a195f97b6a08392903b4b03162db495549f6db5",
+    "methodology": "2.1",
+    "completed": [
+      "plan",
+      "lookup",
+      "macro",
+      "assets",
+      "committee",
+      "strategist",
+      "portfolio",
+      "risk",
+      "report"
+    ],
+    "calls": [
+      {
+        "role": "cio",
+        "stage": "plan",
+        "kind": "research",
+        "inputHash": "620115d05bec45be61c1794633e2b3f18640e9305569496ca50e9333dd6aa117",
+        "promptHash": "70bf47c0157e353a403fcca059d34dc5cc57af69c5fcb306564991a0ba2f4591",
+        "time": "2026-12-16T07:45:20.946982+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 496,
+        "sha256": "736d72d03db2976acc077964b6cec03fc393daa18580714d17e3b57627a1d13d"
+      },
+      {
+        "role": "assets",
+        "stage": "assets",
+        "kind": "function",
+        "inputHash": "48047d81a622c55d52094d1f8e06ae666622f93913e94868edbdd788f7fa9a8d",
+        "promptHash": "c041f0898065f907326697cefba448fcab18d36dd29f1e5f61bae84e9bae7e3d",
+        "time": "2026-12-16T07:45:24.018077+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 751,
+        "sha256": "a5ec2e4981b104411e8ef2fcb5fb58bcce2ee4a2834bb272cc9f1bb25fb898f8"
+      },
+      {
+        "role": "macro",
+        "stage": "macro",
+        "kind": "function",
+        "inputHash": "1e01f12f158ccd3bbdb214bf93525e230b19f0126d4fc607e47cb64307275381",
+        "promptHash": "b46207d81303ccc477d9cee29ef8d7bc86719f316cd39455bb3093c946b4ef72",
+        "time": "2026-12-16T07:45:24.019130+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 760,
+        "sha256": "4394aace0cfeded78bb7064dfcfb2aed898dd1c46863002b561830c3c0e1351e"
+      },
+      {
+        "role": "macro",
+        "stage": "macro",
+        "kind": "function",
+        "inputHash": "281687ca66fe50fa26f68ec15a36592d5da532fa63739d0a746e9220b417cd69",
+        "promptHash": "b46207d81303ccc477d9cee29ef8d7bc86719f316cd39455bb3093c946b4ef72",
+        "time": "2026-12-16T07:45:25.944677+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 671,
+        "sha256": "5ebcd672166141ba72c88c33f484f413a146b7ddee30670af5b16f9996c76a9a"
+      },
+      {
+        "role": "macro",
+        "stage": "macro",
+        "kind": "research",
+        "inputHash": "0d820ae8364ed5ec71894d2a2c798d022a169f6f8dfb1cd0647843549fec9423",
+        "promptHash": "35c72c8049c4f424e54c454ed54f45146f74b4a705c64dfa882f531da731d57d",
+        "time": "2026-12-16T07:46:00.211401+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 2068,
+        "sha256": "70ecdad81caa8a1d8dfc3b13dfb911b98174eaee55843fe8ab3cf3ed349ebc06"
+      },
+      {
+        "role": "assets",
+        "stage": "assets",
+        "kind": "research",
+        "inputHash": "bf7d7171a7d8dac848dc2a27461afedf5ec6592287897bd6232681436c96a0d8",
+        "promptHash": "a616b914db4b18956e2a0d7c6e2a26b6f51e63c88d425917e0d9f7193d17e8f4",
+        "time": "2026-12-16T07:46:07.751710+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 3412,
+        "sha256": "2de4af4d8b77efd36698eaff209aec6dd16338b26ef50f3fdff5bf1f6852fa47"
+      },
+      {
+        "role": "cio",
+        "stage": "committee",
+        "kind": "research",
+        "inputHash": "1d7130631a0a8b6c01d0dad2b86709e62b5964eac5e6d9d117cfd0aacf00475d",
+        "promptHash": "fdd0bc13be76fbf09838f3e6a7caa4d159a3ceb344c9110185092d61a8f2f32a",
+        "time": "2026-12-16T07:46:19.090432+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 3886,
+        "sha256": "329c25c5e1c6c5a25a90313cc7203d6b5c602e6055d76f4f40f790c9f688456a"
+      },
+      {
+        "role": "strategist",
+        "stage": "strategist",
+        "kind": "research",
+        "inputHash": "7aee27d1df239b138611cfcba9c215c82e5484aeca4dbcf14b3b741fe8f89cde",
+        "promptHash": "266754329c9e4f1c7535fcef2c8ed09aee5c182da70c0c926fbc7869b73710e8",
+        "time": "2026-12-16T07:46:21.781259+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 4071,
+        "sha256": "0ea43ad035d208cc34595afb06113a3e03532f12ae972bf886820ca08c764150"
+      },
+      {
+        "role": "risk",
+        "stage": "risk",
+        "kind": "research",
+        "inputHash": "045290f173023bde4ade7cb95bb4d196c9b91d99dfd18f3af6637748d1396ae4",
+        "promptHash": "5819b8e04edf7423cb24c30f1388d06b9dea4b817eb5eca68e6f0dcaf648b519",
+        "time": "2026-12-16T07:46:24.254089+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 5111,
+        "sha256": "67856ee2fba164f99555395a780372cd936c68326945a8e4c56a32d8fcf4f108"
+      },
+      {
+        "role": "cio",
+        "stage": "report",
+        "kind": "research",
+        "inputHash": "96774bde837f32c35b18ef5fd3e7a7e21bcee29924a79eaf1d8dc91a09f5d091",
+        "promptHash": "64d78ea7493f6a7656507ead2e53c361fea2c10dde2ab990649631ffbcc6f2fb",
+        "time": "2026-12-16T07:46:27.381539+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 5272,
+        "sha256": "102c0cc192773cfc0171f36fa9788b1a652b387d145410193038ffbdb9203954"
+      }
+    ],
+    "tools": [
+      {
+        "tool": "lookup",
+        "requested": [
+          [
+            "UNRATE",
+            "CPIAUCSL",
+            "FEDFUNDS",
+            "DGS3MO",
+            "PCEPI",
+            "M2SL",
+            "DEXUSUK",
+            "DEXCHUS"
+          ],
+          [
+            "DGS10",
+            "DGS2",
+            "DFII10",
+            "DGS3MO",
+            "DTWEXBGS",
+            "PCEPI",
+            "M2SL"
+          ]
+        ],
+        "returned": [
+          "CPIAUCSL",
+          "DEXCHUS",
+          "DEXUSUK",
+          "DFII10",
+          "DGS10",
+          "DGS2",
+          "DGS3MO",
+          "DTWEXBGS",
+          "FEDFUNDS",
+          "M2SL",
+          "PCEPI",
+          "UNRATE"
+        ],
+        "time": "2026-12-16T07:46:00.204415+00:00"
+      },
+      {
+        "tool": "optimize",
+        "time": "2026-12-16T07:46:24.251926+00:00",
+        "digest": "c30b8c2b49d33837abf2b6ad5881b0a3659e192941b6546ad85193fc88308ccd"
+      }
+    ],
+    "resultHash": "5eb044d65e4a04e5283e116bda5c5cc3fe88e073e465a7c39766b0eb25924df4",
+    "error": null,
+    "run": "1148f0e",
+    "repairs": [],
+    "checks": {
+      "budget": true,
+      "volatility": true,
+      "weights": true,
+      "active": true,
+      "stress": true
+    },
+    "cap": 0.08,
+    "vol": 0.056802137649781474,
+    "scores": {
+      "Equity": 0,
+      "Government": 1,
+      "Credit": 0,
+      "Gold": 1,
+      "Commodities": 0,
+      "REITs": 0,
+      "Cash": 1
+    },
+    "maxTacticalChange": 0.0,
+    "risk": "PASS",
+    "regime": "Disinflationary long-end with firm dollar and steady policy; short-rate and growth signals differ, so regime is contested rather than confirmed."
+  },
+  {
+    "status": "BLOCKED",
+    "stage": "risk",
+    "created": "2026-12-16T07:42:47.719449+00:00",
+    "snapshot": "ffa8aad87770fc7d59e48e136a195f97b6a08392903b4b03162db495549f6db5",
+    "methodology": "2.1",
+    "completed": [
+      "plan",
+      "lookup",
+      "macro",
+      "assets",
+      "committee",
+      "strategist",
+      "portfolio",
+      "risk"
+    ],
+    "calls": [
+      {
+        "role": "cio",
+        "stage": "plan",
+        "kind": "research",
+        "inputHash": "620115d05bec45be61c1794633e2b3f18640e9305569496ca50e9333dd6aa117",
+        "promptHash": "70bf47c0157e353a403fcca059d34dc5cc57af69c5fcb306564991a0ba2f4591",
+        "time": "2026-12-16T07:42:47.721676+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 492,
+        "sha256": "50088b01d299adc28c9eaaa929bc32652c71f503b561bb7f1b83924a38c9aacf"
+      },
+      {
+        "role": "macro",
+        "stage": "macro",
+        "kind": "function",
+        "inputHash": "f53c381af939c09ddaccc685324077316152cd42919eda0d24e5b5e2762d5add",
+        "promptHash": "b46207d81303ccc477d9cee29ef8d7bc86719f316cd39455bb3093c946b4ef72",
+        "time": "2026-12-16T07:42:50.390580+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 732,
+        "sha256": "537ff03033f23485deab23f715539ef868ead3ed91d6cff80636f1cb4819220a"
+      },
+      {
+        "role": "assets",
+        "stage": "assets",
+        "kind": "function",
+        "inputHash": "8deafe940c59ef36c7f385613760e153addec15a7fb10cafe64db7a8b319dcc1",
+        "promptHash": "c041f0898065f907326697cefba448fcab18d36dd29f1e5f61bae84e9bae7e3d",
+        "time": "2026-12-16T07:42:50.391564+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 737,
+        "sha256": "a192f73126396991f217bcc226cfaa8def53e832f22eff02009a8a257a8c0e20"
+      },
+      {
+        "role": "macro",
+        "stage": "macro",
+        "kind": "research",
+        "inputHash": "df554822159b8d119dd49eb7d3c74cdc41bdd51b7a0bbe0906f0cb71fba94316",
+        "promptHash": "35c72c8049c4f424e54c454ed54f45146f74b4a705c64dfa882f531da731d57d",
+        "time": "2026-12-16T07:43:12.667297+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 1575,
+        "sha256": "0762533f8c740b4878a52925ce0188c4c97dbb316c02e70ecdbb4b70db19b738"
+      },
+      {
+        "role": "assets",
+        "stage": "assets",
+        "kind": "research",
+        "inputHash": "d4a5eb1810efad50cfe12e434acc7e37fa5ccda9dfc2c72cfdbac7ea00a79002",
+        "promptHash": "a616b914db4b18956e2a0d7c6e2a26b6f51e63c88d425917e0d9f7193d17e8f4",
+        "time": "2026-12-16T07:43:19.740640+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 2955,
+        "sha256": "080b7307428679bbfd58a7b93bb3ff70bd0341b886a1fe208e0434c5337ae8f5"
+      },
+      {
+        "role": "cio",
+        "stage": "committee",
+        "kind": "research",
+        "inputHash": "56235e36eb6db5590faac35ffb322455c2b19b97bbb215d6e821986ba9140cc7",
+        "promptHash": "fdd0bc13be76fbf09838f3e6a7caa4d159a3ceb344c9110185092d61a8f2f32a",
+        "time": "2026-12-16T07:43:27.997663+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 3517,
+        "sha256": "f508b667dec351605f1c5243dc4410b0fee2f86e31467564b965a9b7f075129d"
+      },
+      {
+        "role": "strategist",
+        "stage": "strategist",
+        "kind": "research",
+        "inputHash": "3bb6ea926a2785761a52162c49c358ada96135283fce4e946cb89bc17f62f2cb",
+        "promptHash": "266754329c9e4f1c7535fcef2c8ed09aee5c182da70c0c926fbc7869b73710e8",
+        "time": "2026-12-16T07:43:30.894835+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 3711,
+        "sha256": "fd826bc984cb02564216e2335b2749e56706ae3ef50687dd03e091c81aada6fb"
+      },
+      {
+        "role": "risk",
+        "stage": "risk",
+        "kind": "research",
+        "inputHash": "67e1aaa65f4d8406d060fd551a2e8e342007848d4ba236e0e091e0c06b376145",
+        "promptHash": "5819b8e04edf7423cb24c30f1388d06b9dea4b817eb5eca68e6f0dcaf648b519",
+        "time": "2026-12-16T07:43:34.176449+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 4116,
+        "sha256": "4f09844b7e71ed50b2b1c7a1b8f3aae1a352ddffe8c262fe10597b1a56ea6536"
+      },
+      {
+        "role": "strategist",
+        "stage": "strategist",
+        "kind": "research",
+        "inputHash": "2e1453b18e344ffc93e130d9cb82c1ff862c7b5260e42f7694435369551246e7",
+        "promptHash": "266754329c9e4f1c7535fcef2c8ed09aee5c182da70c0c926fbc7869b73710e8",
+        "time": "2026-12-16T07:43:37.399375+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 3938,
+        "sha256": "b5970a3b9ef4c231a7ce668d81e37e5c1f31db49ec700f37eaff5fd2319fb9d1"
+      },
+      {
+        "role": "risk",
+        "stage": "risk",
+        "kind": "research",
+        "inputHash": "f54cf557f0ef1f6ec63bf075673e1b352144bff4b5b958110068413e0eeda5fb",
+        "promptHash": "5819b8e04edf7423cb24c30f1388d06b9dea4b817eb5eca68e6f0dcaf648b519",
+        "time": "2026-12-16T07:43:39.829130+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 4351,
+        "sha256": "e879375aedf6754588a0060d758f6298719c7fef81b73e92ec336a6a55957bb5"
+      },
+      {
+        "role": "strategist",
+        "stage": "strategist",
+        "kind": "research",
+        "inputHash": "742e8ac4d6daa61abffc9c7dee26a55aa0123cb75e4f2700d3d3144b8063fece",
+        "promptHash": "266754329c9e4f1c7535fcef2c8ed09aee5c182da70c0c926fbc7869b73710e8",
+        "time": "2026-12-16T07:43:43.752864+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 3890,
+        "sha256": "7b4b375aaf876cc7e89d14014b02cc93461433904bf9dcc417ffd51f0cb5778f"
+      },
+      {
+        "role": "risk",
+        "stage": "risk",
+        "kind": "research",
+        "inputHash": "832fd6381420760c4878f3a0e2e2447d3fd677f8c8fb2c47ccb06da46d5a32c7",
+        "promptHash": "5819b8e04edf7423cb24c30f1388d06b9dea4b817eb5eca68e6f0dcaf648b519",
+        "time": "2026-12-16T07:43:46.853624+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 4277,
+        "sha256": "d3ea8150438bb1f9b9504b21823de3bd7730825b2d2836e361d1b4f93bfc3877"
+      },
+      {
+        "role": "strategist",
+        "stage": "strategist",
+        "kind": "research",
+        "inputHash": "d516d6d450e9a4c92729bb5db217bae127a72b0fb7ce1d61ae8dc96854ebc9f2",
+        "promptHash": "266754329c9e4f1c7535fcef2c8ed09aee5c182da70c0c926fbc7869b73710e8",
+        "time": "2026-12-16T07:43:49.468252+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 3887,
+        "sha256": "015432608503059f5d5a3414674d402bdd9dddaee586b178b97b16acc8801094"
+      },
+      {
+        "role": "risk",
+        "stage": "risk",
+        "kind": "research",
+        "inputHash": "f93da8a3d842c39961f0f144b37c466a1ae4326758f0f18e1ffd98372d35ecbd",
+        "promptHash": "5819b8e04edf7423cb24c30f1388d06b9dea4b817eb5eca68e6f0dcaf648b519",
+        "time": "2026-12-16T07:43:53.508680+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 4272,
+        "sha256": "3fc5c061dcdb34a7692e3ce4b8de893e2363bd147f5634c3c3c11efdeabd0b0c"
+      }
+    ],
+    "tools": [
+      {
+        "tool": "lookup",
+        "requested": [
+          [
+            "FEDFUNDS",
+            "DGS3MO",
+            "PCEPI"
+          ],
+          [
+            "DFII10",
+            "DGS10",
+            "DGS3MO",
+            "DTWEXBGS"
+          ]
+        ],
+        "returned": [
+          "DFII10",
+          "DGS10",
+          "DGS3MO",
+          "DTWEXBGS",
+          "FEDFUNDS",
+          "PCEPI"
+        ],
+        "time": "2026-12-16T07:43:12.661702+00:00"
+      },
+      {
+        "tool": "optimize",
+        "time": "2026-12-16T07:43:34.146835+00:00",
+        "digest": "f3e610149bc8fda022cf021cb8eaeb26f053a3f6a171b30f23efc6a2b01cad5e"
+      },
+      {
+        "tool": "optimize",
+        "time": "2026-12-16T07:43:39.822833+00:00",
+        "digest": "f3e610149bc8fda022cf021cb8eaeb26f053a3f6a171b30f23efc6a2b01cad5e"
+      },
+      {
+        "tool": "optimize",
+        "time": "2026-12-16T07:43:46.846641+00:00",
+        "digest": "f3e610149bc8fda022cf021cb8eaeb26f053a3f6a171b30f23efc6a2b01cad5e"
+      },
+      {
+        "tool": "optimize",
+        "time": "2026-12-16T07:43:53.502992+00:00",
+        "digest": "f3e610149bc8fda022cf021cb8eaeb26f053a3f6a171b30f23efc6a2b01cad5e"
+      }
+    ],
+    "resultHash": null,
+    "error": "Repair cap exceeded at risk",
+    "run": "38a1aa0",
+    "repairs": [
+      {
+        "findingId": "f-0",
+        "round": 1,
+        "owner": "strategist",
+        "artifactId": "strategist",
+        "problem": "Simulation weights breach the eligible universe: UST and GOV are both Government, totaling a concentration above the stated class budget and duplicating one exposure. Gold and Cash scores are low-confidence and depend on unobserved gold price and money-market yield data. Volatility is within the ceiling, but concentration and proxy claims require repair; all weights are simulated, not holdings.",
+        "evidence": [
+          "DFII10",
+          "DGS10",
+          "DGS3MO",
+          "DTWEXBGS",
+          "FEDFUNDS",
+          "PCEPI"
+        ],
+        "requiredRepair": "Consolidate Government exposure to a single eligible identifier and re-size within its budget; route the unobserved gold/cash yield gaps to assets before relying on those scores.",
+        "acceptance": "Cited update and fresh reviewer pass",
+        "reviewStage": "risk",
+        "superseded": {
+          "strategist": "fd826bc984cb02564216e2335b2749e56706ae3ef50687dd03e091c81aada6fb",
+          "portfolio": "f3e610149bc8fda022cf021cb8eaeb26f053a3f6a171b30f23efc6a2b01cad5e",
+          "risk": "4f09844b7e71ed50b2b1c7a1b8f3aae1a352ddffe8c262fe10597b1a56ea6536"
+        }
+      },
+      {
+        "findingId": "f-1",
+        "round": 2,
+        "owner": "strategist",
+        "artifactId": "strategist",
+        "problem": "Unresolved: simulated weights still carry both UST and GOV, totaling 0.617884 for one Government class, which breaches the stated class budget and duplicates one exposure, and both stable and risky proxies are low-confidence on unobserved gold and cash-yield data. Volatility sits within the ceiling; concentration and proxy support need repair. Simulated, not holdings.",
+        "evidence": [
+          "DFII10",
+          "DGS10",
+          "DGS3MO",
+          "DTWEXBGS",
+          "FEDFUNDS",
+          "PCEPI"
+        ],
+        "requiredRepair": "Consolidate Government to one eligible identifier, re-size to its class budget, and route unobserved gold and money-market yield data to assets before relying on those scores.",
+        "acceptance": "Cited update and fresh reviewer pass",
+        "reviewStage": "risk",
+        "superseded": {
+          "strategist": "b5970a3b9ef4c231a7ce668d81e37e5c1f31db49ec700f37eaff5fd2319fb9d1",
+          "portfolio": "f3e610149bc8fda022cf021cb8eaeb26f053a3f6a171b30f23efc6a2b01cad5e",
+          "risk": "e879375aedf6754588a0060d758f6298719c7fef81b73e92ec336a6a55957bb5"
+        }
+      },
+      {
+        "findingId": "f-2",
+        "round": 3,
+        "owner": "strategist",
+        "artifactId": "strategist",
+        "problem": "Unresolved class-budget breach: simulated weights hold both Government identifiers, so one class is oversized and duplicated; volatility sits within the ceiling, so the defect is concentration. Gold and cash scores rest on unobserved price and money-market yield data.",
+        "evidence": [
+          "DFII10",
+          "DGS10",
+          "DGS3MO",
+          "DTWEXBGS",
+          "FEDFUNDS",
+          "PCEPI"
+        ],
+        "requiredRepair": "Consolidate Government into one eligible identifier, resize it to its class budget, and obtain observed gold and money-market yield data for assets before relying on those scores.",
+        "acceptance": "Cited update and fresh reviewer pass",
+        "reviewStage": "risk",
+        "superseded": {
+          "strategist": "7b4b375aaf876cc7e89d14014b02cc93461433904bf9dcc417ffd51f0cb5778f",
+          "portfolio": "f3e610149bc8fda022cf021cb8eaeb26f053a3f6a171b30f23efc6a2b01cad5e",
+          "risk": "d3ea8150438bb1f9b9504b21823de3bd7730825b2d2836e361d1b4f93bfc3877"
+        }
+      }
+    ]
+  },
+  {
+    "status": "BLOCKED",
+    "stage": "risk",
+    "created": "2026-12-16T07:37:37.486873+00:00",
+    "snapshot": "ffa8aad87770fc7d59e48e136a195f97b6a08392903b4b03162db495549f6db5",
+    "methodology": "2.1",
+    "completed": [
+      "plan",
+      "lookup",
+      "macro",
+      "assets",
+      "committee",
+      "strategist",
+      "portfolio",
+      "risk"
+    ],
+    "calls": [
+      {
+        "role": "cio",
+        "stage": "plan",
+        "kind": "research",
+        "inputHash": "620115d05bec45be61c1794633e2b3f18640e9305569496ca50e9333dd6aa117",
+        "promptHash": "70bf47c0157e353a403fcca059d34dc5cc57af69c5fcb306564991a0ba2f4591",
+        "time": "2026-12-16T07:37:37.488510+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 519,
+        "sha256": "a67823db7d3234bc3f5045b91619596e4d5b630c7b8bbebd79e32ab2be28c05d"
+      },
+      {
+        "role": "assets",
+        "stage": "assets",
+        "kind": "function",
+        "inputHash": "e1587eb4cdc91baa550243f1edd2b011a62e24f1639219c6e62ccb5f7b1639e2",
+        "promptHash": "c041f0898065f907326697cefba448fcab18d36dd29f1e5f61bae84e9bae7e3d",
+        "time": "2026-12-16T07:37:40.152389+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 769,
+        "sha256": "ddb81316a97ead5110c84d8622499ca7f9732f92bb6e2b528ded4c0dfde178b8"
+      },
+      {
+        "role": "macro",
+        "stage": "macro",
+        "kind": "function",
+        "inputHash": "ebc79d0b78406025d77772f83fa290c3bcccab2abfbb926619ca78978374a834",
+        "promptHash": "b46207d81303ccc477d9cee29ef8d7bc86719f316cd39455bb3093c946b4ef72",
+        "time": "2026-12-16T07:37:40.153096+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 752,
+        "sha256": "1ff1165a515e58ffe67ae67bb494eb963a4e62c8bc9cd1cd1aa32622d5ba82b7"
+      },
+      {
+        "role": "macro",
+        "stage": "macro",
+        "kind": "research",
+        "inputHash": "f0bb9523500422068c851525c27b1961e0ad873d3376eaab5b59fc1a0c234f8e",
+        "promptHash": "35c72c8049c4f424e54c454ed54f45146f74b4a705c64dfa882f531da731d57d",
+        "time": "2026-12-16T07:38:12.995825+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 2117,
+        "sha256": "f10ce3f7c7a93943a47c7dcfd18c4678105f8bc5777a77fc24605e85ef153d10"
+      },
+      {
+        "role": "assets",
+        "stage": "assets",
+        "kind": "research",
+        "inputHash": "867a8e44bb0ef3330127b52eab906de77ff7ee67e13780f1a2064463d0e9d45f",
+        "promptHash": "a616b914db4b18956e2a0d7c6e2a26b6f51e63c88d425917e0d9f7193d17e8f4",
+        "time": "2026-12-16T07:38:19.860554+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 3620,
+        "sha256": "ade7d84e7ade07cdc85e0fbc02d78480a7d5a50ec297c1c2af911a41e96ea03e"
+      },
+      {
+        "role": "cio",
+        "stage": "committee",
+        "kind": "research",
+        "inputHash": "4a9fe4dfa54d03ee3e2c325ae106be753635dccc867fee04ed27a269e0a335b2",
+        "promptHash": "fdd0bc13be76fbf09838f3e6a7caa4d159a3ceb344c9110185092d61a8f2f32a",
+        "time": "2026-12-16T07:38:28.874092+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 4252,
+        "sha256": "de09a3c205bc1315c4b89c2f58ef7811c13d6563ece8fbd0a4e3d580c9766681"
+      },
+      {
+        "role": "strategist",
+        "stage": "strategist",
+        "kind": "research",
+        "inputHash": "350b196c9d2a76ef65956e9536d71028019e7aca9723b338a0f1c3ac51fc9b79",
+        "promptHash": "266754329c9e4f1c7535fcef2c8ed09aee5c182da70c0c926fbc7869b73710e8",
+        "time": "2026-12-16T07:38:31.839442+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 4220,
+        "sha256": "60c23c49550ac5c61f5d14615ec8023e7608b593b5be0be499e81ccdb0e1e216"
+      },
+      {
+        "role": "risk",
+        "stage": "risk",
+        "kind": "research",
+        "inputHash": "0ca42e2ff76806d223a5fee43d771b8c0cd166e192ebf2157f6a7acb5d25450b",
+        "promptHash": "5819b8e04edf7423cb24c30f1388d06b9dea4b817eb5eca68e6f0dcaf648b519",
+        "time": "2026-12-16T07:38:34.176697+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 4629,
+        "sha256": "8a5d6c1af67c4809a905af183e5ccc4bd86fe72eef0c287ef3938b20da55999d"
+      },
+      {
+        "role": "strategist",
+        "stage": "strategist",
+        "kind": "research",
+        "inputHash": "00f9a548cdeab385b40016a21b9055e9cb9a1b68a14bdc16e819f226caec6ea7",
+        "promptHash": "266754329c9e4f1c7535fcef2c8ed09aee5c182da70c0c926fbc7869b73710e8",
+        "time": "2026-12-16T07:38:37.009134+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 4389,
+        "sha256": "ec90b19fba564aaa7e4618b0fd25e5f6172bf2c541e8994f8f35cd353ce1ebf1"
+      },
+      {
+        "role": "risk",
+        "stage": "risk",
+        "kind": "research",
+        "inputHash": "7e125461426ed5dfde23230ac8f07b61ad757a49766797d815d26642535f6410",
+        "promptHash": "5819b8e04edf7423cb24c30f1388d06b9dea4b817eb5eca68e6f0dcaf648b519",
+        "time": "2026-12-16T07:38:39.126037+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 4853,
+        "sha256": "a497d4a74e7839c701f097f7b08ae472a751f968f28b8636d7459bcec78ea33a"
+      },
+      {
+        "role": "strategist",
+        "stage": "strategist",
+        "kind": "research",
+        "inputHash": "6d279cc56b0457ccdda8467ee937d59042ec3a0ab90ad0fef1569fbe9818b8c1",
+        "promptHash": "266754329c9e4f1c7535fcef2c8ed09aee5c182da70c0c926fbc7869b73710e8",
+        "time": "2026-12-16T07:38:42.225910+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 4465,
+        "sha256": "74caf16c45fcfb815c0d1a87ebe9ca83304673739678fb28ae61bd4914f29b83"
+      },
+      {
+        "role": "risk",
+        "stage": "risk",
+        "kind": "research",
+        "inputHash": "564a9cce82779bb93b7e8cc55b58040e65732b49a7364e6351e651e5f0eacea4",
+        "promptHash": "5819b8e04edf7423cb24c30f1388d06b9dea4b817eb5eca68e6f0dcaf648b519",
+        "time": "2026-12-16T07:38:44.351104+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 4922,
+        "sha256": "91e25043431d121d278b76a0504923310f6da2b6b9169fffb82d61563b4c7d13"
+      },
+      {
+        "role": "strategist",
+        "stage": "strategist",
+        "kind": "research",
+        "inputHash": "68b14cafd89e8fea27f01198aef1e900db37429f139f1a2b420178f97ad97877",
+        "promptHash": "266754329c9e4f1c7535fcef2c8ed09aee5c182da70c0c926fbc7869b73710e8",
+        "time": "2026-12-16T07:38:48.559428+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 4478,
+        "sha256": "eaffca186106a29eae50722ae9ea927f550d97347d91623235a252afad749ac4"
+      },
+      {
+        "role": "risk",
+        "stage": "risk",
+        "kind": "research",
+        "inputHash": "2c45b358a5362e7cbd91a7e1b18234367e6c2030d20bd90537d790f209ed217b",
+        "promptHash": "5819b8e04edf7423cb24c30f1388d06b9dea4b817eb5eca68e6f0dcaf648b519",
+        "time": "2026-12-16T07:38:50.900502+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 4972,
+        "sha256": "3a7ac0fea88d83f1ed549963f068175a81c20c1ee1e6578f8c1fcc173cfb9b7a"
+      }
+    ],
+    "tools": [
+      {
+        "tool": "lookup",
+        "requested": [
+          [
+            "FEDFUNDS",
+            "DGS3MO",
+            "CPIAUCSL",
+            "PCEPI",
+            "UNRATE",
+            "M2SL"
+          ],
+          [
+            "DGS10",
+            "DGS2",
+            "DFII10",
+            "DGS3MO",
+            "DTWEXBGS",
+            "DCOILWTICO",
+            "PCEPI",
+            "M2SL"
+          ]
+        ],
+        "returned": [
+          "CPIAUCSL",
+          "DCOILWTICO",
+          "DFII10",
+          "DGS10",
+          "DGS2",
+          "DGS3MO",
+          "DTWEXBGS",
+          "FEDFUNDS",
+          "M2SL",
+          "PCEPI",
+          "UNRATE"
+        ],
+        "time": "2026-12-16T07:38:12.990199+00:00"
+      },
+      {
+        "tool": "optimize",
+        "time": "2026-12-16T07:38:34.174502+00:00",
+        "digest": "3e75c644db5cf73df2e5defcd63d184680d31afee44381d4a7d83878dd115589"
+      },
+      {
+        "tool": "optimize",
+        "time": "2026-12-16T07:38:39.120146+00:00",
+        "digest": "3e75c644db5cf73df2e5defcd63d184680d31afee44381d4a7d83878dd115589"
+      },
+      {
+        "tool": "optimize",
+        "time": "2026-12-16T07:38:44.345413+00:00",
+        "digest": "3e75c644db5cf73df2e5defcd63d184680d31afee44381d4a7d83878dd115589"
+      },
+      {
+        "tool": "optimize",
+        "time": "2026-12-16T07:38:50.894217+00:00",
+        "digest": "3e75c644db5cf73df2e5defcd63d184680d31afee44381d4a7d83878dd115589"
+      }
+    ],
+    "resultHash": null,
+    "error": "Repair cap exceeded at risk",
+    "run": "759b373",
+    "repairs": [
+      {
+        "findingId": "f-0",
+        "round": 1,
+        "owner": "strategist",
+        "artifactId": "strategist",
+        "problem": "Conservative mandate limits strategic classes to Government, Gold, and Cash. Committee assigns scores only to Equity, Credit, Commodities, and REITs, which are out of mandate. The simulation allocation also includes GOV outside those classes. Risk cannot validate unsupported, out-of-mandate scoring; source coverage is also incomplete.",
+        "evidence": [
+          "DFII10",
+          "DGS10",
+          "DGS3MO",
+          "DTWEXBGS",
+          "UNRATE",
+          "FEDFUNDS"
+        ],
+        "requiredRepair": "Reissue scores for Government, Gold, and Cash only, with cited evidence, downside and FX caveats, and no out-of-mandate classes. Reconcile the simulation GOV allocation to the permitted set before any risk clearance.",
+        "acceptance": "Cited update and fresh reviewer pass",
+        "reviewStage": "risk",
+        "superseded": {
+          "strategist": "60c23c49550ac5c61f5d14615ec8023e7608b593b5be0be499e81ccdb0e1e216",
+          "portfolio": "3e75c644db5cf73df2e5defcd63d184680d31afee44381d4a7d83878dd115589",
+          "risk": "8a5d6c1af67c4809a905af183e5ccc4bd86fe72eef0c287ef3938b20da55999d"
+        }
+      },
+      {
+        "findingId": "f-1",
+        "round": 2,
+        "owner": "strategist",
+        "artifactId": "strategist",
+        "problem": "Committee scores and simulation do not match the Conservative mandate classes (Government, Gold, Cash). No unsupported scores may be validated, and the GOV simulation line is unreconciled. I veto clearance on that basis; this is a mandatory repair, not a caveat. If any holding or candidate weight data is private, only policy and direction are assessed here, not proprietary figures.",
+        "evidence": [
+          "CPIAUCSL",
+          "DCOILWTICO",
+          "DFII10",
+          "DGS10",
+          "DGS2",
+          "DGS3MO",
+          "DTWEXBGS",
+          "FEDFUNDS",
+          "M2SL",
+          "PCEPI",
+          "UNRATE"
+        ],
+        "requiredRepair": "Reissue committee scores for Government, Gold, and Cash only with cited evidence and FX/downside caveats. Remove or annotate out-of-mandate classes. Reconcile the simulation GOV weight to the permitted set, then resubmit for risk clearance.",
+        "acceptance": "Cited update and fresh reviewer pass",
+        "reviewStage": "risk",
+        "superseded": {
+          "strategist": "ec90b19fba564aaa7e4618b0fd25e5f6172bf2c541e8994f8f35cd353ce1ebf1",
+          "portfolio": "3e75c644db5cf73df2e5defcd63d184680d31afee44381d4a7d83878dd115589",
+          "risk": "a497d4a74e7839c701f097f7b08ae472a751f968f28b8636d7459bcec78ea33a"
+        }
+      },
+      {
+        "findingId": "f-2",
+        "round": 3,
+        "owner": "strategist",
+        "artifactId": "strategist",
+        "problem": "Mandatory finding unresolved: committee scores include out-of-mandate classes, and the simulation's GOV line is unreconciled against the permitted Government, Gold, and Cash set. Judgment: Government and Gold scores rest on weak-confidence proxies with dollar and bill-yield dissent; out-of-mandate views are unsupported for a Conservative mandate. Not a caveat only.",
+        "evidence": [
+          "CPIAUCSL",
+          "DCOILWTICO",
+          "DFII10",
+          "DGS10",
+          "DGS2",
+          "DGS3MO",
+          "DTWEXBGS",
+          "FEDFUNDS",
+          "M2SL",
+          "PCEPI",
+          "UNRATE"
+        ],
+        "requiredRepair": "Reissue committee scores for Government, Gold, and Cash only with cited evidence and FX/downside caveats; remove out-of-mandate classes; reconcile the simulation GOV weight to the permitted set; resubmit for risk clearance.",
+        "acceptance": "Cited update and fresh reviewer pass",
+        "reviewStage": "risk",
+        "superseded": {
+          "strategist": "74caf16c45fcfb815c0d1a87ebe9ca83304673739678fb28ae61bd4914f29b83",
+          "portfolio": "3e75c644db5cf73df2e5defcd63d184680d31afee44381d4a7d83878dd115589",
+          "risk": "91e25043431d121d278b76a0504923310f6da2b6b9169fffb82d61563b4c7d13"
+        }
+      }
+    ]
+  },
+  {
+    "status": "BLOCKED",
+    "stage": "lookup",
+    "created": "2026-12-16T05:55:29.659671+00:00",
+    "snapshot": "ffa8aad87770fc7d59e48e136a195f97b6a08392903b4b03162db495549f6db5",
+    "methodology": "2.1",
+    "completed": [
+      "plan"
+    ],
+    "calls": [
+      {
+        "role": "cio",
+        "stage": "plan",
+        "kind": "research",
+        "inputHash": "8fb1e7d93ea557f91afc4ef02486955ffc04c75e687dcc2670bc214f0ede7374",
+        "promptHash": "70bf47c0157e353a403fcca059d34dc5cc57af69c5fcb306564991a0ba2f4591",
+        "time": "2026-12-16T05:55:29.662182+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 501,
+        "sha256": "03e997875bbdccf0e11c009334760999ac31a43ee1766496a8bf8b32ac27be72"
+      },
+      {
+        "role": "macro",
+        "stage": "macro",
+        "kind": "function",
+        "inputHash": "4d8a3345a6151b18d3b9aea87391b8f3d8445b5f980baf930d5302ca8da1b928",
+        "promptHash": "b46207d81303ccc477d9cee29ef8d7bc86719f316cd39455bb3093c946b4ef72",
+        "time": "2026-12-16T05:55:32.219527+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 692,
+        "sha256": "2e4fc71d88bc25c4761336c608872b1eac4607ba6e75da0b9c4371cc054afcb3"
+      },
+      {
+        "role": "assets",
+        "stage": "assets",
+        "kind": "function",
+        "inputHash": "e139dbec1c14e45a4fbe20b33c958d93643f3db6cc2651b29b5ae3ad9aaa2459",
+        "promptHash": "c041f0898065f907326697cefba448fcab18d36dd29f1e5f61bae84e9bae7e3d",
+        "time": "2026-12-16T05:55:32.220103+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 667,
+        "sha256": "419c603abec3061ff5838b7d8423734f9643f6729b50ffa183fa252fe41fdc26"
+      }
+    ],
+    "tools": [],
+    "resultHash": null,
+    "error": "Tool outside approved catalog",
+    "run": "d447886",
+    "repairs": []
+  },
+  {
+    "status": "PAUSED",
+    "stage": "assets",
+    "created": "2026-12-16T07:31:43.235386+00:00",
+    "snapshot": "ffa8aad87770fc7d59e48e136a195f97b6a08392903b4b03162db495549f6db5",
+    "methodology": "2.1",
+    "completed": [
+      "plan",
+      "lookup",
+      "macro"
+    ],
+    "calls": [
+      {
+        "role": "cio",
+        "stage": "plan",
+        "kind": "research",
+        "inputHash": "8fb1e7d93ea557f91afc4ef02486955ffc04c75e687dcc2670bc214f0ede7374",
+        "promptHash": "70bf47c0157e353a403fcca059d34dc5cc57af69c5fcb306564991a0ba2f4591",
+        "time": "2026-12-16T07:31:43.237829+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 516,
+        "sha256": "db5e91ad8a84f5a410ccafdf6133e2e7d1a98d84c94e2264bd8a6c53239484e9"
+      },
+      {
+        "role": "macro",
+        "stage": "macro",
+        "kind": "function",
+        "inputHash": "beff47750cc1fbc0653a1dbe107070506532d40e1a5d35d72442f7505f3f5f5b",
+        "promptHash": "b46207d81303ccc477d9cee29ef8d7bc86719f316cd39455bb3093c946b4ef72",
+        "time": "2026-12-16T07:31:46.127314+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 756,
+        "sha256": "18ec96ade5345813d9b9618e825fb87b2e9341be4f7a9d958866e9e7c22821b4"
+      },
+      {
+        "role": "assets",
+        "stage": "assets",
+        "kind": "function",
+        "inputHash": "369da68f691e3116b2dcb4808ae22ed64b8fec1d51ddcb4c14b0d81ce4374fa9",
+        "promptHash": "c041f0898065f907326697cefba448fcab18d36dd29f1e5f61bae84e9bae7e3d",
+        "time": "2026-12-16T07:31:46.128139+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 758,
+        "sha256": "823d8f75cf564fa96bc7dd78bb7dd709d6b26cc4f81be71f245be0fe49a0bed6"
+      },
+      {
+        "role": "macro",
+        "stage": "macro",
+        "kind": "research",
+        "inputHash": "521236248b92fb8eb44b4d6060be22ddc77ec4cae84b46f3ee13e114cd687b00",
+        "promptHash": "35c72c8049c4f424e54c454ed54f45146f74b4a705c64dfa882f531da731d57d",
+        "time": "2026-12-16T07:32:20.253487+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 2466,
+        "sha256": "9404058c832399971a3c6255272e7f6f697d8ba7ba8f9cba942d8473e5aa83ab"
+      },
+      {
+        "role": "assets",
+        "stage": "assets",
+        "kind": "research",
+        "inputHash": "967a4877b9401bf3b1fe16bd81525c64d9ad71a4b5936610dfded4766e9d5d41",
+        "promptHash": "a616b914db4b18956e2a0d7c6e2a26b6f51e63c88d425917e0d9f7193d17e8f4",
+        "time": "2026-12-16T07:32:29.636358+00:00",
+        "status": "failed"
+      },
+      {
+        "role": "assets",
+        "stage": "assets",
+        "kind": "research",
+        "inputHash": "7cdf86c69839f3eca9a3d7fea7479f49ef97a1a1ba4784a882539c7ab6e45e25",
+        "promptHash": "a616b914db4b18956e2a0d7c6e2a26b6f51e63c88d425917e0d9f7193d17e8f4",
+        "time": "2026-12-16T07:32:45.662076+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 5153,
+        "sha256": "993589bd9c237c585a77a5d41a203527481381f5f46ec07b9a845150efd87885"
+      },
+      {
+        "role": "assets",
+        "stage": "assets",
+        "kind": "research",
+        "inputHash": "63de1839366cab8220a5bb84decc94d116ed34358449bb0f92d43180bdd6400e",
+        "promptHash": "a616b914db4b18956e2a0d7c6e2a26b6f51e63c88d425917e0d9f7193d17e8f4",
+        "time": "2026-12-16T07:34:04.455639+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 4933,
+        "sha256": "60e165d80511e1c21dd6ac5d0468f6d7c8a9cb56355f223619b604fdbb2b5010"
+      },
+      {
+        "role": "cio",
+        "stage": "committee",
+        "kind": "research",
+        "inputHash": "53c40f3f070c96bd0c651e3714946c92c3c856fc912eef2ca99f164d7ebc6d84",
+        "promptHash": "fdd0bc13be76fbf09838f3e6a7caa4d159a3ceb344c9110185092d61a8f2f32a",
+        "time": "2026-12-16T07:34:20.616001+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 6067,
+        "sha256": "c31cb29ec015365d0d4705d1ed28f63abbc4b5d19df3cf39e38be03102c671cb"
+      },
+      {
+        "role": "strategist",
+        "stage": "strategist",
+        "kind": "research",
+        "inputHash": "c9b70112331fe503f9b526f33f09174e1b549cc388b05a8e333870c2c103b361",
+        "promptHash": "266754329c9e4f1c7535fcef2c8ed09aee5c182da70c0c926fbc7869b73710e8",
+        "time": "2026-12-16T07:34:23.672455+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 6069,
+        "sha256": "3b2c1cdc968c104970d30e18612a75b4fcc387418c76d3634041a0db36c6d2b3"
+      },
+      {
+        "role": "strategist",
+        "stage": "strategist",
+        "kind": "research",
+        "inputHash": "c02b1ab9dcb54ae53cf778ca406c5473fd77be0c5818ed2ef4aaece75917a65c",
+        "promptHash": "266754329c9e4f1c7535fcef2c8ed09aee5c182da70c0c926fbc7869b73710e8",
+        "time": "2026-12-16T07:34:26.201344+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 6054,
+        "sha256": "0f9ab2f762847614b31c5720508701f649d11a27cc5955f1d852f77cb744d3cd"
+      },
+      {
+        "role": "risk",
+        "stage": "risk",
+        "kind": "research",
+        "inputHash": "e8aca5fbff6d471ae75feb4cf1eb5cab4413005dc18b082ae91591e302e78d67",
+        "promptHash": "5819b8e04edf7423cb24c30f1388d06b9dea4b817eb5eca68e6f0dcaf648b519",
+        "time": "2026-12-16T07:34:29.014046+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 6447,
+        "sha256": "fec31a70456a966162e25639df3288effc292b2b32c55d91de7bb1b2df909515"
+      },
+      {
+        "role": "assets",
+        "stage": "assets",
+        "kind": "research",
+        "inputHash": "2d95e2af043e7f5f1de034fc17763b7c9281dda6ecd6e96712eca4ac6d352253",
+        "promptHash": "a616b914db4b18956e2a0d7c6e2a26b6f51e63c88d425917e0d9f7193d17e8f4",
+        "time": "2026-12-16T07:34:32.248903+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 5487,
+        "sha256": "99354995caa1c1d1a2d6f0d1ba15327c18ed438e4ba99c8e42b4a2f37cded1a6"
+      },
+      {
+        "role": "assets",
+        "stage": "assets",
+        "kind": "research",
+        "inputHash": "194d45143f4680d52578c9a9bb4a0eaa3e4ad3c61171d02a37e5888a551f79df",
+        "promptHash": "a616b914db4b18956e2a0d7c6e2a26b6f51e63c88d425917e0d9f7193d17e8f4",
+        "time": "2026-12-16T07:34:50.094521+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 5165,
+        "sha256": "11f050cfa39884380060598111c42f45bc5e7aeef8656f3aca19fa09493b1e01"
+      },
+      {
+        "role": "assets",
+        "stage": "assets",
+        "kind": "research",
+        "inputHash": "9d358d2138ea1606d458bb23206e36842a11fe3ab4ee34ad0d8db72ea74c6c22",
+        "promptHash": "a616b914db4b18956e2a0d7c6e2a26b6f51e63c88d425917e0d9f7193d17e8f4",
+        "time": "2026-12-16T07:35:32.337343+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 5200,
+        "sha256": "ae281d72a5feccd044023e47adf775929a8613eb901894b85074b4bfa2245b4e"
+      },
+      {
+        "role": "assets",
+        "stage": "assets",
+        "kind": "research",
+        "inputHash": "1bc79a4b150ce979e84805532eb39a115c8d2326d3d932e1a1349d87311d0eff",
+        "promptHash": "a616b914db4b18956e2a0d7c6e2a26b6f51e63c88d425917e0d9f7193d17e8f4",
+        "time": "2026-12-16T07:35:47.309918+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 5480,
+        "sha256": "3a58bdb4e647c624baf8461719832e3c132562ce43b24a7fbad9fdd779c36f51"
+      },
+      {
+        "role": "assets",
+        "stage": "assets",
+        "kind": "research",
+        "inputHash": "a1d713581672b64ea2a9c4511c43ffdfe36222534280f2da89ed5b6440ad76c2",
+        "promptHash": "a616b914db4b18956e2a0d7c6e2a26b6f51e63c88d425917e0d9f7193d17e8f4",
+        "time": "2026-12-16T07:36:45.669924+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 5008,
+        "sha256": "c18e212ea75c0a0a5155f13878b95fa009bd04ab168767dd925d401d1f8bcca5"
+      },
+      {
+        "role": "assets",
+        "stage": "assets",
+        "kind": "research",
+        "inputHash": "9f91b4ba067281dd166efcd460090eae8e90b639e60c4afc72ab5599a36037bb",
+        "promptHash": "a616b914db4b18956e2a0d7c6e2a26b6f51e63c88d425917e0d9f7193d17e8f4",
+        "time": "2026-12-16T07:36:59.363294+00:00",
+        "status": "received",
+        "model": "deepseek-v4-1-flash-1214-261214",
+        "tokens": 5042,
+        "sha256": "9e41256ed49a79edd7a789b38daca739c0a6b78747979eb1a6f54f450db90358"
+      }
+    ],
+    "tools": [
+      {
+        "tool": "lookup",
+        "requested": [
+          [
+            "UNRATE",
+            "CPIAUCSL",
+            "PCEPI",
+            "FEDFUNDS",
+            "DGS3MO",
+            "M2SL",
+            "DEXUSUK",
+            "DEXCHUS"
+          ],
+          [
+            "DGS10",
+            "DGS2",
+            "DGS3MO",
+            "DFII10",
+            "PCEPI",
+            "M2SL",
+            "DCOILWTICO",
+            "DTWEXBGS"
+          ]
+        ],
+        "returned": [
+          "CPIAUCSL",
+          "DCOILWTICO",
+          "DEXCHUS",
+          "DEXUSUK",
+          "DFII10",
+          "DGS10",
+          "DGS2",
+          "DGS3MO",
+          "DTWEXBGS",
+          "FEDFUNDS",
+          "M2SL",
+          "PCEPI",
+          "UNRATE"
+        ],
+        "time": "2026-12-16T07:32:20.247970+00:00"
+      },
+      {
+        "tool": "optimize",
+        "time": "2026-12-16T07:34:29.011686+00:00",
+        "digest": "b8887d2a3daf57449b48c80ab3764d2871b56edbcac9e1919cc0650a755f2fdf"
+      }
+    ],
+    "resultHash": null,
+    "error": "Handoff assets · [(('views', 8, 'evidence'), 'too_short'), (('views', 9, 'evidence'), 'too_short'), (('views', 10, 'evidence'), 'too_short')",
+    "run": "e8e9e66",
+    "repairs": [
+      {
+        "findingId": "f-0",
+        "round": 1,
+        "owner": "assets",
+        "artifactId": "assets",
+        "problem": "Conservative five-year mandate is not supported by several directional scores: Equity, Credit and REITs are scored negative using rates evidence only, with earnings, spreads and property fundamentals unobserved. Unobserved cross-border views lean neutral but the key asset views lack direct support and an independent limit review is not evidenced.",
+        "evidence": [
+          "DGS10",
+          "DFII10",
+          "DTWEXBGS",
+          "DTWEXBGS",
+          "DGS3MO",
+          "FEDFUNDS"
+        ],
+        "requiredRepair": "Re-attach each non-US view to direct regional evidence or label it explicitly unobserved with neutral stance; obtain credit-spread, earnings and property data before negative asset scores; record independent concentration, FX and downside review; do not alter holdings.",
+        "acceptance": "Cited update and fresh reviewer pass",
+        "reviewStage": "risk",
+        "superseded": {
+          "assets": "262a496faece62f9fb285d498007952116d1386a3667442e5edbd7ad1edd5790",
+          "committee": "c31cb29ec015365d0d4705d1ed28f63abbc4b5d19df3cf39e38be03102c671cb",
+          "strategist": "0f9ab2f762847614b31c5720508701f649d11a27cc5955f1d852f77cb744d3cd",
+          "portfolio": "b8887d2a3daf57449b48c80ab3764d2871b56edbcac9e1919cc0650a755f2fdf",
+          "risk": "fec31a70456a966162e25639df3288effc292b2b32c55d91de7bb1b2df909515"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,232 @@
+[
+  {
+    "id": "fx-usd-eur",
+    "source": "ECB statistics · eurofxref",
+    "observation": "2026-12-15",
+    "retrieved": "2026-12-16T07:45:03Z",
+    "lastSuccessfulUpdate": "2026-12-16T07:45:03Z",
+    "basis": "foreign units per euro",
+    "status": "Latest Available",
+    "availability": "Available"
+  },
+  {
+    "id": "fx-gbp-eur",
+    "source": "ECB statistics · eurofxref",
+    "observation": "2026-12-15",
+    "retrieved": "2026-12-16T07:45:03Z",
+    "lastSuccessfulUpdate": "2026-12-16T07:45:03Z",
+    "basis": "foreign units per euro",
+    "status": "Latest Available",
+    "availability": "Available"
+  },
+  {
+    "id": "fx-cny-eur",
+    "source": "ECB statistics · eurofxref",
+    "observation": "2026-12-15",
+    "retrieved": "2026-12-16T07:45:03Z",
+    "lastSuccessfulUpdate": "2026-12-16T07:45:03Z",
+    "basis": "foreign units per euro",
+    "status": "Latest Available",
+    "availability": "Available"
+  },
+  {
+    "id": "fx-jpy-eur",
+    "source": "ECB statistics · eurofxref",
+    "observation": "2026-12-15",
+    "retrieved": "2026-12-16T07:45:03Z",
+    "lastSuccessfulUpdate": "2026-12-16T07:45:03Z",
+    "basis": "foreign units per euro",
+    "status": "Latest Available",
+    "availability": "Available"
+  },
+  {
+    "id": "fx-chf-eur",
+    "source": "ECB statistics · eurofxref",
+    "observation": "2026-12-15",
+    "retrieved": "2026-12-16T07:45:03Z",
+    "lastSuccessfulUpdate": "2026-12-16T07:45:03Z",
+    "basis": "foreign units per euro",
+    "status": "Latest Available",
+    "availability": "Available"
+  },
+  {
+    "id": "ust-3-mo",
+    "source": "U.S. Treasury",
+    "observation": "2026-12-15",
+    "retrieved": "2026-12-16T07:45:03Z",
+    "lastSuccessfulUpdate": "2026-12-16T07:45:03Z",
+    "basis": "Yield",
+    "status": "Latest Available",
+    "availability": "Available"
+  },
+  {
+    "id": "ust-2-yr",
+    "source": "U.S. Treasury",
+    "observation": "2026-12-15",
+    "retrieved": "2026-12-16T07:45:03Z",
+    "lastSuccessfulUpdate": "2026-12-16T07:45:03Z",
+    "basis": "Yield",
+    "status": "Latest Available",
+    "availability": "Available"
+  },
+  {
+    "id": "ust-10-yr",
+    "source": "U.S. Treasury",
+    "observation": "2026-12-15",
+    "retrieved": "2026-12-16T07:45:03Z",
+    "lastSuccessfulUpdate": "2026-12-16T07:45:03Z",
+    "basis": "Yield",
+    "status": "Latest Available",
+    "availability": "Available"
+  },
+  {
+    "id": "ust-30-yr",
+    "source": "U.S. Treasury",
+    "observation": "2026-12-15",
+    "retrieved": "2026-12-16T07:45:03Z",
+    "lastSuccessfulUpdate": "2026-12-16T07:45:03Z",
+    "basis": "Yield",
+    "status": "Latest Available",
+    "availability": "Available"
+  },
+  {
+    "id": "US",
+    "source": "No public feed",
+    "observation": null,
+    "retrieved": null,
+    "lastSuccessfulUpdate": null,
+    "basis": "Unavailable",
+    "status": "Unavailable",
+    "availability": "Unavailable"
+  },
+  {
+    "id": "CN",
+    "source": "No public feed",
+    "observation": null,
+    "retrieved": null,
+    "lastSuccessfulUpdate": null,
+    "basis": "Unavailable",
+    "status": "Unavailable",
+    "availability": "Unavailable"
+  },
+  {
+    "id": "GB",
+    "source": "No public feed",
+    "observation": null,
+    "retrieved": null,
+    "lastSuccessfulUpdate": null,
+    "basis": "Unavailable",
+    "status": "Unavailable",
+    "availability": "Unavailable"
+  },
+  {
+    "id": "EU",
+    "source": "No public feed",
+    "observation": null,
+    "retrieved": null,
+    "lastSuccessfulUpdate": null,
+    "basis": "Unavailable",
+    "status": "Unavailable",
+    "availability": "Unavailable"
+  },
+  {
+    "id": "JP",
+    "source": "No public feed",
+    "observation": null,
+    "retrieved": null,
+    "lastSuccessfulUpdate": null,
+    "basis": "Unavailable",
+    "status": "Unavailable",
+    "availability": "Unavailable"
+  },
+  {
+    "id": "DM",
+    "source": "No public feed",
+    "observation": null,
+    "retrieved": null,
+    "lastSuccessfulUpdate": null,
+    "basis": "Unavailable",
+    "status": "Unavailable",
+    "availability": "Unavailable"
+  },
+  {
+    "id": "EM",
+    "source": "No public feed",
+    "observation": null,
+    "retrieved": null,
+    "lastSuccessfulUpdate": null,
+    "basis": "Unavailable",
+    "status": "Unavailable",
+    "availability": "Unavailable"
+  },
+  {
+    "id": "UST",
+    "source": "No public feed",
+    "observation": null,
+    "retrieved": null,
+    "lastSuccessfulUpdate": null,
+    "basis": "Unavailable",
+    "status": "Unavailable",
+    "availability": "Unavailable"
+  },
+  {
+    "id": "GOV",
+    "source": "No public feed",
+    "observation": null,
+    "retrieved": null,
+    "lastSuccessfulUpdate": null,
+    "basis": "Unavailable",
+    "status": "Unavailable",
+    "availability": "Unavailable"
+  },
+  {
+    "id": "IG",
+    "source": "No public feed",
+    "observation": null,
+    "retrieved": null,
+    "lastSuccessfulUpdate": null,
+    "basis": "Unavailable",
+    "status": "Unavailable",
+    "availability": "Unavailable"
+  },
+  {
+    "id": "GOLD",
+    "source": "No public feed",
+    "observation": null,
+    "retrieved": null,
+    "lastSuccessfulUpdate": null,
+    "basis": "Unavailable",
+    "status": "Unavailable",
+    "availability": "Unavailable"
+  },
+  {
+    "id": "CMD",
+    "source": "No public feed",
+    "observation": null,
+    "retrieved": null,
+    "lastSuccessfulUpdate": null,
+    "basis": "Unavailable",
+    "status": "Unavailable",
+    "availability": "Unavailable"
+  },
+  {
+    "id": "REIT",
+    "source": "No public feed",
+    "observation": null,
+    "retrieved": null,
+    "lastSuccessfulUpdate": null,
+    "basis": "Unavailable",
+    "status": "Unavailable",
+    "availability": "Unavailable"
+  },
+  {
+    "id": "CASH",
+    "source": "No public feed",
+    "observation": null,
+    "retrieved": null,
+    "lastSuccessfulUpdate": null,
+    "basis": "Unavailable",
+    "status": "Unavailable",
+    "availability": "Unavailable"
+  }
+]

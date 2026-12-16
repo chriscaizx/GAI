@@ -97,3 +97,19 @@ def test_auditor_sees_distinct_bond_proxies_and_active_limits():
     assert limits['maximumWeights']['US'] == 0
     assert limits['instruments']['GOV'] != limits['instruments']['UST']
     assert limits['classActiveLimit'] == .04 and limits['target']['GOV'] == .30
+
+@pytest.mark.parametrize('country',['US','GB','CN'])
+def test_current_confidence_changes_funded_tilt(country):
+    from gai.desk.finance import construct
+    from gai.daily import demo_case
+    from scripts.compare11 import example
+    profile = dict(example(country),risk='Conservative',reserve=0.,liquidity=0.,loss=None)
+    def move(score,confidence):
+        scores = {'Government':score,'Gold':-score}
+        views = [dict(asset=k,quality={'confidence':confidence}) for k in scores]
+        q = construct(profile,demo_case(country)[0],dict(assets=dict(views=views),
+            committee=dict(scores=scores,cycle='balanced'),strategist=dict(intensity='full')))
+        assert all(q['checks'].values())
+        return sum(row['active'] for row in q['rows'] if row['id'] in ('UST','GOV'))
+    assert move(-1,'Low') < move(0,'Low') == 0
+    assert 0 < move(1,'Low') < move(1,'Medium') <= .04

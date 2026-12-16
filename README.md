@@ -1,4 +1,4 @@
-# Global Allocation AI · 2.0
+# Global Allocation AI · 2.1
 Fudan University · AI Coding in Finance · Fall 2026 · Individual final project
 
 **Founder / student** [Name pending] · **Student ID** [studentID] · **GitHub Repository URL** pending owner authorization, local history included.
@@ -6,10 +6,10 @@ Fudan University · AI Coding in Finance · Fall 2026 · Individual final projec
 ## Company, customer and product
 An individual investor wants to know how much portfolio risk actually comes from a preferred market, and whether a return goal fits the allowed basket. GAI is a single-user global allocation research desk. It turns a profile with a 1, 3, 5 or 10+ year horizon into a budget in local currency, compares alternatives, shows the cost of restrictions and records what the research team checked. The owner retains financial judgment and release authority.
 
-![Synthetic market overview](docs/evidence/v11home.png)
+**Local 2.1 review build.** Start Your Allocation Analysis → investor profile → AI Research Desk → verified results. Saved studies and methodology are secondary. See [architecture and feed boundaries](docs/research21.md) and [acceptance evidence](docs/evidence/gai21/review.md).
 
 ## Research-driven advisor
-Five separately called DeepSeek roles now research public indicators before tactical sizing. The 1.1 quantitative workspace remains independently usable. Read the [committee manual and graph](docs/research20.md) and [release review](docs/evidence/review20.md). The [archived report](docs/evidence/gai20_runtime/replay.json) uses simulated returns and a historical set of public indicators.
+Five separately called DeepSeek roles now research public indicators before tactical sizing. Quantitative comparison is inside results. Read the [committee manual and graph](docs/research20.md) and [release review](docs/evidence/review20.md). The [archived report](docs/evidence/gai20_runtime/replay.json) uses simulated returns and a historical set of public indicators.
 
 ## Setup and run
 Use the extracted ACF directory as your working directory. Tested on macOS with Python 3.13. Install Python dependencies once. The course ZIP includes built web assets. No API account, Node installation or internet connection is needed for subsequent offline demo runs.
@@ -30,9 +30,14 @@ npm --prefix web run build
 
 Python dependencies include FastAPI, Pydantic, Uvicorn, NumPy, pandas, SciPy, scikit-learn, requests and test tools. Web uses React, TypeScript, Vite, ECharts, Lucide and local CSS. See requirements.txt and web/package-lock.json.
 
-## Three ways to use the desk
-- **Offline classroom**. With no endpoint, python run.py serves the recorded 2.0 study under AI Desk. Expand evidence and download the report. Changing Build inputs does not alter the fixed example.
-- **Quantitative baseline**. Choose Build, select the home currency, risk, horizon, eligible classes and target. Review run opens the original deterministic analytics and comparisons. The optional four-role Generate research button in Workspace is the older explanation pipeline.
+## Using 2.1
+
+Build the frontend before first launch. Choose one backend command.
+
+- `python run.py` uses simulated returns. Without a model endpoint use Open archived replay (frozen) from the profile. The fixed study does not respond to profile edits.
+- `GAI_PUBLIC_FEED=1 GAI_PORT=8793 python run.py` serves the dynamic overview on [localhost](http://127.0.0.1:8793). This does not change the simulated optimization panel. Configure the model separately to conduct fresh public research.
+- `python run.py --market` enables private iFinD refresh with backend IFIND_REFRESH_TOKEN. Use only on the authorized local machine. Keep licensed cache disabled unless authorized.
+- Open quantitative comparison inside results. Historical simulation is optional. Current research does not become a historical signal.
 - **AI research**. Authenticate the local ve arkcli CLI with your own approved DeepSeek endpoint. Provide GAI_DEEPSEEK_EP through the backend environment. The endpoint must support instructions and native function tools. Start python run.py for public research with simulated portfolio risk or GAI_PORT=8766 python run.py --market for authorized private market risk. The latter requires IFIND_REFRESH_TOKEN. Open [private mode](http://127.0.0.1:8766/). Pick Build → AI research desk → Advanced preferences → Start AI research. A submission incurs model usage. A configured desk defaults to live research. No silent fallback.
 
 The desk polls every 1.5 seconds. Reload to recover the selected ID or reopen a study. Check status after a network error. Cancel takes effect after the in-flight step. Resume applies to paused runs with the same snapshot and remaining budget. A blocked or expired run requires a fresh study. Private results are memory-only by default. Credentials and raw capital stay off the model boundary. The archive contains only the educational fixture, public metadata and redacted receipts.
@@ -75,7 +80,7 @@ Before formal submission the founder fills in identity, approves any remote and 
 ### Display update
 The current build includes [responsive display fixes and validation](docs/evidence/layout-review.md). Use the loopback URL above. Opening web/dist/index.html directly from disk bypasses the API server.
 
-### Public beta hosting
+### Historical 2.0 public beta hosting (no 2.1 deployment)
 
 The public build serves only synthetic prices and public research. Visitors use AI Desk without entering credentials. Use hypothetical inputs only. A random tab-scoped study session gates report access. The hosted Worker relays short-lived jobs through D1 to a dedicated outbound Python host. The host must remain connected and awake. The private development servers are never forwarded. Queued records are deleted on pickup of replies or by periodic cleanup. Local public studies expire after 24 hours and cleanup runs while online. No private iFinD or legacy saved-run endpoints are exposed.
 

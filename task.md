@@ -27,3 +27,7 @@ Resume from the latest committed checkpoint and inspect git status. Review docs/
 
 ### Current allocation policy · 2026-12-16
 Founder removed the fixed historical drawdown veto. AI Desk now checks any optional loss tolerance against the worst forward scenario on implemented holdings. No current-weight history enters the AI risk packet. Quantitative history remains separate. Two blocked synthetic studies reproduced at −43.34% and −43.46% historical drawdown and passed the revised portfolio gate with original mandates and approved inputs. No downstream model reviews were rerun. Regression suite 73 passed.
+
+## 2.1 local checkpoint · 2026-12-16
+
+Four-stage journey, public overview, evidence quality and simulation review constraints integrated. Verified run 1148f0e after separate blocked studies. See [review and remaining limits](docs/evidence/gai21/review.md). Keep publication gated. Pending public proxy rights, broader direct fundamentals and additional real mandate coverage.
