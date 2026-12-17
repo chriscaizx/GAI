@@ -6,6 +6,7 @@ from time import monotonic
 
 import requests
 
+from .reviewed_evidence import valid_metadata
 from .official_parsers import bls_points, treasury_points
 
 TREASURY = 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={year}&page&_format=csv'
@@ -62,6 +63,8 @@ _lock = Lock()
 
 
 def allowed_for_model(row):
+    if row.get('provenance') == 'MANUAL_VERIFIED':
+        return valid_metadata(row)
     spec = REGISTRY.get(row.get('id'))
     if spec is None or not spec.external_model:
         return False

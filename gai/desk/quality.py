@@ -1,6 +1,16 @@
 from datetime import date
 
-def assess(view, rows, asof):
+def assess(view, rows, asof, *, scoped=False):
+    if scoped:
+        from .official_evidence import allowed_for_model
+        cited = set(view["evidence"]) | set(view.get("contrary", []))
+        accepted = [row for row in rows if row["id"] in cited and allowed_for_model(row)]
+        return {"confidence": "Low", "reasons": [], "support": sorted(view["evidence"]),
+                "contrary": sorted(view.get("contrary", [])),
+                "freshness": sorted(row["id"] for row in accepted),
+                "sourceQuality": sorted({row["source"] for row in accepted}),
+                "assumption": view.get("macro", "Research judgment")}
+
     c = view.get("asset", "Equity")
     ev = set(view.get("evidence", []))
     con = set(view.get("contrary", []))

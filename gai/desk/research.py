@@ -12,9 +12,15 @@ from .quality import assess,check_revision,check_ratings
 from .evidence_registry import review_proposed_rating, summarize_scope
 from .guard import check_evidence,derived,check_macro
 from .feeds import collect, CAT
-from .official_evidence import CAT as OFFICIAL_CAT
+from .official_evidence import CAT as FIRST_PARTY_CAT
+from .reviewed_evidence import SERIES
 from .research_hub22 import BUNDLES, external_observations
 from gai.registry import CLASS, EQUITIES, ACTIVE_CLASSES, ACTIVE_METHODOLOGY, validate_active
+
+OFFICIAL_CAT = FIRST_PARTY_CAT | {
+    key: (f"Reviewed {region} {asset} {family}", unit, cadence)
+    for key, (asset, region, family, unit, cadence, _) in SERIES.items()
+}
 
 def now():return datetime.now(timezone.utc)
 def digest(x):return hashlib.sha256(json.dumps(x,sort_keys=True,allow_nan=False).encode()).hexdigest()
@@ -77,7 +83,7 @@ class Session:
         self.a=r['artifacts']
         self.p=r['profile']
         self.universe=research_coverage(self.p, active=r.get("methodology")==ACTIVE_METHODOLOGY)
-        self.keys,self.withheld=split_coverage(self.universe)
+        self.keys,self.withheld=split_coverage(self.universe,self.a.get("lookup"))
     def check(self):
         if self.cancel.is_set():raise InterruptedError
         if time.time()>self.r['deadline']:raise ValueError('Time budget exhausted')
@@ -97,9 +103,11 @@ class Session:
             self.event(ROLES[stage]+' · '+rec['kind']+' submitted')
         try:
             out,info=self.model.ask(sys,data,384 if tool else 6500 if stage=='assets' else 3200 if stage=='macro' else 1800,tool)
-        except Exception:
+        except Exception as exc:
             with self.lock:
                 rec.update(status='failed')
+                if getattr(exc, 'attempts', None):
+                    rec['fallbackAttempts'] = exc.attempts
                 self.event('Model or JSON error')
             raise RuntimeError('Model unavailable or unreadable response') from None
         with self.lock:
@@ -144,7 +152,8 @@ class Session:
         active=self.r.get('methodology')==ACTIVE_METHODOLOGY
         if active and 'lookup' in a:
             check_evidence(a['lookup'],now(),external=True)
-        facts=[{k:v for k,v in x.items() if k in ('id','indicator','unit','date','previousDate','value','previous','source','originalSeries','frequency','releaseDate','retrieved')}
+            self.keys,self.withheld=split_coverage(self.universe,a['lookup'])
+        facts=[{k:v for k,v in x.items() if k in ('id','indicator','unit','date','previousDate','value','previous','source','originalSeries','frequency','releaseDate','retrieved','provenance','url')}
                for x in a.get('lookup',[]) if x['status']=='observed']
         payload=dict(date=self.r['created'][:10],profile={k:p[k] for k in ('country','risk','horizon','classes','exclude','method')},
                      liquidityRequired=bool(p['reserve'] or p['liquidity']),goalBand='higher' if p['target']>.08 else 'standard',lossScreen=p['loss'] is not None,
@@ -152,7 +161,7 @@ class Session:
                      format='All fields required. Text strings 3-350 chars. evidence arrays of exact indicator codes. scores object keyed by coverage. Keep each asset text under twelve words. No numerical claims.')
         if active:
             payload['availability']=[v['id'] for v in a.get('lookup',[]) if v['status']=='unavailable']
-            payload['scopeNotes']='This approved catalog contains US first-party observations only. Disclose missing China and rest-of-world observations. No fabricated values or rankings. UST refers only to the IEF sleeve; never carry it over to global Government. USD Cash can assess opportunity cost, never actual investor cash return.'
+            payload['scopeNotes']='Use the eligible observations and per-asset evidence scopes. Disclose absent regions. No fabricated values or rankings. UST refers only to the IEF sleeve; never carry it over to global Government. USD Cash can assess opportunity cost, never actual investor cash return.'
         for k in dict(plan=[],macro=['plan'],assets=['plan','macro'],committee=['plan','macro','assets'],
                       strategist=['macro','assets','committee'],risk=['macro','assets','committee','strategist'],
                       report=['macro','assets','committee','strategist','risk'])[stage]:
@@ -180,7 +189,7 @@ class Session:
         if stage=='plan':
             payload['format']='Exactly {"focus":"brief mandate","macro":"assign a macro question","assets":"assign an asset question"}. Three strings only, no additional keys.'
         if stage=='strategist':
-            payload['format']+=' Output ONLY {"tool":"optimize","intensity":"half","rationale":"brief English reason"}. intensity must be full or half or neutral. Explain in fewer than fifty words. Address any prior finding based on actual mandate rules.'
+            payload['format']+=' Output ONLY {"tool":"optimize","intensity":"half","rationale":"brief English reason"}. intensity must be full or half or neutral. Explain in fewer than fifty words. Identify a committee-approved underweight or neutral funding sleeve in the rationale when available. Keep strategic weights when funding is unavailable. Address prior findings.'
         if stage=='assets':
             payload['gaps']={k:v['missingDirect'][:2] for k,v in json.loads((ROOT/'catalog.json').read_text()).items() if k in self.keys}
             payload['permittedEvidence']=sorted(v['id'] for v in facts)
@@ -192,7 +201,7 @@ class Session:
                 k: summarize_scope(k,a['lookup'],self.r['created'][:10],p['country'],scoped=active)
                 for k in self.keys
             }
-            payload['format'] += ' Numeric scores require direct cited support in this scope. Use null for macro-only or insufficient evidence. Include contextual citations separately as research rationale. UST requires DGS2 and DGS10 as support plus same-date DGS5, DGS3MO or DFII10 as support or counter. USD Cash requires DGS3MO as support and headline or core CPI as support or counter. Use scores from -1 to 1 for these two scoped views. Explain tradeoffs; do not equate the cash proxy with earned return.'
+            payload['format'] += ' Set ratingBasis to TACTICAL for bounded direct evidence or FUNDAMENTAL for valuation and earnings. Use MACRO_ONLY or NOT_RATED with null. Numeric scores require direct cited support in this scope. Use null for macro-only or insufficient evidence. Include contextual citations separately as research rationale. UST requires DGS2 and DGS10 as support plus same-date DGS5, DGS3MO or DFII10 as support or counter. USD Cash requires DGS3MO as support and headline or core CPI as support or counter. Use scores from -1 to 1 for these two scoped views. Explain tradeoffs; do not equate the cash proxy with earned return.'
             payload['exampleSignals']={payload['permittedEvidence'][0]:'support',payload['permittedEvidence'][1]:'counter'}
         if stage=='macro':
             payload['format'] += ' Follow observedChanges. When unemployment falls, do not describe observed jobs or growth weakness based on that indicator. Place unsupported downside hypotheses only in the bear scenario.'
@@ -210,7 +219,7 @@ class Session:
                 x=validate(stage,response,ids,self.keys)
                 if stage=='assets':
                     for view in x['views']:
-                        view['quality']=assess(view,a['lookup'],self.r['created'][:10])
+                        view['quality']=assess(view,a['lookup'],self.r['created'][:10],scoped=active)
                         review_proposed_rating(view,a['lookup'],self.r['created'][:10],p['country'],scoped=active)
                     check_ratings(x['views'])
                 check_revision(stage,x,self.r['repairs'],digest)
@@ -255,7 +264,6 @@ class Session:
         notice['superseded']={k:digest(self.a[k]) for k in invalidate if k in self.a}
         self.r['repairs'].append(notice)
         if stage=='committee' and v.get('supplementalCodes'):
-            from .official_evidence import collect_official
             existing = {row['id']:row for row in self.a['lookup']}
             attempted = {code for entry in self.r['tools'] if entry['tool']=='research-supplement'
                          for code in entry['requested']}
@@ -263,7 +271,7 @@ class Session:
                      if existing.get(code, {}).get('status')!='observed' and code not in attempted]
             if not codes:
                 raise ValueError('Requested supplemental observations already checked')
-            added = [row for row in collect_official(codes) if row['status']=='observed']
+            added = [row for row in external_observations(codes) if row['id'] in codes and row['status']=='observed']
             check_evidence(added, now(), external=True)
             self.r['tools'].append(dict(tool='research-supplement', requested=codes,
                                        returned=[row['id'] for row in added], time=now().isoformat()))

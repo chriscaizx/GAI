@@ -63,3 +63,47 @@ def test_committee_requests_only_approved_codes():
                                "supplementalCodes": ["PRIVATE"]}, {"DGS2"}, ["UST"])
     revised = {**limited, "status": "REVISE", "supplementalCodes": ["PAYEMS"]}
     assert validate("committee", revised, {"DGS2"}, ["UST"])["supplementalCodes"] == ["PAYEMS"]
+
+
+def test_reviewed_single_observations_reach_scope_and_committee():
+    from datetime import date, datetime, timedelta, timezone
+    import pytest
+    from gai.desk.coverage_policy import split_coverage
+    from gai.desk.guard import check_evidence, derived
+    from gai.desk.research import validate
+    from gai.desk.reviewed_evidence import SERIES
+
+    now = datetime.now(timezone.utc)
+    day = date.today().isoformat()
+
+    def fixture(code):
+        if code not in SERIES:
+            obs = row(code, day)
+        else:
+            _, _, _, unit, cadence, _ = SERIES[code]
+            obs = dict(id=code, status="observed", provenance="MANUAL_VERIFIED",
+                       unit=unit, frequency=cadence, date=day, releaseDate=day,
+                       expires=(date.today()+timedelta(days=1)).isoformat(),
+                       url="https://fixture.invalid/series-test",
+                       rightsUrl="https://fixture.invalid/rights-test",
+                       source="Synthetic fixture", value=2.0, permission="public research")
+        return dict(obs, retrieved=now.strftime("%Y-%m-%dT%H:%M:%SZ"))
+
+    cases = {
+        "US": ["VTI_PE", "UNRATE"], "UST": ["DGS2","DGS10","DGS5"],
+        "Gold": ["GOLD_SPOT","DFII10"], "Commodities": ["COMMODITY_BROAD","CPIAUCSL"],
+        "Cash": ["CGB_3M","CN_CPI"],
+    }
+    observations = [fixture(code) for code in dict.fromkeys(code for codes in cases.values() for code in codes)]
+    ids = check_evidence(observations, now, external=True)
+    assert derived(observations).get("VTI_PE") is None
+    assert split_coverage(["US","CN","Gold"], observations)[0] == ["US","Gold"]
+    for asset, evidence in cases.items():
+        view = dict(asset=asset, evidence=evidence, score=0, ratingBasis="TACTICAL", quality={})
+        review_proposed_rating(view, observations, day, "CN", scoped=True)
+        assert view["score"] == 0, asset
+    approved = dict(status="PASS", reason="Fixture reviewed", owner="assets", repair="none",
+                    evidence=["VTI_PE"], scores=dict.fromkeys(cases, 0), cycle="balanced")
+    assert validate("committee", approved, ids, list(cases))["scores"] == approved["scores"]
+    with pytest.raises(ValueError, match="invalid source"):
+        check_evidence([dict(fixture("VTI_PE"), permission="local only")], now, external=True)

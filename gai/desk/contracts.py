@@ -46,6 +46,7 @@ class View(Base):
     limits: Text
     macro: Text
     score: Rating
+    ratingBasis: Optional[Literal["FUNDAMENTAL", "TACTICAL", "MACRO_ONLY", "NOT_RATED"]] = None
     evidence: list[Text]
 
     @model_validator(mode="after")

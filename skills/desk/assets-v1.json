@@ -18,7 +18,15 @@
               "CPIAUCSL",
               "DFII10",
               "PAYEMS",
-              "CPILFESL"
+              "CPILFESL",
+              "VTI_PE",
+              "VTI_EARNINGS",
+              "MCHI_PE",
+              "MCHI_EARNINGS",
+              "CGB_3M",
+              "CN_CPI",
+              "GOLD_SPOT",
+              "COMMODITY_BROAD"
             ]
           }
         }

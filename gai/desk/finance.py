@@ -118,4 +118,8 @@ def construct(p,s,a):
                 expected=float(impl@mu),gap=float(impl@mu-p['target']),maximum=maximum,
                 ticket=ticket,residual=round(amounts[j]-target[j],2),worstScenarioLoss=worst_loss,
                 riskShares=(impl*(cov@impl)/vol**2).tolist() if vol>1e-12 else None,
-                activeBudget=scale)
+                activeBudget=scale,
+                tacticalFunding={
+                    'sources': [row['id'] for row in rows if row['active'] < -1e-8],
+                    'destinations': [row['id'] for row in rows if row['active'] > 1e-8],
+                })

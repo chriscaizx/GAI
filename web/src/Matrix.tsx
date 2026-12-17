@@ -20,6 +20,8 @@ export function Matrix({views, marketTrends}:{views:any[]; marketTrends?:Record<
       return <article className="card" key={v.asset+idx} style={{["--c" as any]:c}}>
         <div className="top"><div><div className="asset">{v.asset === "UST" ? "US Treasury · IEF sleeve" : v.asset}</div><div className="meta">{notRated ? 'No active view' : `Confidence ${v.confidence} · Expiry ${v.expiry}`}</div></div><strong style={{color:c}}>{notRated?(decision?.status==="MACRO_ONLY"?"Macro view only":"Not rated"):steps[v.score+2]===0?"Neutral":labels[v.score+2]||labels[0]}</strong></div>
         <div className="bar" role="img" aria-label={notRated?"not rated":`score ${v.score}`}>{steps.map(s=><i key={s} className={!notRated&&s===v.score?"on":""}/>)}</div>
+        {v.ratingBasis && <p className="meta">{v.ratingBasis.replaceAll("_", " ")}</p>}
+        {v.allocationDecision && <p className="meta">{v.allocationDecision}</p>}
         {decision && <p className="meta">{decision.reason}</p>}
         {v.quality?.evidenceCoverage?.scope && <p className="meta">Evidence scope · {v.quality.evidenceCoverage.scope} · {v.asof}</p>}
         {v.quality?.ratingWithheld && <p className="meta">{v.quality.ratingWithheld.reason}</p>}

@@ -5,7 +5,9 @@ from datetime import date
 from typing import Mapping
 
 from .feeds import CAT
-from .official_evidence import REGISTRY
+from .official_evidence import REGISTRY, allowed_for_model
+from .reviewed_evidence import SERIES
+from gai.registry import EQUITIES
 from .sleeve22 import scoped_evidence
 
 SUPPORTED_CLASSES = frozenset({
@@ -145,12 +147,33 @@ def classify(asset_class, scope, rows, asof, registry):
     return result
 
 
-def summarize_scope(asset, rows, asof, country, *, scoped=False):
-    narrow = scoped_evidence(asset, rows, asof, country) if scoped else None
+def summarize_scope(asset, rows, asof, country, *, scoped=False, supports=None):
+    narrow = scoped_evidence(asset, rows, asof, country, supports=supports) if scoped else None
     if narrow is not None:
         return narrow
-    scope = country if asset == "Cash" else "GLOBAL"
-    result = classify(asset, scope, rows, asof, DEFAULT_REGISTRY)
+    asset_class = "Equity" if asset in EQUITIES else asset
+    scope = country if asset == "Cash" else asset if asset in EQUITIES else "GLOBAL"
+    result = classify(asset_class, scope, rows, asof, DEFAULT_REGISTRY)
+    if scoped:
+        direct = {}
+        for row in rows:
+            spec = SERIES.get(row.get("id"))
+            if (spec and spec[:2] == (asset_class, scope) and allowed_for_model(row)
+                    and row.get("status") == "observed" and row["date"] <= asof):
+                direct[row["id"]] = spec[2]
+        cited = direct.keys() if supports is None else supports
+        has_support = bool(direct.keys() & cited)
+        families = set(direct.values())
+        corroborated = bool(result["macro"])
+        if asset == "Cash":
+            has_support = (has_support and "CGB_3M" in cited
+                           and {"short-rate", "inflation"} <= families)
+            corroborated = True
+        result.update(
+            direct=sorted(direct),
+            state="direct" if has_support and corroborated else "macro" if result["macro"] else "insufficient",
+            strongAllowed=asset_class == "Equity" and has_support and {"valuation", "earnings"} <= families,
+        )
     return dict(result, scope=scope)
 
 
@@ -167,6 +190,35 @@ def review_proposed_rating(view, rows, asof, country, *, scoped=False):
     """Record an unsupported proposal as an abstention before committee review."""
     cited = set(view["evidence"])
     selected = [row for row in rows if row.get("id") in cited | set(view.get("contrary", []))]
+    if scoped:
+        coverage = summarize_scope(view["asset"], selected, asof, country, scoped=True, supports=cited)
+        quality = view["quality"]
+        quality["evidenceCoverage"] = coverage
+        score = view["score"]
+        requested = view.get("ratingBasis")
+        basis = requested or ("TACTICAL" if score is not None else "NOT_RATED")
+        reason = None
+        if score is not None:
+            if coverage["state"] != "direct":
+                reason = "Missing scope-matched direct evidence and corroboration."
+            elif basis == "FUNDAMENTAL" and not coverage.get("strongAllowed"):
+                reason = "Fundamental rating requires both valuation and earnings."
+            elif basis == "TACTICAL" and abs(score) > 1:
+                reason = "Tactical rating supports only scores from -1 to 1."
+            elif basis not in ("TACTICAL", "FUNDAMENTAL"):
+                reason = "The proposed basis does not support a numeric score."
+        if reason:
+            quality["ratingWithheld"] = {"proposedScore": score, "reason": reason}
+            view["score"] = None
+        if view["score"] is None:
+            basis = "MACRO_ONLY" if coverage["state"] == "macro" else "NOT_RATED"
+        else:
+            quality["confidence"] = "Medium" if basis == "FUNDAMENTAL" or score == 0 else "Low"
+        view["ratingBasis"] = basis
+        view["ratingAudit"] = dict(proposedScore=score, proposedBasis=requested,
+                                   validatedScore=view["score"], reason=reason,
+                                   support=sorted(cited), contrary=sorted(view.get("contrary", [])))
+        return
     coverage = scoped_evidence(view["asset"], selected, asof, country, supports=cited) if scoped else None
     if coverage is None:
         coverage = summarize_scope(view["asset"], selected, asof, country)

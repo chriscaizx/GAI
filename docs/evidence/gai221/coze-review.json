@@ -1,0 +1,8 @@
+{
+  "task": "B/G regression cases for reviewed valuation, proxy scope and domestic cash",
+  "model": "coze-2-2-turbo-261215",
+  "status": "completed",
+  "tokens": 713,
+  "responseHash": "e07e69a5856cd29ba39f86b8ebecbf09de99c94ff275336fb66767009ffe7b0a",
+  "outcome": "Reviewed scoped valuation admission, mismatched instrument rejection and local rate coverage."
+}

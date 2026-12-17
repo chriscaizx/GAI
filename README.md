@@ -3,6 +3,10 @@ Fudan University · AI Coding in Finance · Fall 2026 · Individual final projec
 
 **Founder / student** [Name pending] · **Student ID** [studentID] · **GitHub Repository URL** pending owner authorization, local history included.
 
+For Research Desk routing, set `GAI_COZE_EP` to your authorized Coze 2.2 Turbo endpoint. Set `GAI_ARK_PRIMARY=coze` to use Coze first when both it and `GAI_KIMI_EP` are configured. The receipt records the returned model and any failed route attempted during that call.
+
+An operator may set `GAI_REVIEWED_EVIDENCE_FILE` to a private JSON file containing approved public observations. Each row must give `id`, `status=observed`, `provenance=MANUAL_VERIFIED`, `source`, `url`, `rightsUrl`, `value`, `unit`, `frequency`, ISO `date`, `releaseDate` and `expires`, UTC `retrieved`, and `permission=public research`. Only use observations the operator has verified at their source and cleared for processing by the external research model. The allowed series and units are defined in [reviewed_evidence.py](gai/desk/reviewed_evidence.py). Include both `previous` and `previousDate` when a comparable prior observation is available.
+
 ## Five-Asset 1.0
 New studies support China (CNY) and United States (USD) and five allocation classes. Archived UK reports and global sleeves retain their original definitions. See the [implementation](docs/GAI_FIVE_ASSET_IMPLEMENTATION.md), [data provider](docs/GAI_DATA_PROVIDER_GUIDE.md), [workflow](docs/GAI_AGENT_WORKFLOW_V1.md), and [acceptance](docs/GAI_IMPLEMENTATION_ACCEPTANCE.md). Public AI evidence display remains disabled pending authorization. Historical setup and evidence links below refer to earlier checkpoints.
 

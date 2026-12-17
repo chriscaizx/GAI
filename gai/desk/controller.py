@@ -9,7 +9,7 @@ from .model import Ark, endpoint
 from .market_trend import market_trends
 from .evidence_registry import v1_asset_status
 from gai.daily import daily
-from gai.registry import ACTIVE_METHODOLOGY, validate_active
+from gai.registry import CLASS, IDS, ACTIVE_CLASSES, ACTIVE_METHODOLOGY, validate_active
 
 METHODOLOGY = ACTIVE_METHODOLOGY
 
@@ -39,7 +39,7 @@ def deliver(r):
     from .finance import confidence
     from datetime import timedelta
     result={k:a[k] for k in STAGES}
-    keys,withheld=split_coverage(research_coverage(r['profile'], active=r.get('methodology')==ACTIVE_METHODOLOGY))
+    keys,withheld=split_coverage(research_coverage(r['profile'], active=r.get('methodology')==ACTIVE_METHODOLOGY),a['lookup'])
     if set(a['committee']['scores'])!=set(keys):
         raise ValueError('Unverified class coverage')
     result['withheldRegions']=withheld
@@ -48,13 +48,27 @@ def deliver(r):
     result['ratings']=[dict(v,confidence=confidence(v),approved=True,asof=r['created'][:10],
                        expiry=(now().date()+timedelta(days=30)).isoformat()) for v in a['assets']['views']]
     if r.get('methodology')==ACTIVE_METHODOLOGY:
+        classes = dict(zip(IDS, CLASS))
         for view in result['ratings']:
             view['ratingDecision']=v1_asset_status(view,view.get('quality',{}).get('evidenceCoverage',{}))
+            affected = [row for row in a['portfolio']['rows']
+                        if row['id'] == view['asset'] or classes.get(row['id']) == view['asset']]
+            applied = sum(row['active'] for row in affected)
+            if view['score'] not in (None, 0):
+                view['allocationDecision'] = (
+                    'Tactical weight applied' if abs(applied) > 1e-8
+                    else 'Strategic weight retained under the funding and risk constraints'
+                )
+            audit=view.get('ratingAudit')
+            if audit is not None:
+                audit['committeeScore']=a['committee']['scores'][view['asset']]
+                audit['portfolioInputScore']=audit['committeeScore']
+                audit['activeWeightChange']=applied
             view['approved']=view['ratingDecision']['status']=='APPROVED_RATING'
             if not view['approved']:
                 view['expiry']=None
-        result['sleeveRatings']=[v for v in result['ratings'] if v['asset']=='UST']
-        result['ratings']=[v for v in result['ratings'] if v['asset']!='UST']
+        result['sleeveRatings']=[v for v in result['ratings'] if v['asset'] not in ACTIVE_CLASSES]
+        result['ratings']=[v for v in result['ratings'] if v['asset'] in ACTIVE_CLASSES]
     return result
 
 class Service:

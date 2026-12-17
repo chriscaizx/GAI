@@ -1,0 +1,37 @@
+{
+  "capture": [
+    {
+      "id": "DGS2",
+      "date": "2026-12-16",
+      "source": "Treasury"
+    },
+    {
+      "id": "DGS10",
+      "date": "2026-12-16",
+      "source": "Treasury"
+    },
+    {
+      "id": "DFII10",
+      "date": "2026-12-16",
+      "source": "TreasuryReal"
+    },
+    {
+      "id": "CPIAUCSL",
+      "date": "2026-11-30",
+      "source": "BLS"
+    }
+  ],
+  "function": {
+    "model": "coze-2-2-turbo-261215",
+    "tokens": 571,
+    "sha256": "ae2cfa41a1cc3fe581b7ff5b5b744c3ebbb7a631858163a7bbf51507c3de81b5",
+    "fallbackAttempts": []
+  },
+  "json": {
+    "model": "coze-2-2-turbo-261215",
+    "tokens": 492,
+    "sha256": "b3155c5436b70852f8ba464bc88aabfdd8cac5b06228b05c70e064c1743ba629",
+    "fallbackAttempts": []
+  },
+  "status": "pass"
+}

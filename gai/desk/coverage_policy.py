@@ -14,31 +14,25 @@ from typing import Dict, Iterable, List, Tuple
 
 from gai.registry import EQUITIES
 
-def split_coverage(keys: Iterable[str]) -> Tuple[List[str], List[Dict[str, str]]]:
-    """Split keys into (class keys evaluable now, withheld list).
+def split_coverage(keys: Iterable[str], evidence=None) -> Tuple[List[str], List[Dict[str, str]]]:
+    class_keys=[]
+    withheld=[]
+    available=set()
+    from .official_evidence import allowed_for_model
+    from .reviewed_evidence import SERIES
 
-    ALL regional IDs are withheld from gai.registry.EQUITIES until direct evidence
-    exists. We do not fabricate neutral ratings.
-    """
-    class_keys: List[str] = []
-    withheld: List[Dict[str, str]] = []
-
-    equities = set(EQUITIES) if EQUITIES is not None else set()
-
+    for row in evidence or ():
+        spec = SERIES.get(row.get("id"))
+        if (spec and spec[0] == "Equity" and row.get("status") == "observed"
+                and allowed_for_model(row)):
+            available.add(spec[1])
     for raw in keys:
-        key = str(raw)
-        if key in equities:
-            # Regional equity: no direct fundamentals in current catalog -> withhold.
-            withheld.append(
-                {
-                    "asset": key,
-                    "reason": "No direct regional equity fundamentals in the current catalog.",
-                }
-            )
+        key=str(raw)
+        if key in set(EQUITIES) and key not in available:
+            withheld.append({"asset":key,"reason":"No scope-matched direct fundamental evidence in this run."})
         else:
             class_keys.append(key)
-
-    return class_keys, withheld
+    return class_keys,withheld
 
 
 def supplement(country, keys, allowed, requested):

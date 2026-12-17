@@ -60,3 +60,23 @@ def test_transport_failure_spends_only_one_controller_call(monkeypatch):
     with pytest.raises(RuntimeError, match='^ark cli error$'):
         model.Ark().ask('sys', {}, 64)
     assert len(calls) == 1
+
+
+def test_coze_fallback_skips_exhausted_kimi(monkeypatch):
+    calls = []
+    def respond(cmd, **kwargs):
+        endpoint = cmd[cmd.index("--model") + 1]
+        calls.append(endpoint)
+        if endpoint == "ep-kimi-test":
+            return model.subprocess.CompletedProcess(cmd, 1, "", "Quota exhausted")
+        return model.subprocess.CompletedProcess(cmd, 0, '{"model":"coze-2-2-turbo-261215","status":"completed","usage":{"total_tokens":8},"content":"{}"}', "")
+    monkeypatch.setenv("GAI_KIMI_EP", "ep-kimi-test")
+    monkeypatch.setenv("GAI_COZE_EP", "ep-coze-test")
+    monkeypatch.delenv("GAI_ARK_PRIMARY", raising=False)
+    monkeypatch.setattr(model.subprocess, "run", respond)
+    adapter = model.Ark()
+    _, receipt = adapter.ask("system", {}, 64)
+    assert receipt["model"] == model.COZE_MODEL
+    assert receipt["fallbackAttempts"] == [{"model": model.KIMI_MODEL, "reason": "quota or balance"}]
+    adapter.ask("system", {}, 64)
+    assert calls == ["ep-kimi-test", "ep-coze-test", "ep-coze-test"]

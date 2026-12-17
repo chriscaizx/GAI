@@ -10,6 +10,7 @@ import requests
 
 from .china22 import parse_nbs_cpi
 from .official_evidence import collect_official
+from .reviewed_evidence import SERIES, read_reviewed
 from .us22 import bea_points, edgar_facts
 
 NBS = "https://www.stats.gov.cn/sj/zxfb/"
@@ -27,7 +28,9 @@ BUNDLES = ("DGS3MO", "DGS2", "DGS5", "DGS10", "DFII10", "CPIAUCSL", "CPILFESL", 
 
 
 def external_observations(requested):
-    return collect_official(dict.fromkeys([*requested, *BUNDLES]))
+    keys = list(dict.fromkeys([*requested, *BUNDLES]))
+    official = collect_official(key for key in keys if key not in SERIES)
+    return official + read_reviewed()
 
 
 class ReleaseLinks(HTMLParser):
