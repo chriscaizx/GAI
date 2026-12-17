@@ -41,3 +41,7 @@ Local research model boundary now prefers `GAI_DOUBAO_EP` (Doubao Seed Evolving 
 ## 2.1.2 model migration
 
 Kimi 3.1 Pro on Ark is the engineering and runtime target. The local adapter requires GAI_KIMI_EP. Legacy endpoint variables do not enable AI research. Synthetic structured-response and native lookup calls passed on the verified Beijing endpoint. Backend task, provider receipt and the phased handoff are in docs/evidence/jobs/runtime212.* and docs/gai212-execution.md. The evidence registry, committee integration and Doubao work have separate acceptance gates.
+
+## GAI 2.2 · scoped research checkpoint
+
+See [implementation and acceptance](docs/GAI_22_DELIVERY.md) and [sanitized receipts](docs/evidence/gai22/). CN and US completed private, live Kimi research. The US case produced a funded tactical adjustment. Approval remains scoped to the IEF sleeve and USD cash opportunity cost. Remaining fundamental inputs and their permission dependencies are listed by asset.

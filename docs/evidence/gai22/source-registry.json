@@ -1,0 +1,65 @@
+{
+  "policy": "For the executable allowlist see gai/desk/official_evidence.py. Unlisted rights are unconfirmed; do not send to the model. No rows from the sources below enter the external evidence pack.",
+  "sources": [
+    {
+      "owner": "National Bureau of Statistics of China",
+      "url": "https://www.stats.gov.cn/sj/zxfb/",
+      "permission": "local release headline only; external processing and public display held",
+      "frequency": "monthly for implemented headline CPI",
+      "series": ["NBS-CPI-YOY"],
+      "roles": ["Macro"],
+      "status": "VERIFIED_LOCAL",
+      "fallback": "none cleared"
+    },
+    {
+      "owner": "ChinaBond",
+      "url": "https://yield.chinabond.com.cn/cbweb-mn/yield_main?locale=CN",
+      "permission": "product use requires written permission",
+      "frequency": "trading days",
+      "series": ["CGB 3M", "CGB 6M", "CGB 1Y", "CGB 2Y", "CGB 5Y", "CGB 10Y", "CGB 30Y"],
+      "roles": ["Macro", "Government", "Cash"],
+      "status": "PERMISSION_REQUIRED",
+      "fallback": "iFinD verified field and usage rights required"
+    },
+    {
+      "owner": "U.S. Bureau of Economic Analysis",
+      "url": "https://apps.bea.gov/api/",
+      "permission": "external processing and display held",
+      "frequency": "quarterly for real GDP adapter",
+      "series": ["NIPA T10106 line 1"],
+      "roles": ["Macro", "Equity context"],
+      "status": "CODE_ONLY",
+      "fallback": "BEA published release after source-specific review"
+    },
+    {
+      "owner": "U.S. Securities and Exchange Commission",
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "permission": "declared contact required; issuer disclosures held locally",
+      "frequency": "filing events",
+      "series": ["Company Facts US GAAP", "Submissions"],
+      "roles": ["Equity issuer context"],
+      "status": "CODE_ONLY",
+      "fallback": "matching ETF issuer aggregate fundamentals"
+    },
+    {
+      "owner": "FRED and original publishers",
+      "url": "https://fred.stlouisfed.org/legal/",
+      "permission": "verify series-specific and service terms; no transfer by default",
+      "frequency": "daily to quarterly",
+      "series": ["GDP", "GDPC1", "CPIAUCSL", "CPILFESL", "PCEPI", "PCEPILFE", "UNRATE", "PAYEMS", "INDPRO", "FEDFUNDS", "SOFR", "DGS3MO", "DGS2", "DGS10", "DFII10", "T10Y2Y", "DTWEXBGS", "NFCI"],
+      "roles": ["Macro", "Asset fundamentals"],
+      "status": "INDEX_ONLY",
+      "fallback": "Treasury, BLS, BEA, Federal Reserve, New York Fed"
+    },
+    {
+      "owner": "World Bank and underlying series contributors",
+      "url": "https://www.worldbank.org/en/research/commodity-markets",
+      "permission": "check monthly workbook and original contributor separately",
+      "frequency": "monthly",
+      "series": ["Pink Sheet gold", "Energy", "Metals", "Agriculture"],
+      "roles": ["Gold", "Commodities"],
+      "status": "DOCUMENTED_ONLY",
+      "fallback": "verified iFinD spot and broad commodity fields, EIA oil as context"
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "country": "CN",
+  "run": "76544117",
+  "policy": "2.2-five-asset",
+  "status": "VERIFIED",
+  "currency": "CNY",
+  "snapshotDate": "2026-11-30",
+  "review": "PASS_WITH_LIMITATIONS",
+  "risk": "PASS",
+  "checked": {
+    "budget": true,
+    "volatility": true,
+    "weights": true,
+    "active": true,
+    "stress": true
+  },
+  "anyTacticalDeviation": false,
+  "observations": [
+    {
+      "id": "UNRATE",
+      "status": "observed",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "CPIAUCSL",
+      "status": "observed",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "DGS3MO",
+      "status": "observed",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "DGS2",
+      "status": "observed",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "DGS5",
+      "status": "observed",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "DGS10",
+      "status": "observed",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "DFII10",
+      "status": "observed",
+      "date": "2026-12-16"
+    },
+    {
+      "id": "PAYEMS",
+      "status": "observed",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "CPILFESL",
+      "status": "observed",
+      "date": "2026-11-30"
+    }
+  ],
+  "ratingStates": {
+    "Equity": {
+      "state": "NOT_RATED",
+      "score": null,
+      "scope": "GLOBAL",
+      "support": [],
+      "counter": []
+    },
+    "Government": {
+      "state": "NOT_RATED",
+      "score": null,
+      "scope": "GLOBAL",
+      "support": [],
+      "counter": []
+    },
+    "Gold": {
+      "state": "NOT_RATED",
+      "score": null,
+      "scope": "GLOBAL",
+      "support": [],
+      "counter": []
+    },
+    "Commodities": {
+      "state": "NOT_RATED",
+      "score": null,
+      "scope": "GLOBAL",
+      "support": [],
+      "counter": []
+    },
+    "Cash": {
+      "state": "MACRO_ONLY",
+      "score": null,
+      "scope": "CN",
+      "support": [
+        "DGS3MO"
+      ],
+      "counter": [
+        "CPILFESL"
+      ]
+    },
+    "UST": {
+      "state": "APPROVED_RATING",
+      "score": 1,
+      "scope": "US Treasury IEF sleeve",
+      "support": [
+        "DGS2",
+        "DGS10",
+        "DGS5",
+        "DFII10"
+      ],
+      "counter": [
+        "DGS3MO",
+        "CPILFESL"
+      ]
+    }
+  },
+  "calls": [
+    {
+      "role": "cio",
+      "stage": "plan",
+      "kind": "research",
+      "inputHash": "9bf9ef1bd12d6fefba42f90a6d032ebfb342b35a7de776e037b596b4c97bc928",
+      "promptHash": "5e14dbae1f9f32da803744d41cdb5764b7c85af5f9072e2300e54e0ce276b89a",
+      "time": "2026-12-17T02:21:13.303060+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 875,
+      "sha256": "eeda5f8a1f48c090af47de0aaefbce9edefbff9841360e19413b319a24916c1c"
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "function",
+      "inputHash": "0efad9412b66668fa5cb0d11753129f9d3379a09fd05faee08e39bcd46992c0e",
+      "promptHash": "b46207d81303ccc477d9cee29ef8d7bc86719f316cd39455bb3093c946b4ef72",
+      "time": "2026-12-17T02:21:18.510947+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 696,
+      "sha256": "e86143a8e45f449e6b181d16ab812da2d03a9280e6a174a4b914ebc37c9327c6"
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "function",
+      "inputHash": "957f4b296319f55198e9bd126e47ec176d2544003747a8659e4bb57fad9650f2",
+      "promptHash": "c041f0898065f907326697cefba448fcab18d36dd29f1e5f61bae84e9bae7e3d",
+      "time": "2026-12-17T02:21:18.511229+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 647,
+      "sha256": "5ead7186b01321abf25e6ea3a142218d8108b3ffa4bdac93a35395110a4b2077"
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "research",
+      "inputHash": "eab6d62fe37fa97033c1d178259ac57c2ec252329e6398dd004c0167a11c221b",
+      "promptHash": "9fbd80f682597dbe2adceab31f7afa60ab93f9ffd6a57117e704c6bdc2652301",
+      "time": "2026-12-17T02:21:26.960147+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 2878,
+      "sha256": "d754d9cc593f1f956d0208d3912a4233f2f5a18a23074cdbf6c0c8392f365d3d"
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "research",
+      "inputHash": "61bc8c38de01c78b89752b96030a19dedd8c497912e61e98f2fcf575f16d352b",
+      "promptHash": "efa89b1f4d46ff5967a104823a49ce0e9e70a93309c4f91108799ade0f886a3e",
+      "time": "2026-12-17T02:21:44.268931+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 4402,
+      "sha256": "0c5a5e2f16248080be5d8abf3e32654493474b753da499f3f82b56c89dfe0f4d"
+    },
+    {
+      "role": "cio",
+      "stage": "committee",
+      "kind": "research",
+      "inputHash": "cd043675d20ec29a03ea3633b8dfb8b96039f03c75ef0b61668e258ca0e70639",
+      "promptHash": "8faba9d85c5eeb61ea0f9ae3ff57d017be7f96a4ad0d11c465ff15f2b9030770",
+      "time": "2026-12-17T02:21:55.651578+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 4579,
+      "sha256": "1a2868f05f8ac960af47c0e1c82a678131c17d35fbc305d064f646671211cdf3"
+    },
+    {
+      "role": "strategist",
+      "stage": "strategist",
+      "kind": "research",
+      "inputHash": "022c4b9bd5ad21b58f75f9c85ac754ef2050ff9a6c6f46039059c0112a4304c2",
+      "promptHash": "bce507b1fb8dcd0f21a4ebf9d12db68a873a03f223d70fe0ab459cbdf64d2542",
+      "time": "2026-12-17T02:22:02.334389+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 4654,
+      "sha256": "0da76369b32812642deb8cffd6e4b903a387ac50f31e78cc8a72041ab298ca4f"
+    },
+    {
+      "role": "strategist",
+      "stage": "strategist",
+      "kind": "research",
+      "inputHash": "d05401b36f245b961c868d900339682361becf7a99f3d9fd189cda50b864ee00",
+      "promptHash": "bce507b1fb8dcd0f21a4ebf9d12db68a873a03f223d70fe0ab459cbdf64d2542",
+      "time": "2026-12-17T02:22:05.841038+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 4685,
+      "sha256": "d9c0d84bea640ef3c1591f2f8123fe3e5949d24621f16021cb518a4db8cd8583"
+    },
+    {
+      "role": "risk",
+      "stage": "risk",
+      "kind": "research",
+      "inputHash": "e38a0e0038eb2f733517cf75e0ab0f846e35842a10ecafd06db0221d333ef3b9",
+      "promptHash": "aef04ee588418e2fdb1425fcc8b1c574aa1a49a120789484b7d6d369014c6fc6",
+      "time": "2026-12-17T02:22:12.081361+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 4806,
+      "sha256": "2a4caf249ad154e90febe98a72e8384c903dfc867cc92944be3a181859bf346a"
+    },
+    {
+      "role": "cio",
+      "stage": "report",
+      "kind": "research",
+      "inputHash": "b368719b393cc2a6ffe26f03c08ecb055189a3eaa40bd79c33b663a99191a72c",
+      "promptHash": "a4f27c7bd42dc5d15961cb536db152c2797db9693171aa9743da9bb040850062",
+      "time": "2026-12-17T02:22:17.528599+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 4890,
+      "sha256": "f34ebbc4476c7debb122fb6a1b73d91dc2dcef81162ad1f3f87746f90c5eb559"
+    }
+  ],
+  "tools": [
+    {
+      "tool": "lookup",
+      "requested": [
+        [
+          "UNRATE",
+          "CPIAUCSL",
+          "DGS3MO",
+          "DGS2",
+          "DGS5",
+          "DGS10",
+          "DFII10",
+          "PAYEMS",
+          "CPILFESL"
+        ],
+        [
+          "DGS3MO",
+          "DGS2",
+          "DGS5",
+          "DGS10",
+          "DFII10"
+        ]
+      ],
+      "supplemental": [],
+      "returned": [
+        "CPIAUCSL",
+        "CPILFESL",
+        "DFII10",
+        "DGS10",
+        "DGS2",
+        "DGS3MO",
+        "DGS5",
+        "PAYEMS",
+        "UNRATE"
+      ],
+      "time": "2026-12-17T02:21:26.957607+00:00"
+    },
+    {
+      "tool": "optimize",
+      "time": "2026-12-17T02:22:12.080075+00:00",
+      "digest": "6b2726685170046c118dd8d509c152a3f6bf594c8a5b8c1c75c31a52dce02b96"
+    }
+  ],
+  "repairRounds": 0
+}

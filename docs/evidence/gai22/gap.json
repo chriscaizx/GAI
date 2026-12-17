@@ -1,0 +1,11 @@
+{
+  "model": "kimi-k3-1-pro-261024",
+  "id": "resp_021797473687615b065852214903df2045e9d37be502e8bbb7467",
+  "status": "completed",
+  "usage": {
+    "prompt_tokens": 163,
+    "completion_tokens": 448,
+    "total_tokens": 611
+  },
+  "sha256": "58da6cd091cf52c34442d0a6b3806a309bef58064c4238c0803af5e6a00e7923"
+}

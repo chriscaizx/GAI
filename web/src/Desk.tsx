@@ -37,8 +37,8 @@ export function Desk({r,send,open,busy,versions}:any){
  {r.profile.mode==='market'&&<p>External review covers public research and policy only. Private numerical checks run locally.</p>}
  {!r.private&&r.profile.mode!=='market'&&<button className="secondary" onClick={()=>save(r)}>Export study JSON</button>}</>}</section>
  {q&&<>
- {r.methodology==='1.0-five-asset' && <FiveAssetAllocation portfolio={q}/>}
- {r.methodology==='1.0-five-asset' && Array.isArray(z.lookup) && <section className="panel">
+ {['1.0-five-asset','2.2-five-asset'].includes(r.methodology) && <FiveAssetAllocation portfolio={q}/>}
+ {['1.0-five-asset','2.2-five-asset'].includes(r.methodology) && Array.isArray(z.lookup) && <section className="panel">
    <h2>Market evidence</h2>
    <p>Approved US first-party series. China and other regional research coverage remains limited.</p>
    <ul>{z.lookup.map((row:any)=><li key={row.id}>
@@ -47,16 +47,16 @@ export function Desk({r,send,open,busy,versions}:any){
  </section>}
  <section className="panel"><h2>Global outlook · {z.macro.regime}</h2><p>{z.macro.summary}</p><p>{z.macro.countries}</p>
  <details><summary>Drivers, policies &amp; alternative paths</summary>{['drivers','policy','implications','base','bull','bear','risks','limits','evidence'].map(k=><p key={k}><b>{k}</b> · {String(z.macro[k])}</p>)}<p>{z.assets.scenarios}</p></details>
- <p><b>Committee</b> · {z.committee.reason}</p></section>
- <Matrix views={z.ratings} marketTrends={z.marketTrends}/>
+ <p><b>Committee · {z.committee.status.replaceAll("_", " ")}</b> · {z.committee.reason}</p></section>
+ <Matrix views={[...z.ratings, ...(z.sleeveRatings ?? [])]} marketTrends={z.marketTrends}/>
  {z.withheldRegions?.length > 0 && <p role="note"><strong>Regional equity ratings withheld</strong> · {z.withheldRegions.map((v:any)=>v.asset).join(', ')}. Direct regional fundamentals are unavailable. Class-level allocation still applies, with no regional tilt.</p>}
  <section className="panel"><h2>Personal allocation · {q.currency} {r.profile.capital.toLocaleString()}</h2><p>{z.strategist.rationale}</p>
  <div className="drGrid">{Object.entries({'Historical estimate · annual':q.expected,'Volatility':q.audit.vol,'Risk ceiling':q.audit.cap,'Return less goal':q.gap,'Feasible maximum':q.maximum,'Largest scenario loss':Math.max(...q.scenarios.map((s:any)=>s.loss))/r.profile.capital}).map(([k,v]:any)=><div key={k}><small>{k}</small><h3>{pct(v)}</h3></div>)}</div>
  <p>{q.audit.goalFeasible?'Goal within estimated range.':'Target exceeds the estimated feasible maximum.'} Estimates use 36 historical months, not a forward CMA. No guarantees.</p>
  <p>Illustrative ticket {q.ticket} · Extra cash {q.residual.toFixed(2)}. Fractional holdings assumed. Actual minimums, fees and eligibility unverified.</p>
  <p>Cash floor requested {pct(Math.max(r.profile.reserve,r.profile.liquidity))} · Turnover budget up to 6% · {z.strategist.intensity} intensity. Cash is assumed unremunerated in private mode. Scenarios are conditional illustrations with flat FX, zero cash interest and assumed duration. No probabilities.</p>
- <h3>Forward outlook · Illustrative scenarios</h3><Attribution portfolio={q} fiveAsset={r.methodology==='1.0-five-asset'}/></section>
- <section className="panel"><h3>Evidence ledger</h3>{z.lookup.map((f:any)=><details key={f.id}><summary>{f.id} · {f.date||f.status} · {f.indicator}</summary>{f.url&&<p>{f.value} {f.unit} · previous {f.previous} on {f.previousDate} · <a href={f.url}>FRED</a> · retrieved {f.retrieved} · release date unverified</p>}</details>)}
+ <h3>Forward outlook · Illustrative scenarios</h3><Attribution portfolio={q} fiveAsset={['1.0-five-asset','2.2-five-asset'].includes(r.methodology)}/></section>
+ <section className="panel"><h3>Evidence ledger</h3>{z.lookup.map((f:any)=><details key={f.id}><summary>{f.id} · {f.date||f.status} · {f.indicator}</summary>{f.url&&<p>{f.value} {f.unit} · previous {f.previous} on {f.previousDate} · <a href={f.url}>{f.originalOwner || f.source}</a> · retrieved {f.retrieved} · release date unverified</p>}</details>)}
  <p>Geography codes · DM Canada, EU euro area, EM emerging ex China. Indirect exposures and hedging may be unknown. Research expires on evidence changes or the stated review date. Baseline history excludes current AI views.</p></section></>}
  </main></div>}
  </div>
