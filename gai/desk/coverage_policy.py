@@ -54,7 +54,7 @@ def review_policy(withheld: Iterable[Dict[str, str]]) -> str:
     withheld_list = ", ".join(withheld_ids) if withheld_ids else "(none)"
 
     return (
-        "Review policy (all roles): Require class-level evidence for every numeric "
+        "Review policy (all roles): Require evidence matching the class or regional sleeve for every numeric "
         "score, including Neutral 0; a null score marks a class as not rated "
         "(insufficient evidence) and must state the gap in limits. Never fabricate "
         "Neutral for missing data. Accept a disclosed null instead of demanding data "

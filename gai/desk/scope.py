@@ -5,7 +5,7 @@ def review_scope(classes, exclude):
     excl = set(exclude or [])
     eligible = [i for i, c in zip(IDS, CLASS) if c in set(classes or []) and i not in excl]
     instr = (
-        "Mandatory 7-class committee research coverage is not holdings; "
+        "Committee research coverage may include regional sleeves; "
         "auditor must check available simulation.weights by id for any nonzero excluded or ineligible positions. "
         "Route research/scoring issues to assets, sizing to strategist. "
         "In private mode simulation is withheld, local deterministic gates handle numerical checks. "

@@ -1,0 +1,19 @@
+{
+  "status": "PASS_WITH_LIMITATIONS",
+  "supplemental": [],
+  "calls": [
+    {
+      "role": "cio",
+      "stage": "committee",
+      "kind": "research",
+      "inputHash": "f521c646bc42cc53e4fb88cffff0196b22a61beeb9b89686f253948a50caa22b",
+      "promptHash": "8faba9d85c5eeb61ea0f9ae3ff57d017be7f96a4ad0d11c465ff15f2b9030770",
+      "time": "2026-12-17T07:17:28.382561+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 3533,
+      "sha256": "2f6cedd0e0e8525f55b47fa51f5296db0ca7ef32cea0863f63e9e64717d2e5dc",
+      "fallbackAttempts": []
+    }
+  ]
+}

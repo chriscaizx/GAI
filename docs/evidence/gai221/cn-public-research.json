@@ -1,0 +1,329 @@
+{
+  "country": "CN",
+  "mode": "synthetic portfolio and live approved public research",
+  "stage": "report",
+  "status": "VERIFIED",
+  "error": null,
+  "calls": [
+    {
+      "role": "cio",
+      "stage": "plan",
+      "kind": "research",
+      "inputHash": "8c30163a1c4438af387ec82c0a2457228bb35bf247c667eebef617bc5a107293",
+      "promptHash": "5e14dbae1f9f32da803744d41cdb5764b7c85af5f9072e2300e54e0ce276b89a",
+      "time": "2026-12-17T07:14:21.353807+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 997,
+      "sha256": "95c861cf18495b18f6d97d13e8374968f84cf8047b41d1b23ab4cf1c885397aa",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "function",
+      "inputHash": "3b44c8e23a33cafd1dc811a0c38970950a5f2aee34efdf6f4f34191b9f6ffbc7",
+      "promptHash": "c041f0898065f907326697cefba448fcab18d36dd29f1e5f61bae84e9bae7e3d",
+      "time": "2026-12-17T07:14:28.224654+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 1174,
+      "sha256": "0fd1e3ba97a1a9106784292f104ab9bc5ba8c8e7205c173aa943e7e29a5e41c5",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "function",
+      "inputHash": "e4bc08e4d07f1d8965e536141a525006d1cc8b55ddf697443265ab791c726821",
+      "promptHash": "b46207d81303ccc477d9cee29ef8d7bc86719f316cd39455bb3093c946b4ef72",
+      "time": "2026-12-17T07:14:28.225963+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 966,
+      "sha256": "cb01b21926059e45f95bd8cf0e14d5886695b041b5c459335e139f1166299d01",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "research",
+      "inputHash": "12499cd492f38269165e3a1fd727c6278bd5aab4e43a908f6051f3b226a0e677",
+      "promptHash": "9fbd80f682597dbe2adceab31f7afa60ab93f9ffd6a57117e704c6bdc2652301",
+      "time": "2026-12-17T07:14:42.042961+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 3440,
+      "sha256": "2b770f39fd0e6be670033c3cbb073d8473905225897264104d6555f3f30f85e8",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "research",
+      "inputHash": "51f02446e3079eb0f5570b281c5b514f4250de9aa68e4d422a21ba32b9f529a0",
+      "promptHash": "efa89b1f4d46ff5967a104823a49ce0e9e70a93309c4f91108799ade0f886a3e",
+      "time": "2026-12-17T07:14:55.176296+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 5303,
+      "sha256": "2018a822c9f15a6ad9367b587978500b2805e3b0760b517a7ae2d12f00e4d295",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "cio",
+      "stage": "committee",
+      "kind": "research",
+      "inputHash": "2e1aed499a2fecff9456d189446e445f3958d39e08e3117b0d2472d89f530e27",
+      "promptHash": "8faba9d85c5eeb61ea0f9ae3ff57d017be7f96a4ad0d11c465ff15f2b9030770",
+      "time": "2026-12-17T07:15:06.351248+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 5545,
+      "sha256": "2db1c170934e61409f64de5b6a5d83ea3092ff518844c090240bf74f83d1eb60",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "research",
+      "inputHash": "1bd63326c9ef67040711ea34ee44e4f3e4d7644f8893b29d42b15d8771f8c017",
+      "promptHash": "efa89b1f4d46ff5967a104823a49ce0e9e70a93309c4f91108799ade0f886a3e",
+      "time": "2026-12-17T07:15:10.297205+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 5488,
+      "sha256": "798427d1455ec4490e43586c24e46b5f63ac59bfbeba64c30f50fe87d2e3a3b0",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "cio",
+      "stage": "committee",
+      "kind": "research",
+      "inputHash": "98969b6d04fd61c340661718d0e873c2e5dfef061b4297ff1eef55aa539ddad2",
+      "promptHash": "8faba9d85c5eeb61ea0f9ae3ff57d017be7f96a4ad0d11c465ff15f2b9030770",
+      "time": "2026-12-17T07:15:20.638163+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 6396,
+      "sha256": "d80f8796afdee4df2f7f549bdca0ac423d67c842e21728067b43f7a227b3016d",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "strategist",
+      "stage": "strategist",
+      "kind": "research",
+      "inputHash": "a290dfef7e6bb1e12846ae26e3e6bc3bc4898f4bd70f2aab7e09eedb7bf9e34c",
+      "promptHash": "bce507b1fb8dcd0f21a4ebf9d12db68a873a03f223d70fe0ab459cbdf64d2542",
+      "time": "2026-12-17T07:15:27.121364+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 6358,
+      "sha256": "cb5274288039e0dcb665c14471b7d1017dc66ac8996eec03b77136525807e2b8",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "strategist",
+      "stage": "strategist",
+      "kind": "research",
+      "inputHash": "c52bc04a00c6d418e05875688a7bd66679ebaf9bc882da4cb4db4500ff561696",
+      "promptHash": "bce507b1fb8dcd0f21a4ebf9d12db68a873a03f223d70fe0ab459cbdf64d2542",
+      "time": "2026-12-17T07:15:30.847409+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 6376,
+      "sha256": "ae8ad2b994436f372d89d62ef9daea208573161272199b9c4a18001ebb70458e",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "risk",
+      "stage": "risk",
+      "kind": "research",
+      "inputHash": "f9692855435d33e6ad6cb010679cbc52b592a51038143c7bcda6047e00ddaed9",
+      "promptHash": "aef04ee588418e2fdb1425fcc8b1c574aa1a49a120789484b7d6d369014c6fc6",
+      "time": "2026-12-17T07:15:34.641245+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 7807,
+      "sha256": "1732e01eadbbcdbf40119f7e4083e0f419bd2f2b4b25591c403ad6d8c74dee20",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "cio",
+      "stage": "report",
+      "kind": "research",
+      "inputHash": "e2b6670e9224a8e0064173d7e8416112cbeaa8db5f7dbbdb648059015348ff94",
+      "promptHash": "a4f27c7bd42dc5d15961cb536db152c2797db9693171aa9743da9bb040850062",
+      "time": "2026-12-17T07:15:37.931262+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 7809,
+      "sha256": "36b1a114f2350fdd35ee232e1370866cf98d2b0c0f7cfe3a60e511afa76575ae",
+      "fallbackAttempts": []
+    }
+  ],
+  "tools": [
+    {
+      "tool": "lookup",
+      "requested": [
+        [
+          "UNRATE",
+          "PAYEMS",
+          "CPIAUCSL",
+          "CPILFESL",
+          "DGS3MO",
+          "DGS2",
+          "DGS5",
+          "DGS10",
+          "DFII10"
+        ],
+        [
+          "DGS3MO",
+          "DGS2",
+          "DGS5",
+          "DGS10",
+          "CPIAUCSL",
+          "DFII10",
+          "PAYEMS",
+          "CPILFESL",
+          "VTI_PE",
+          "VTI_EARNINGS",
+          "MCHI_PE",
+          "MCHI_EARNINGS",
+          "CGB_3M",
+          "CN_CPI",
+          "GOLD_SPOT",
+          "COMMODITY_BROAD"
+        ]
+      ],
+      "supplemental": [],
+      "returned": [
+        "CPIAUCSL",
+        "CPILFESL",
+        "DFII10",
+        "DGS10",
+        "DGS2",
+        "DGS3MO",
+        "DGS5",
+        "PAYEMS",
+        "UNRATE"
+      ],
+      "time": "2026-12-17T07:14:42.033276+00:00"
+    },
+    {
+      "tool": "optimize",
+      "time": "2026-12-17T07:15:34.637332+00:00",
+      "digest": "48745e9d67fbdf01a196d46ff9155e12e76069c59efb68bc512b32c279a0b892"
+    }
+  ],
+  "ratings": {
+    "Equity": {
+      "proposedScore": null,
+      "proposedBasis": "NOT_RATED",
+      "validatedScore": null,
+      "reason": null,
+      "support": [
+        "DGS10",
+        "DGS2",
+        "DGS5",
+        "UNRATE"
+      ],
+      "contrary": [
+        "CPILFESL",
+        "PAYEMS"
+      ],
+      "committeeScore": null,
+      "portfolioInputScore": null
+    },
+    "Government": {
+      "proposedScore": null,
+      "proposedBasis": "MACRO_ONLY",
+      "validatedScore": null,
+      "reason": null,
+      "support": [
+        "CPIAUCSL",
+        "DFII10",
+        "DGS10",
+        "DGS2",
+        "DGS5"
+      ],
+      "contrary": [
+        "CPILFESL",
+        "DGS3MO",
+        "PAYEMS"
+      ],
+      "committeeScore": null,
+      "portfolioInputScore": null
+    },
+    "Gold": {
+      "proposedScore": null,
+      "proposedBasis": "MACRO_ONLY",
+      "validatedScore": null,
+      "reason": null,
+      "support": [
+        "CPIAUCSL",
+        "DFII10",
+        "DGS5"
+      ],
+      "contrary": [
+        "CPILFESL",
+        "PAYEMS"
+      ],
+      "committeeScore": null,
+      "portfolioInputScore": null
+    },
+    "Commodities": {
+      "proposedScore": null,
+      "proposedBasis": "MACRO_ONLY",
+      "validatedScore": null,
+      "reason": null,
+      "support": [
+        "CPIAUCSL"
+      ],
+      "contrary": [],
+      "committeeScore": null,
+      "portfolioInputScore": null
+    },
+    "Cash": {
+      "proposedScore": null,
+      "proposedBasis": "MACRO_ONLY",
+      "validatedScore": null,
+      "reason": null,
+      "support": [
+        "CPIAUCSL"
+      ],
+      "contrary": [
+        "CPILFESL",
+        "DGS3MO"
+      ],
+      "committeeScore": null,
+      "portfolioInputScore": null
+    },
+    "UST": {
+      "proposedScore": null,
+      "proposedBasis": "MACRO_ONLY",
+      "validatedScore": null,
+      "reason": null,
+      "support": [
+        "DFII10",
+        "DGS10",
+        "DGS2",
+        "DGS5"
+      ],
+      "contrary": [
+        "DGS3MO"
+      ],
+      "committeeScore": null,
+      "portfolioInputScore": null
+    }
+  },
+  "risk": "PASS",
+  "financialChecks": {
+    "budget": true,
+    "volatility": true,
+    "weights": true,
+    "active": true,
+    "stress": true
+  },
+  "tactical": false
+}

@@ -1,0 +1,151 @@
+{
+  "country": "US",
+  "mode": "synthetic portfolio and live approved public research",
+  "stage": "committee",
+  "status": "BLOCKED",
+  "error": "No new observations for requested mandatory supplement",
+  "calls": [
+    {
+      "role": "cio",
+      "stage": "plan",
+      "kind": "research",
+      "inputHash": "8169b5ba461b2ab764bed73c0017cd43db6d94d66e50ecb3cfa9efe96dc8ff7b",
+      "promptHash": "5e14dbae1f9f32da803744d41cdb5764b7c85af5f9072e2300e54e0ce276b89a",
+      "time": "2026-12-17T07:15:43.669760+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 957,
+      "sha256": "4469c526134b461b5b6dcbb72c6938a8e54a25fae57967b3626f1eea61f53dc7",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "function",
+      "inputHash": "c40e36fb9af9db2cb2ae86fc2894fb912cd4e81e846340cc26f823f5e0ad6a80",
+      "promptHash": "b46207d81303ccc477d9cee29ef8d7bc86719f316cd39455bb3093c946b4ef72",
+      "time": "2026-12-17T07:15:49.891668+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 950,
+      "sha256": "e86143a8e45f449e6b181d16ab812da2d03a9280e6a174a4b914ebc37c9327c6",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "function",
+      "inputHash": "5873cc2dc3cc08ae6bdfefa51b8f45443039e30878d201a1e8d69d898a9db277",
+      "promptHash": "c041f0898065f907326697cefba448fcab18d36dd29f1e5f61bae84e9bae7e3d",
+      "time": "2026-12-17T07:15:49.893520+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 1165,
+      "sha256": "0fd1e3ba97a1a9106784292f104ab9bc5ba8c8e7205c173aa943e7e29a5e41c5",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "research",
+      "inputHash": "0690daa3cae02349277b8d1367fdb9cbebaf5aef5feb2f9d9dcf718827540faa",
+      "promptHash": "9fbd80f682597dbe2adceab31f7afa60ab93f9ffd6a57117e704c6bdc2652301",
+      "time": "2026-12-17T07:15:53.832436+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 3369,
+      "sha256": "54cf374f3565cb7af347d66dbfc718827dd0d014d261315e50f362f89d53b63b",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "research",
+      "inputHash": "5d745a1f050965ebfd25ee5b2695b58559bc356fd448dfd1477060f874fe4203",
+      "promptHash": "efa89b1f4d46ff5967a104823a49ce0e9e70a93309c4f91108799ade0f886a3e",
+      "time": "2026-12-17T07:16:05.258610+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 5284,
+      "sha256": "f8b500859b5425b3ff0e57538b677c80821609b38bd97bf121c9360b603d02a7",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "cio",
+      "stage": "committee",
+      "kind": "research",
+      "inputHash": "ca1c7d763602b2388c6199bec73b7a839704ab33dc9a065995a16a315d65dc77",
+      "promptHash": "8faba9d85c5eeb61ea0f9ae3ff57d017be7f96a4ad0d11c465ff15f2b9030770",
+      "time": "2026-12-17T07:16:17.813063+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 6233,
+      "sha256": "151a7afea36ed12b938cfdd95314ca5d3a69895ee28bbbf277e4d0b0b0dc5436",
+      "fallbackAttempts": []
+    }
+  ],
+  "tools": [
+    {
+      "tool": "lookup",
+      "requested": [
+        [
+          "UNRATE",
+          "CPIAUCSL",
+          "DGS3MO",
+          "DGS2",
+          "DGS5",
+          "DGS10",
+          "DFII10",
+          "PAYEMS",
+          "CPILFESL"
+        ],
+        [
+          "DGS3MO",
+          "DGS2",
+          "DGS5",
+          "DGS10",
+          "CPIAUCSL",
+          "DFII10",
+          "PAYEMS",
+          "CPILFESL",
+          "VTI_PE",
+          "VTI_EARNINGS",
+          "MCHI_PE",
+          "MCHI_EARNINGS",
+          "CGB_3M",
+          "CN_CPI",
+          "GOLD_SPOT",
+          "COMMODITY_BROAD"
+        ]
+      ],
+      "supplemental": [],
+      "returned": [
+        "CPIAUCSL",
+        "CPILFESL",
+        "DFII10",
+        "DGS10",
+        "DGS2",
+        "DGS3MO",
+        "DGS5",
+        "PAYEMS",
+        "UNRATE"
+      ],
+      "time": "2026-12-17T07:15:53.826862+00:00"
+    },
+    {
+      "tool": "research-supplement",
+      "requested": [
+        "GOLD_SPOT",
+        "COMMODITY_BROAD",
+        "VTI_EARNINGS",
+        "VTI_PE"
+      ],
+      "returned": [],
+      "time": "2026-12-17T07:16:26.501102+00:00"
+    }
+  ],
+  "ratings": {},
+  "risk": null,
+  "financialChecks": null,
+  "tactical": false
+}

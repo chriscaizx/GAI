@@ -30,7 +30,11 @@ BUNDLES = ("DGS3MO", "DGS2", "DGS5", "DGS10", "DFII10", "CPIAUCSL", "CPILFESL", 
 def external_observations(requested):
     keys = list(dict.fromkeys([*requested, *BUNDLES]))
     official = collect_official(key for key in keys if key not in SERIES)
-    return official + read_reviewed()
+    reviewed = read_reviewed()
+    present = {row["id"] for row in reviewed}
+    unavailable = [{"id": key, "status": "unavailable"} for key in keys
+                   if key in SERIES and key not in present]
+    return official + reviewed + unavailable
 
 
 class ReleaseLinks(HTMLParser):

@@ -160,7 +160,7 @@ class Session:
                      coverage=self.keys,coveragePolicy=review_policy(self.withheld),observations=facts,observedChanges=derived(a.get("lookup",[])),requiredFields=spec(SCHEMA[stage]),
                      format='All fields required. Text strings 3-350 chars. evidence arrays of exact indicator codes. scores object keyed by coverage. Keep each asset text under twelve words. No numerical claims.')
         if active:
-            payload['availability']=[v['id'] for v in a.get('lookup',[]) if v['status']=='unavailable']
+            payload['availability']=sorted(OFFICIAL_CAT.keys()-{v['id'] for v in facts})
             payload['scopeNotes']='Use the eligible observations and per-asset evidence scopes. Disclose absent regions. No fabricated values or rankings. UST refers only to the IEF sleeve; never carry it over to global Government. USD Cash can assess opportunity cost, never actual investor cash return.'
         for k in dict(plan=[],macro=['plan'],assets=['plan','macro'],committee=['plan','macro','assets'],
                       strategist=['macro','assets','committee'],risk=['macro','assets','committee','strategist'],
@@ -207,7 +207,9 @@ class Session:
             payload['format'] += ' Follow observedChanges. When unemployment falls, do not describe observed jobs or growth weakness based on that indicator. Place unsupported downside hypotheses only in the bear scenario.'
         if stage=='committee':payload['format']+=' scores is an object mapping ONLY every class coverage key to the integer proposed in views, or null where the view is marked not rated. A null score is explicit insufficient evidence, distinct from evidenced Neutral 0. PASS or PASS_WITH_LIMITATIONS must keep the validated scores including nulls. Use PASS_WITH_LIMITATIONS when unavailable direct evidence is adequately disclosed. An eligibility adjustment only withholds the score. Still require revision for unsupported narrative conclusions; if inconsistent or unsupported request REVISE. supplementalCodes may request up to four useful unobserved allowlisted codes on REVISE, otherwise [].'
         if stage=='committee':
-            payload['supplementalAllowlist']=sorted(OFFICIAL_CAT.keys()-{v['id'] for v in facts})
+            checked={v['id'] for v in a.get('lookup', [])}
+            payload['supplementalAllowlist']=sorted(FIRST_PARTY_CAT.keys()-checked)
+            payload['format'] += ' Only supplementalAllowlist may be requested. Disclose unavailable evidence for null ratings without requesting it again.'
         if stage in ('committee','risk'):payload['format']+=' owner is always one of macro, assets, strategist even on PASS. Prioritize the actual responsible author. repair string "none" for PASS.'
         if stage in ('committee','risk') and self.r['repairs']:
             payload['review']={'instruction':'Explicitly check the requested correction in current artifacts and explain resolution in reason. REVISE or BLOCKED if unresolved.', 'finding':payload['repair'] if 'repair' in payload else {k:self.r['repairs'][-1][k] for k in ('problem','requiredRepair','evidence')}}
@@ -217,6 +219,8 @@ class Session:
                 ids={v['id'] for v in facts}
                 if stage=='assets':response=decode_evidence(response,ids)
                 x=validate(stage,response,ids,self.keys)
+                if stage=='committee' and set(x['supplementalCodes'])-set(payload['supplementalAllowlist']):
+                    raise ValueError('Supplement unavailable. Use no supplemental codes outside the current allowlist. Review existing evidence and disclose gaps for null scores.')
                 if stage=='assets':
                     for view in x['views']:
                         view['quality']=assess(view,a['lookup'],self.r['created'][:10],scoped=active)

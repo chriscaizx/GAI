@@ -169,8 +169,10 @@ def summarize_scope(asset, rows, asof, country, *, scoped=False, supports=None):
             has_support = (has_support and "CGB_3M" in cited
                            and {"short-rate", "inflation"} <= families)
             corroborated = True
+        candidates = sorted(code for code, spec in SERIES.items() if spec[:2] == (asset_class, scope))
         result.update(
             direct=sorted(direct),
+            missing=[code for code in candidates if code not in direct],
             state="direct" if has_support and corroborated else "macro" if result["macro"] else "insufficient",
             strongAllowed=asset_class == "Equity" and has_support and {"valuation", "earnings"} <= families,
         )
@@ -215,8 +217,13 @@ def review_proposed_rating(view, rows, asof, country, *, scoped=False):
         else:
             quality["confidence"] = "Medium" if basis == "FUNDAMENTAL" or score == 0 else "Low"
         view["ratingBasis"] = basis
+        if score is None:
+            reason = view.get("limits", "Analyst abstained.") if coverage["state"] == "direct" else (
+                "Missing scope-matched direct evidence and corroboration."
+            )
         view["ratingAudit"] = dict(proposedScore=score, proposedBasis=requested,
                                    validatedScore=view["score"], reason=reason,
+                                   missing=coverage.get("missing", []),
                                    support=sorted(cited), contrary=sorted(view.get("contrary", [])))
         return
     coverage = scoped_evidence(view["asset"], selected, asof, country, supports=cited) if scoped else None
