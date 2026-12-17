@@ -15,7 +15,10 @@
               "DGS2",
               "DGS5",
               "DGS10",
-              "CPIAUCSL"
+              "CPIAUCSL",
+              "DFII10",
+              "PAYEMS",
+              "CPILFESL"
             ]
           }
         }

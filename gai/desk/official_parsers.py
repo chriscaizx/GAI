@@ -9,8 +9,9 @@ def treasury_points(text, column):
     seen = set()
     out = []
     for row in rows:
-        raw_date = (row.get("Date") or "").strip()
-        raw_value = (row.get(column) or "").strip()
+        row = {str(k).strip().casefold(): v for k,v in row.items()}
+        raw_date = (row.get("date") or "").strip()
+        raw_value = (row.get(column.casefold()) or "").strip()
         if not raw_date or not raw_value:
             continue
         try:

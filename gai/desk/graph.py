@@ -8,13 +8,13 @@ def graph(ctx):
     while i < len(STAGES):
         stage = STAGES[i]
         v = ctx.call(stage)
-        if stage in REVIEW and v.get('status') in ('PASS', 'REVISE', 'BLOCKED'):
+        if stage in REVIEW and v.get('status') in ('PASS', 'PASS_WITH_LIMITATIONS', 'REVISE', 'BLOCKED'):
             st = v['status']
             if st == 'BLOCKED':
                 raise ValueError(f'BLOCKED at {stage}: {v.get("reason")}')
             if st == 'REVISE':
                 count = sum(1 for r in repairs if r.get('reviewStage') == stage)
-                if count >= 3:
+                if count >= getattr(ctx, 'repair_limits', {}).get(stage, 3):
                     raise ValueError(f'Repair cap exceeded at {stage}')
                 owner = 'assets' if stage=='committee' and v['owner']=='strategist' else v['owner']
                 start = STAGES.index(owner) if owner in STAGES else 0

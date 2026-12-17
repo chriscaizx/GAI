@@ -4,7 +4,7 @@ from datetime import datetime, timezone, timedelta
 from concurrent.futures import ThreadPoolExecutor
 from pydantic import ValidationError
 from .roles import ROOT,system,SCHEMA,ROLES,Book
-from .contracts import View
+from .contracts import View, REVIEWED
 from .graph import packet
 from .coverage_policy import split_coverage, supplement, review_policy
 from .scope import review_scope, simulated_limits
@@ -12,7 +12,8 @@ from .quality import assess,check_revision,check_ratings
 from .evidence_registry import review_proposed_rating, summarize_scope
 from .guard import check_evidence,derived,check_macro
 from .feeds import collect, CAT
-from .official_evidence import collect_official, CAT as OFFICIAL_CAT
+from .official_evidence import CAT as OFFICIAL_CAT
+from .research_hub22 import BUNDLES, external_observations
 from gai.registry import CLASS, EQUITIES, ACTIVE_CLASSES, ACTIVE_METHODOLOGY, validate_active
 
 def now():return datetime.now(timezone.utc)
@@ -22,6 +23,12 @@ def coverage(p, active=False):
         validate_active(p['country'], p['classes'])
         return list(ACTIVE_CLASSES)+[i for i in EQUITIES if i not in p['exclude'] and 'Equity' in p['classes']]
     return list(dict.fromkeys(CLASS))+[i for i in EQUITIES if i not in p['exclude'] and 'Equity' in p['classes']]
+
+def research_coverage(profile, active):
+    keys=coverage(profile, active=active)
+    if active and 'Government' in profile['classes'] and 'UST' not in profile['exclude']:
+        keys.append('UST')
+    return keys
 
 def spec(cls):
     props=cls.model_json_schema()['properties']
@@ -52,17 +59,24 @@ def validate(stage,out,ids,keys):
                 raise ValueError('Unsupported projection or link')
     if stage=='assets' and sorted(a['asset'] for a in x['views'])!=sorted(keys):
         raise ValueError('Each coverage key must appear exactly once')
-    if stage=='committee' and x['status']=='PASS' and set(x['scores'])!=set(keys):
-        raise ValueError('Incomplete rating decision')
+    if stage=='committee':
+        if x['status'] in REVIEWED and set(x['scores'])!=set(keys):
+            raise ValueError('Incomplete rating decision')
+        if x['supplementalCodes'] and (x['status']!='REVISE' or
+                set(x['supplementalCodes'])-OFFICIAL_CAT.keys()):
+            raise ValueError('Supplemental codes require REVISE and first-party allowlist membership')
+
     return x
 
 class Session:
+    repair_limits = {'committee': 2, 'risk': 3}
+
     def __init__(self,r,save,model,cancel):
         self.r,self.save,self.model,self.cancel=r,save,model,cancel
         self.lock=threading.RLock()
         self.a=r['artifacts']
         self.p=r['profile']
-        self.universe=coverage(self.p, active=r.get("methodology")==ACTIVE_METHODOLOGY)
+        self.universe=research_coverage(self.p, active=r.get("methodology")==ACTIVE_METHODOLOGY)
         self.keys,self.withheld=split_coverage(self.universe)
     def check(self):
         if self.cancel.is_set():raise InterruptedError
@@ -115,8 +129,8 @@ class Session:
             allowed.update(json.loads((ROOT/(role+'.json')).read_text())[0]['parameters']['properties']['codes']['items']['enum'])
         requested=requests[0]+requests[1]
         if active:
-            codes=list(dict.fromkeys([*requested,'DGS3MO','DGS2','DGS10']))
-            observations=collect_official(codes)
+            codes=list(dict.fromkeys([*requested,*BUNDLES]))
+            observations=external_observations(requested)
         else:
             codes=supplement(self.p['country'],self.universe,allowed.intersection(CAT),requested)
             observations=collect(codes)
@@ -130,7 +144,7 @@ class Session:
         active=self.r.get('methodology')==ACTIVE_METHODOLOGY
         if active and 'lookup' in a:
             check_evidence(a['lookup'],now(),external=True)
-        facts=[{k:v for k,v in x.items() if k in ('id','indicator','unit','date','previousDate','value','previous','source','originalSeries')}
+        facts=[{k:v for k,v in x.items() if k in ('id','indicator','unit','date','previousDate','value','previous','source','originalSeries','frequency','releaseDate','retrieved')}
                for x in a.get('lookup',[]) if x['status']=='observed']
         payload=dict(date=self.r['created'][:10],profile={k:p[k] for k in ('country','risk','horizon','classes','exclude','method')},
                      liquidityRequired=bool(p['reserve'] or p['liquidity']),goalBand='higher' if p['target']>.08 else 'standard',lossScreen=p['loss'] is not None,
@@ -138,7 +152,7 @@ class Session:
                      format='All fields required. Text strings 3-350 chars. evidence arrays of exact indicator codes. scores object keyed by coverage. Keep each asset text under twelve words. No numerical claims.')
         if active:
             payload['availability']=[v['id'] for v in a.get('lookup',[]) if v['status']=='unavailable']
-            payload['scopeNotes']='This approved catalog contains US first-party observations only. Disclose missing China and rest-of-world observations. No fabricated values or rankings.'
+            payload['scopeNotes']='This approved catalog contains US first-party observations only. Disclose missing China and rest-of-world observations. No fabricated values or rankings. UST refers only to the IEF sleeve; never carry it over to global Government. USD Cash can assess opportunity cost, never actual investor cash return.'
         for k in dict(plan=[],macro=['plan'],assets=['plan','macro'],committee=['plan','macro','assets'],
                       strategist=['macro','assets','committee'],risk=['macro','assets','committee','strategist'],
                       report=['macro','assets','committee','strategist','risk'])[stage]:
@@ -175,14 +189,16 @@ class Session:
             fields['signals']='object mapping each relevant observed ID to support or counter'
             payload['format']='Return JSON with views and scenarios. One row per exact coverage key. Each text 3-8 words. Each signals is a JSON object. For missing evidence set score null, signals {}, and describe the gap. Give support only when a matching observation is present. Add counter entries for opposing indications when observed. Keys only from permittedEvidence. No separate evidence or contrary fields. Only assess the requested asset classes. Scope proxy views to documented transmission channels and disclose missing direct inputs. Never claim local fundamentals from US data. No unsupported valuations. Apply repair instructions to scores. score is an integer -2 to 2, or null (not rated) when evidence is insufficient for that class; use null, never 0, for an unrated class. Neutral 0 requires sufficient evidenced quality; otherwise mark null.'
             payload['evidenceCoverage']={
-                k: summarize_scope(k,a['lookup'],self.r['created'][:10],p['country'])
+                k: summarize_scope(k,a['lookup'],self.r['created'][:10],p['country'],scoped=active)
                 for k in self.keys
             }
-            payload['format'] += ' Numeric scores require direct cited support in this scope. Use null for macro-only or insufficient evidence. Include contextual citations separately as research rationale.'
+            payload['format'] += ' Numeric scores require direct cited support in this scope. Use null for macro-only or insufficient evidence. Include contextual citations separately as research rationale. UST requires DGS2 and DGS10 as support plus same-date DGS5, DGS3MO or DFII10 as support or counter. USD Cash requires DGS3MO as support and headline or core CPI as support or counter. Use scores from -1 to 1 for these two scoped views. Explain tradeoffs; do not equate the cash proxy with earned return.'
             payload['exampleSignals']={payload['permittedEvidence'][0]:'support',payload['permittedEvidence'][1]:'counter'}
         if stage=='macro':
             payload['format'] += ' Follow observedChanges. When unemployment falls, do not describe observed jobs or growth weakness based on that indicator. Place unsupported downside hypotheses only in the bear scenario.'
-        if stage=='committee':payload['format']+=' scores is an object mapping ONLY every class coverage key to the integer proposed in views, or null where the view is marked not rated. A null score is explicit insufficient evidence, distinct from evidenced Neutral 0. PASS must keep the validated scores including nulls. An eligibility adjustment only withholds the score. Still require revision for unsupported narrative conclusions; if inconsistent or unsupported request REVISE.'
+        if stage=='committee':payload['format']+=' scores is an object mapping ONLY every class coverage key to the integer proposed in views, or null where the view is marked not rated. A null score is explicit insufficient evidence, distinct from evidenced Neutral 0. PASS or PASS_WITH_LIMITATIONS must keep the validated scores including nulls. Use PASS_WITH_LIMITATIONS when unavailable direct evidence is adequately disclosed. An eligibility adjustment only withholds the score. Still require revision for unsupported narrative conclusions; if inconsistent or unsupported request REVISE. supplementalCodes may request up to four useful unobserved allowlisted codes on REVISE, otherwise [].'
+        if stage=='committee':
+            payload['supplementalAllowlist']=sorted(OFFICIAL_CAT.keys()-{v['id'] for v in facts})
         if stage in ('committee','risk'):payload['format']+=' owner is always one of macro, assets, strategist even on PASS. Prioritize the actual responsible author. repair string "none" for PASS.'
         if stage in ('committee','risk') and self.r['repairs']:
             payload['review']={'instruction':'Explicitly check the requested correction in current artifacts and explain resolution in reason. REVISE or BLOCKED if unresolved.', 'finding':payload['repair'] if 'repair' in payload else {k:self.r['repairs'][-1][k] for k in ('problem','requiredRepair','evidence')}}
@@ -195,11 +211,11 @@ class Session:
                 if stage=='assets':
                     for view in x['views']:
                         view['quality']=assess(view,a['lookup'],self.r['created'][:10])
-                        review_proposed_rating(view,a['lookup'],self.r['created'][:10],p['country'])
+                        review_proposed_rating(view,a['lookup'],self.r['created'][:10],p['country'],scoped=active)
                     check_ratings(x['views'])
                 check_revision(stage,x,self.r['repairs'],digest)
                 if stage=='macro':check_macro(x,a['lookup'])
-                if stage=='committee' and x['status']=='PASS':
+                if stage=='committee' and x['status'] in REVIEWED:
                     if x['scores']!={v['asset']:v['score'] for v in a['assets']['views']} or x['cycle']!=a['macro']['cycle']:
                         raise ValueError('PASS must confirm proposed scores and cycle exactly. Otherwise REVISE.')
                 return x
@@ -238,6 +254,25 @@ class Session:
         notice['artifactId']=invalidate[0]
         notice['superseded']={k:digest(self.a[k]) for k in invalidate if k in self.a}
         self.r['repairs'].append(notice)
+        if stage=='committee' and v.get('supplementalCodes'):
+            from .official_evidence import collect_official
+            existing = {row['id']:row for row in self.a['lookup']}
+            attempted = {code for entry in self.r['tools'] if entry['tool']=='research-supplement'
+                         for code in entry['requested']}
+            codes = [code for code in dict.fromkeys(v['supplementalCodes'])
+                     if existing.get(code, {}).get('status')!='observed' and code not in attempted]
+            if not codes:
+                raise ValueError('Requested supplemental observations already checked')
+            added = [row for row in collect_official(codes) if row['status']=='observed']
+            check_evidence(added, now(), external=True)
+            self.r['tools'].append(dict(tool='research-supplement', requested=codes,
+                                       returned=[row['id'] for row in added], time=now().isoformat()))
+            if not added:
+                self.event('Supplement unavailable · no new evidence')
+                raise ValueError('No new observations for requested mandatory supplement')
+            existing.update({row['id']:row for row in added})
+            self.a['lookup'] = list(existing.values())
+            self.event('Supplement validated · '+', '.join(row['id'] for row in added))
         for k in invalidate:
             self.a.pop(k,None)
             if k in self.r['completed']:self.r['completed'].remove(k)

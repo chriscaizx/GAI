@@ -1,7 +1,8 @@
 """Single local operator. Private cases never enter durable storage without permission."""
 import os,uuid,threading,time
 from .store import Store
-from .research import Session,digest,now,coverage
+from .research import Session,digest,now,coverage,research_coverage
+from .contracts import REVIEWED
 from .coverage_policy import split_coverage
 from .graph import graph,STAGES
 from .model import Ark, endpoint
@@ -20,7 +21,7 @@ def fresh(p):
 
 def deliver(r):
     a=r['artifacts']
-    if not all(k in a for k in STAGES) or not all(a[k]['status']=='PASS' for k in ('committee','risk')):
+    if not all(k in a for k in STAGES) or a['committee']['status'] not in REVIEWED or a['risk']['status']!='PASS':
         raise ValueError('Incomplete reviews')
     snapshot=fresh(r['profile'])
     if r['snapshot']!=snapshot['hash']:raise ValueError('New snapshot. Restart.')
@@ -38,7 +39,7 @@ def deliver(r):
     from .finance import confidence
     from datetime import timedelta
     result={k:a[k] for k in STAGES}
-    keys,withheld=split_coverage(coverage(r['profile'], active=r.get('methodology')==ACTIVE_METHODOLOGY))
+    keys,withheld=split_coverage(research_coverage(r['profile'], active=r.get('methodology')==ACTIVE_METHODOLOGY))
     if set(a['committee']['scores'])!=set(keys):
         raise ValueError('Unverified class coverage')
     result['withheldRegions']=withheld
@@ -52,6 +53,8 @@ def deliver(r):
             view['approved']=view['ratingDecision']['status']=='APPROVED_RATING'
             if not view['approved']:
                 view['expiry']=None
+        result['sleeveRatings']=[v for v in result['ratings'] if v['asset']=='UST']
+        result['ratings']=[v for v in result['ratings'] if v['asset']!='UST']
     return result
 
 class Service:

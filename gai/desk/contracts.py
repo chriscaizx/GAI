@@ -68,8 +68,13 @@ class Verdict(Base):
     evidence: list[Text] = Field(min_length=1)
 
 
+REVIEWED = ("PASS", "PASS_WITH_LIMITATIONS")
+
+
 class Committee(Verdict):
+    status: Literal["PASS", "PASS_WITH_LIMITATIONS", "REVISE", "BLOCKED"]
     scores: dict[str, Rating]
+    supplementalCodes: list[str] = Field(default_factory=list, max_length=4)
     cycle: Literal["growth", "slowdown", "balanced"]
 
 

@@ -98,7 +98,7 @@ def check_revision(stage, artifact, repairs, digest):
     for packet in repairs:
         if packet['owner'] == stage and digest(artifact) == packet['superseded'].get(stage):
             raise ValueError("Unchanged repair")
-        if packet['reviewStage'] == stage and artifact['status'] == 'PASS':
+        if packet['reviewStage'] == stage and artifact['status'] in ('PASS', 'PASS_WITH_LIMITATIONS'):
             if not artifact.get('reason') or not artifact.get('evidence'):
                 raise ValueError("Missing reason or evidence")
     return True

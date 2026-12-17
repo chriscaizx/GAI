@@ -6,6 +6,7 @@ from typing import Mapping
 
 from .feeds import CAT
 from .official_evidence import REGISTRY
+from .sleeve22 import scoped_evidence
 
 SUPPORTED_CLASSES = frozenset({
     "Equity", "Government", "Credit", "Gold", "Commodities", "REITs", "Cash",
@@ -144,7 +145,10 @@ def classify(asset_class, scope, rows, asof, registry):
     return result
 
 
-def summarize_scope(asset, rows, asof, country):
+def summarize_scope(asset, rows, asof, country, *, scoped=False):
+    narrow = scoped_evidence(asset, rows, asof, country) if scoped else None
+    if narrow is not None:
+        return narrow
     scope = country if asset == "Cash" else "GLOBAL"
     result = classify(asset, scope, rows, asof, DEFAULT_REGISTRY)
     return dict(result, scope=scope)
@@ -159,12 +163,16 @@ def check_supported_rating(view, rows, asof, country):
     return result
 
 
-def review_proposed_rating(view, rows, asof, country):
+def review_proposed_rating(view, rows, asof, country, *, scoped=False):
     """Record an unsupported proposal as an abstention before committee review."""
     cited = set(view["evidence"])
-    coverage = summarize_scope(
-        view["asset"], [row for row in rows if row.get("id") in cited], asof, country,
-    )
+    selected = [row for row in rows if row.get("id") in cited | set(view.get("contrary", []))]
+    coverage = scoped_evidence(view["asset"], selected, asof, country, supports=cited) if scoped else None
+    if coverage is None:
+        coverage = summarize_scope(view["asset"], selected, asof, country)
+    elif coverage["state"] == "direct":
+        quality_confidence = view["quality"]
+        quality_confidence.update(confidence="Medium", reasons=["Scope-matched current first-party support and corroboration."])
     quality = view["quality"]
     quality["evidenceCoverage"] = coverage
     score = view["score"]
@@ -173,6 +181,8 @@ def review_proposed_rating(view, rows, asof, country):
     reason = None
     if coverage["state"] != "direct":
         reason = "Cited observations do not directly cover this asset and scope."
+    elif abs(score) == 2 and coverage.get("strongAllowed") is False:
+        reason = "Strong scores require verified product and valuation evidence."
     elif score == 0 and quality.get("confidence") != "Medium":
         reason = "A neutral rating requires stronger corroboration."
     if reason:

@@ -3,7 +3,7 @@ from gai.universe import CODES
 IDS   = "US CN GB EU JP DM EM UST GOV IG GOLD CMD REIT CASH".split()
 CLASS = ['Equity']*7 + ['Government']*2 + ['Credit','Gold','Commodities','REITs','Cash']
 BASES = {'US':'USD','CN':'CNY','GB':'GBP'}
-ACTIVE_METHODOLOGY = "1.0-five-asset"
+ACTIVE_METHODOLOGY = "2.2-five-asset"
 ACTIVE_BASES = ('US', 'CN')
 ACTIVE_CLASSES = ('Equity', 'Government', 'Gold', 'Commodities', 'Cash')
 NAMES = 'US equity|China broad (MCHI)|UK equity|Euro area|Japan equity|Canada|EM ex China|US Treasury 7–10y|Ex-US sovereign|USD IG credit|Gold|Broad commodities|Global REITs|Local cash'.split('|')

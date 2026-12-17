@@ -9,6 +9,7 @@ import requests
 from .official_parsers import bls_points, treasury_points
 
 TREASURY = 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={year}&page&_format=csv'
+TREASURY_REAL = TREASURY.replace('daily_treasury_yield_curve', 'daily_treasury_real_yield_curve')
 BLS = 'https://api.bls.gov/publicAPI/v2/timeseries/data/'
 TREASURY_TERMS = 'https://home.treasury.gov/subfooter/site-policies-and-notices'
 BLS_TERMS = 'https://www.bls.gov/opub/copyright-information.htm'
@@ -43,6 +44,11 @@ def _bls(series, name, unit):
 
 
 REGISTRY = {
+    'DFII10': EvidencePermission('TreasuryReal','U.S. Treasury','10 YR',TREASURY_REAL,
+        TREASURY_TERMS,'treasury-real-official-v1','US 10-year real par yield from TIPS', '%', 'daily',
+        True, True, True, False),
+    'PAYEMS': _bls('CES0000000001', 'US seasonally adjusted nonfarm payroll employment', 'thousands'),
+    'CPILFESL': _bls('CUSR0000SA0L1E', 'US CPI less food and energy, seasonally adjusted', 'index'),
     'DGS3MO': _treasury('3 Mo', 'US Treasury three-month par yield'),
     'DGS2': _treasury('2 Yr', 'US Treasury two-year par yield'),
     'DGS5': _treasury('5 Yr', 'US Treasury five-year par yield'),
@@ -59,7 +65,7 @@ def allowed_for_model(row):
     spec = REGISTRY.get(row.get('id'))
     if spec is None or not spec.external_model:
         return False
-    if spec.provider=='Treasury':
+    if spec.provider.startswith('Treasury'):
         year = str(row.get('date',''))[:4]
         if not year.isascii() or len(year)!=4 or not year.isdigit():
             return False
@@ -74,8 +80,9 @@ def allowed_for_model(row):
 
 
 def _download(provider, stamp):
-    if provider == 'Treasury':
-        url = TREASURY.format(year=stamp.year)
+    if provider in ('Treasury','TreasuryReal'):
+        template=TREASURY if provider=='Treasury' else TREASURY_REAL
+        url=template.format(year=stamp.year)
         response = requests.get(url, timeout=12)
         response.raise_for_status()
         return url, response.text
@@ -120,7 +127,7 @@ def collect_official(keys):
             batch = batches[spec.provider]
             if batch:
                 url, payload, retrieved = batch
-                points = (treasury_points(payload,spec.series) if spec.provider=='Treasury'
+                points = (treasury_points(payload,spec.series) if spec.provider.startswith('Treasury')
                           else bls_points(payload,spec.series))
                 points = [(d,v) for d,v in points if d<=retrieved.date()]
                 gap = 20 if spec.frequency=='daily' else 1

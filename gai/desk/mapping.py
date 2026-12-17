@@ -33,6 +33,14 @@ def tilt(s, classes, ids, scores, budget):
         if total>0:delta[cls==c]=s[cls==c]*d/total
     eq=cls=='Equity'
     delta[eq]+=balanced([scores.get(k) for k in np.array(ids)[eq]],(s+delta)[eq],.005*budget)
+    invested=np.array(ids)
+    if scores.get('Government') is None and 'UST' in scores and 'Cash' in scores:
+        # An approved US Treasury sleeve may pair only with approved local cash.
+        # The remaining international sovereign proxies stay at strategic weights.
+        pair=np.isin(invested,['UST','CASH'])
+        if pair.sum()==2 and not np.any(np.abs(delta[pair])>1e-12):
+            scoped_scores=[scores['Cash' if k=='CASH' else k] for k in invested[pair]]
+            delta[pair]+=balanced(scoped_scores,s[pair],.005*budget)
     return delta
 
 def scenarios(w, classes, capital, cycle):
