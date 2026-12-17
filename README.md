@@ -19,6 +19,8 @@ GAI_ARK_PRIMARY=coze GAI_PORT=8817 ../../.venv/bin/python run.py
 
 Open `http://127.0.0.1:8817/`. Demo uses real public research and simulated portfolio history. Add `--market` only with a configured iFinD token and local market-data permission. Research can proceed when market history is unavailable, with allocation withheld until the local risk checks have a verified history. `GAI_RESEARCH_VERSION=2.2-five-asset` selects the prior desk for comparison.
 
+For a paused study, use **Resume** in the Research Desk to continue from the saved stage. A changed portfolio or outdated research requires a fresh study. Ark defaults to 60 seconds for planning and search, 120 for macro, strategy and final reporting, and 180 for asset and risk review. Override individual stages with `GAI_ARK_TIMEOUT_<STAGE>` using `PLAN`, `SEARCH`, `MACRO`, `ASSETS`, `STRATEGIST`, `RISK` or `REPORT`. Retries and configured fallback routes share the run budget. Public search indexes selected official publishers.
+
 ## Course demo and local acceptance
 
 The bundled World Bank Pink Sheet snapshot includes the gold spot monthly average, the broad commodity index, and its energy, agriculture, and metals and minerals subindices. It uses October and November 2026 observations from the December 2 release. It expires on January 4, 2027. Replace expired data through the reviewed evidence file. The commodity indices describe prices in USD rather than returns earned by a fund. [World Bank Commodity Markets](https://www.worldbank.org/en/research/commodity-markets) · [Dataset use terms](https://data.worldbank.org/summary-terms-of-use).

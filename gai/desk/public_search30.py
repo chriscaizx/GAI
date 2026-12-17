@@ -18,6 +18,20 @@ FEEDS = {
     "BEA": "https://apps.bea.gov/rss/rss.xml",
     "ECB": "https://www.ecb.europa.eu/rss/press.html",
 }
+PUBLIC_BRIEFS = (
+    dict(title="China macroeconomic outlook and domestic demand",
+         summary="The East Asia and Pacific update describes weak domestic demand in China and projects slower growth in 2027.",
+         date="2026-10-06", publisher="World Bank",
+         url="https://www.worldbank.org/en/publication/east-asia-and-pacific-economic-update"),
+    dict(title="PBOC China monetary policy implementation",
+         summary="The third-quarter central bank report discusses a moderately accommodative policy stance and the loan-pricing benchmark framework.",
+         date="2026-11-23", publisher="People’s Bank of China, hosted by Ministry of Commerce",
+         url="https://cif.mofcom.gov.cn/cif/html/upload/20261123141508627_2026%E5%B9%B4%E7%AC%AC%E4%B8%89%E5%AD%A3%E5%BA%A6%E4%B8%AD%E5%9B%BD%E8%B4%A7%E5%B8%81%E6%94%BF%E7%AD%96%E6%89%A7%E8%A1%8C%E6%8A%A5%E5%91%8A.pdf"),
+    dict(title="Global equity earnings, concentration and government bond yields",
+         summary="The IMF finds corporate earnings have supported equities and identifies technology concentration and sovereign yield shocks as financial risks.",
+         date="2026-10-13", publisher="IMF",
+         url="https://www.imf.org/en/publications/gfsr/issues/2026/10/13/global-financial-stability-report-october-2026/"),
+)
 LINK_DOMAINS = {"www.federalreserve.gov", "www.bea.gov", "apps.bea.gov", "www.ecb.europa.eu"}
 
 
@@ -81,7 +95,7 @@ def _documents(bucket):
     with ThreadPoolExecutor(max_workers=4) as pool:
         futures = [pool.submit(_feed, item) for item in FEEDS.items()]
         data_future = pool.submit(external_observations, ["UNRATE"])
-        raw = [row for future in futures for row in future.result()]
+        raw = list(PUBLIC_BRIEFS) + [row for future in futures for row in future.result()]
         try:
             for item in data_future.result():
                 if not check_evidence([item], now(), external=True):

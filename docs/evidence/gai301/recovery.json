@@ -1,0 +1,83 @@
+{
+  "incident": {
+    "run": "10647577c8df4b1ca77d80fb9ce83c39",
+    "stage": "risk",
+    "legacy_timeout_seconds": 90,
+    "observed_seconds": 90.018629,
+    "failure": "timeout",
+    "first_recovery_verdict": "REVISE",
+    "repair": "Validated complete strategy text without truncation and supplied scenario assumptions and simulated allocation details to independent risk review."
+  },
+  "model_development": {
+    "task": "GAI301 regression test scenarios",
+    "model": "coze-2-2-turbo-261215",
+    "status": "incomplete",
+    "tokens": 519,
+    "outcome": "Partial suggestions. Regression tests integrated and executed locally."
+  },
+  "verification": {
+    "status": "VERIFIED",
+    "completed": [
+      "plan",
+      "macro",
+      "assets",
+      "strategist",
+      "portfolio",
+      "risk",
+      "report"
+    ],
+    "preserved_artifact_hashes": {
+      "plan": "001b3acbcaabc88b9a676d7b12d7ef9c2e0287a9c1c1c1c06d97a7fe8acfcfea",
+      "macro": "0a8557e3df12adda045e23a70987b3d63aaa63992d628ab812aeb0c2a777c107",
+      "assets": "2ca53cb29f02825d91c347cfa233b2ae501ee75a88905c8be8c8dcb8b2beeff4"
+    },
+    "risk_verdict": "PASS",
+    "local_financial_checks": {
+      "budget": true,
+      "volatility": true,
+      "weights": true,
+      "active": true,
+      "stress": true
+    },
+    "final_report_present": true,
+    "real_calls": [
+      {
+        "stage": "strategist",
+        "model": "coze-2-2-turbo-261215",
+        "responseStatus": "completed",
+        "tokens": 2397,
+        "durationSeconds": 5.743,
+        "sha256": "aa52dac92b50df59646afbd88dec9ad5ee7c86953d08c0292c85a22ee9a046fd"
+      },
+      {
+        "stage": "risk",
+        "model": "coze-2-2-turbo-261215",
+        "responseStatus": "completed",
+        "tokens": 3620,
+        "durationSeconds": 3.066,
+        "sha256": "1325d9fbf25c8ab2f998f170ce68343d98af9af20345c2b8893be191f7280071"
+      },
+      {
+        "stage": "report",
+        "model": "coze-2-2-turbo-261215",
+        "responseStatus": "completed",
+        "tokens": 3148,
+        "durationSeconds": 7.31,
+        "sha256": "70843a2ee32cd3140251e47ecf409f629b2bb22867403128d406c2505e424350"
+      },
+      {
+        "stage": "report",
+        "model": "coze-2-2-turbo-261215",
+        "responseStatus": "completed",
+        "tokens": 2861,
+        "durationSeconds": 4.649,
+        "sha256": "a75dbc730bb24511513bf26ed990b421368a4d87dfcbeb4d01533b29583af94c"
+      }
+    ],
+    "data_scope": "Public research with synthetic portfolio history",
+    "pytest_passed": 153,
+    "production_build": "passed",
+    "local_homepage_and_result_api": "verified",
+    "browser": "Browser access host unavailable"
+  }
+}

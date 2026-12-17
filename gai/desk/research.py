@@ -3,6 +3,7 @@ import hashlib, json, threading, os, re, time
 from datetime import datetime, timezone, timedelta
 from concurrent.futures import ThreadPoolExecutor
 from pydantic import ValidationError
+from .model import Ark, ArkUnavailable
 from .roles import ROOT,system,SCHEMA,ROLES,Book
 from .contracts import View, REVIEWED
 from .graph import packet
@@ -99,27 +100,53 @@ class Session:
     def instructions(self, stage, tool):
         return system(stage, tool)
 
-    def ask(self,stage,data,tool=None):
+    def calls_used(self):
+        return sum(call.get("attemptsUsed", 1) for call in self.r["calls"])
+
+    def ask(self,stage,data,tool=None, *, phase=None, schema=None, validator=None):
         sys=self.instructions(stage, bool(tool))
         with self.lock:
             self.check()
             r=self.r
-            if len(r['calls'])>=r['budget']:raise ValueError('Call budget exhausted')
+            remaining = r['budget'] - self.calls_used()
+            if remaining<=0:raise ValueError('Call budget exhausted')
             rec=dict(role=ROLES[stage],stage=stage,kind='function' if tool else 'research',
                      inputHash=digest(data),promptHash=digest(sys),time=now().isoformat(),status='submitted')
             r['calls'].append(rec)
             self.event(ROLES[stage]+' · '+rec['kind']+' submitted')
+        started = time.monotonic()
+        limit = 384 if tool or phase == 'search' else 6500 if stage=='assets' else 3200 if stage=='macro' else 1800
         try:
-            out,info=self.model.ask(sys,data,384 if tool else 6500 if stage=='assets' else 3200 if stage=='macro' else 1800,tool)
-        except Exception as exc:
+            if isinstance(self.model, Ark):
+                out,info=self.model.ask(sys,data,limit,tool,stage=phase or stage,deadline=r['deadline'],
+                                        max_attempts=remaining,schema=schema,validator=validator)
+            else:
+                out,info=self.model.ask(sys,data,limit,tool)
+                if validator:
+                    out = validator(out)
+        except ArkUnavailable as exc:
             with self.lock:
-                rec.update(status='failed')
-                if getattr(exc, 'attempts', None):
-                    rec['fallbackAttempts'] = exc.attempts
-                self.event('Model or JSON error')
-            raise RuntimeError('Model unavailable or unreadable response') from None
+                rec.update(status='failed',errorCode=exc.code,durationSeconds=round(time.monotonic()-started,3),
+                           attemptsUsed=sum(not a.get('skipped') for a in exc.attempts),
+                           fallbackAttempts=exc.attempts)
+                if exc.attempts:
+                    rec['model']=exc.attempts[-1]['model']
+                self.event(f'{exc.code} · {exc}')
+            label = "Risk reviewer" if stage == "risk" else ROLES[stage]
+            reason = "timed out" if exc.code == "TIMEOUT" else str(exc)
+            raise RuntimeError(f'{label}: {reason}. Resume from {stage}. [{exc.code}]') from None
+        except ValueError:
+            with self.lock:
+                rec.update(status='failed',errorCode='SCHEMA_ERROR',durationSeconds=round(time.monotonic()-started,3))
+                self.event('SCHEMA_ERROR · model response failed validation')
+            raise
+        except Exception:
+            with self.lock:
+                rec.update(status='failed',errorCode='TRANSPORT_ERROR',durationSeconds=round(time.monotonic()-started,3))
+                self.event('TRANSPORT_ERROR · model call failed')
+            raise RuntimeError(f'{stage}: model transport failed. Resume from {stage}.') from None
         with self.lock:
-            rec.update(info,status='received')
+            rec.update(info,status='received',elapsedSeconds=round(time.monotonic()-started,3))
             self.check()
         return out
     def lookup(self):

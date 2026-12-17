@@ -95,7 +95,7 @@ export function Timeline({ run }: { run: any }) {
 
       <div className="head20">
         <div style={{ minWidth: 0 }}>
-          <div className="kicker20">Research Committee</div>
+          <div className="kicker20">AI Research Team</div>
           <h3>Activity Status</h3>
         </div>
         <div className="pill20" style={{ ["--c" as any]: c }}>
@@ -111,18 +111,22 @@ export function Timeline({ run }: { run: any }) {
 
       <div className="steps20" style={{ ["--c" as any]: c }}>
         {flow.map(([id, name], i) => {
-          const isDone = completed.has(id);
           const isActive = id === run?.stage;
+          const isInterrupted = isActive && ["PAUSED", "BLOCKED", "FAILED", "CANCELLED"].includes(run.status);
+          const isDone = completed.has(id) && !isInterrupted && (
+            id !== "report" || (run?.status === "VERIFIED" && completed.has("risk"))
+          );
+          const state = isDone ? "Completed" : isActive ? (statusName[run.status] || "Running") : "Pending";
           return (
             <div
               key={id}
               className={`step20 ${isDone ? "done20" : ""} ${isActive ? "active20" : ""}`}
-              title={`${name} — ${isDone ? "completed" : isActive ? "current" : "pending"}`}
+              title={`${name} · ${state}`}
             >
               <span className="line20" />
               <span className="mark20"><span /></span>
               <span className="label20">
-                {i + 1}. {name}
+                {i + 1}. {name} · {state}
               </span>
             </div>
           );

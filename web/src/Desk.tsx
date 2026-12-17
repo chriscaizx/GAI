@@ -33,8 +33,8 @@ export function Desk({r,send,open,busy,versions}:any){
  </div>}
  {!z&&<p>{r.events.at(-1)?.message} · No approved allocation yet.</p>}
  {!z&&r.researchProgress?.macro&&<p>{r.researchProgress.macro.summary}</p>}
- {!z&&r.researchProgress?.assets&&<Matrix views={r.researchProgress.assets.views}/>}
- {r.methodology==='3.0-autonomous'&&<details><summary>Research searches</summary>
+ {!z&&r.researchProgress?.assets&&<section><h3>Research Preview</h3><Matrix views={r.researchProgress.assets.views}/></section>}
+ {r.methodology==='3.0-autonomous'&&<details><summary>Research searches</summary><p>Coverage: selected official releases and approved public observations.</p>
  {(r.tools??[]).filter((tool:any)=>tool.tool==='web_search').map((tool:any,i:number)=>
  <p key={i}>{tool.query} · {tool.returned.length} sources</p>)}</details>}
  {z&&<><details><summary>CIO brief &amp; research assignments</summary><p>{z.plan.focus}</p><p>{z.plan.macro}</p><p>{z.plan.assets}</p></details><p>{z.report.summary}</p><p>Views are relative to the strategic mix. Exclusions, cash needs and zero holdings can prevent implementation. Only approved changes in the allocation table affect the target.</p><p><b>Watch</b> · {z.report.monitor}</p><p>{z.report.risks}</p>

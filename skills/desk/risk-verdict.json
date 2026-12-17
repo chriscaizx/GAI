@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "reason", "owner", "repair", "evidence"],
+  "properties": {
+    "status": {"type": "string", "enum": ["PASS", "REVISE", "BLOCKED"]},
+    "reason": {"type": "string"},
+    "owner": {"type": "string", "enum": ["macro", "assets", "strategist"]},
+    "repair": {"type": "string"},
+    "evidence": {"type": "array", "items": {"type": "string"}}
+  }
+}

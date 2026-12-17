@@ -31,10 +31,13 @@ def validate_proposal(response, classes):
         raise ValueError("Weights must be finite decimals between zero and one.")
     if not math.isclose(sum(weights.values()), 1, abs_tol=1e-6):
         raise ValueError("Weights must sum to one.")
-    if not isinstance(response.get("rationale"), str) or not response["rationale"].strip():
-        raise ValueError("Explain the proposed allocation.")
-    return dict(weights=weights, rationale=response["rationale"][:600],
-                scenarioAssumptions=str(response.get("scenarioAssumptions", ""))[:600])
+    rationale = response.get("rationale")
+    scenarios = response.get("scenarioAssumptions")
+    if not isinstance(rationale, str) or not 3 <= len(rationale.strip()) <= 2400:
+        raise ValueError("Explain the allocation within 2400 characters.")
+    if not isinstance(scenarios, str) or not 3 <= len(scenarios.strip()) <= 2400:
+        raise ValueError("Describe scenario assumptions within 2400 characters.")
+    return dict(weights=weights, rationale=rationale, scenarioAssumptions=scenarios)
 
 
 class AutonomousSession(Session):
@@ -45,20 +48,26 @@ class AutonomousSession(Session):
                 "Use only supplied source IDs. Every text field must be 3–450 characters. Respect the requested shape.")
 
     def run_workflow(self):
-        for stage in STAGES:
+        if self.a.get("risk", {}).get("status") != "PASS" or not self.a.get("report"):
+            self.invalidate(("report",))
+        for stage in STAGES[:-1]:
             self.complete(stage)
-        while self.a["risk"]["status"] == "REVISE" and not self.r["repairs"]:
+        if self.a["risk"]["status"] == "REVISE" and not self.r["repairs"]:
             finding = self.a["risk"]
-            notice = packet(self.r, "risk", finding)
-            self.r["repairs"].append(notice)
+            self.r["repairs"].append(packet(self.r, "risk", finding))
             first = STAGES.index(finding["owner"])
-            for stage in STAGES[first:]:
-                self.a.pop(stage, None)
-                if stage in self.r["completed"]:
-                    self.r["completed"].remove(stage)
+            self.invalidate(STAGES[first:])
+            self.event("Revision scoped to " + finding["owner"])
+            for stage in STAGES[first:-1]:
                 self.complete(stage)
         if self.a["risk"]["status"] != "PASS":
             raise ValueError("Independent risk review did not approve this allocation.")
+        self.complete("report")
+
+    def invalidate(self, stages):
+        for stage in stages:
+            self.a.pop(stage, None)
+        self.r["completed"] = [stage for stage in self.r["completed"] if stage not in stages]
 
     def complete(self, stage):
         self.check()
@@ -70,6 +79,8 @@ class AutonomousSession(Session):
         for attempt in range(2):
             try:
                 self.a[stage] = method()
+                if stage == "portfolio":
+                    self.r["portfolioHash"] = digest(self.a[stage])
                 break
             except ValueError as exc:
                 if attempt or stage == "portfolio":
@@ -87,7 +98,7 @@ class AutonomousSession(Session):
         self.r["completed"].append(stage)
         self.event("Completed")
 
-    def model_json(self, stage, instruction, **context):
+    def model_json(self, stage, instruction, *, phase=None, schema=None, validator=None, **context):
         correction = getattr(self, "correction", "")
         return self.ask(stage, {
             "instruction": instruction, "correction": correction,
@@ -96,7 +107,7 @@ class AutonomousSession(Session):
             "goalBand": "higher" if self.p["target"] > .08 else "standard",
             "revision": self.r["repairs"][-1]["requiredRepair"] if self.r["repairs"] else "",
             **context,
-        })
+        }, phase=phase, schema=schema, validator=validator)
 
     def sources(self, stage, assignment, macro=None):
         cache_key = stage + "Sources"
@@ -110,7 +121,7 @@ class AutonomousSession(Session):
         request = self.model_json(stage,
             f'Choose up to {limit} short English search queries for public releases. {focus} '
             'Return {"queries":["query"]}. Prefer short terms such as China GDP or gold spot.',
-            assignment=assignment, macro=macro)
+            phase="search", assignment=assignment, macro=macro)
         queries = request.get("queries")
         if not isinstance(queries, list) or not 1 <= len(queries) <= limit or any(
                 not isinstance(q, str) or not 3 <= len(q) <= 160 for q in queries):
@@ -181,7 +192,7 @@ class AutonomousSession(Session):
         result = self.model_json("strategist",
             'Return {"weights":{"selected class":0.5},"rationale":"...","scenarioAssumptions":"..."}; '
             "weights must list every selected class and sum to one. Explain risks and conditional scenario assumptions. "
-            "The calculator enforces cash floor and actual risk limits. Do not offer a guaranteed return.",
+            "Prefer two complete sentences per text field. Never omit the end of a sentence. Give downside and implementation limits. The calculator enforces risk limits. Do not guarantee returns.",
             macro=self.a["macro"], views=self.a["assets"]["views"])
         return validate_proposal(result, self.p["classes"])
 
@@ -196,23 +207,36 @@ class AutonomousSession(Session):
         return result
 
     def risk(self):
-        evidence = list({r["id"]:r for r in self.a["macroSources"]+self.a["assetsSources"]}.values())
+        from .roles import ROOT
+        evidence = {row["id"]:row for row in self.a["macroSources"] + self.a["assetsSources"]}
+        views = [{k:view[k] for k in ("asset","score","confidence","scope","evidence","thesis","risk","limits")}
+                 for view in self.a["assets"]["views"]]
         data = self.a["portfolio"]
-        result = self.model_json("risk",
-            "Return status PASS, REVISE or BLOCKED, reason, owner (macro, assets or strategist), repair, evidence source IDs. "
-            "Audit evidence relevance, regional scope, the portfolio proposal and the local checks. "
-            "Limited but credible findings can pass with stated limitations; request repair for unsupported numeric views or material risk.",
-            macro=self.a["macro"], views=self.a["assets"]["views"], strategy=self.a["strategist"],
-            localChecks=data["checks"], sources=evidence,
-            **({"simulatedAudit":data["audit"]} if self.p["mode"]=="demo" else {}))
-        verdict = Verdict.model_validate(result).model_dump()
-        if set(verdict["evidence"]) - {s["id"] for s in evidence}:
-            raise ValueError("Risk review cited an unknown source.")
-        return verdict
+        focused = list(dict.fromkeys(key for view in views if view["score"] is not None for key in view["evidence"]))
+        index = [dict(id=key, title=row["title"][:110], date=row["date"],
+                      **({"excerpt":row["summary"][:180]} if key in focused[:8] else {}))
+                 for key,row in evidence.items()]
+        def verify_verdict(result):
+            verdict = Verdict.model_validate(result).model_dump()
+            if set(verdict["evidence"]) - evidence.keys():
+                raise ValueError("Risk review cited an unknown source.")
+            return verdict
+
+        return self.model_json("risk",
+            "Audit rating evidence and allocation risk. Consider the provided limits and local checks. "
+            "Limited evidence can pass with disclosed limitations. For material defects return REVISE or BLOCKED. "
+            "On PASS use repair none. Cite evidence IDs only. Keep the review concise.",
+            schema=ROOT/"risk-verdict.json", validator=verify_verdict,
+            macroSummary=self.a["macro"]["summary"][:360], views=views,
+            allocation=self.a["strategist"]["weights"], rationale=self.a["strategist"]["rationale"],
+            scenarioAssumptions=self.a["strategist"]["scenarioAssumptions"],
+            localChecks=data["checks"], sourceIndex=index,
+            **({"riskSummary":{k:data["audit"][k] for k in ("vol","cap","hhi","goalFeasible","stresses","weights")}}
+               if self.p["mode"]=="demo" else {}))
 
     def report(self):
         if self.a["risk"]["status"] != "PASS":
-            return {}
+            raise ValueError("Final report requires a PASS from Independent Risk.")
         result = self.model_json("report",
             "Write a coherent client report integrating macro outlook, asset views, allocation rationale and "
             "scenario assumptions. Return summary, risks, monitor and evidence source IDs. "

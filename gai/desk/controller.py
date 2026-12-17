@@ -159,5 +159,25 @@ class Service:
                 from .guard import check_evidence
                 check_evidence(r['artifacts']['lookup'],now(),external=True)
             if r['snapshot'] is not None and fresh(r['profile'])['hash']!=r['snapshot']:raise ValueError('New snapshot. Start a fresh study.')
+            if r['methodology']==VERSION:
+                from datetime import date
+                from .research import digest
+                artifacts=r['artifacts']
+                if r['stage'] in ('risk','report') and not all(k in artifacts for k in ('macro','assets','strategist','portfolio')):
+                    raise ValueError('Risk review checkpoint is incomplete.')
+                for key in ('macroSources','assetsSources'):
+                    for source in artifacts.get(key, ()):
+                        if not 0 <= (now().date()-date.fromisoformat(source['date'])).days <= 120:
+                            raise ValueError('Saved public research is out of date.')
+                if sum(c.get('attemptsUsed',1) for c in r['calls']) >= r['budget']:
+                    raise ValueError('Call budget exhausted.')
+                if 'portfolio' in artifacts:
+                    reference=r.get('portfolioHash')
+                    current=digest(artifacts['portfolio'])
+                    if reference and reference != current:
+                        raise ValueError('Saved portfolio changed.')
+                    r['portfolioHash']=current
+                if r['deadline']<=time.time():
+                    r['deadline']=time.time()+min(600,max(60,int(os.getenv('GAI_RESUME_SECONDS','420'))))
             return self.launch(r)
 service=Service()

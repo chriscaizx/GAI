@@ -77,6 +77,38 @@ def test_coze_fallback_skips_exhausted_kimi(monkeypatch):
     adapter = model.Ark()
     _, receipt = adapter.ask("system", {}, 64)
     assert receipt["model"] == model.COZE_MODEL
-    assert receipt["fallbackAttempts"] == [{"model": model.KIMI_MODEL, "reason": "quota or balance"}]
+    failure, = receipt["fallbackAttempts"]
+    assert failure["model"] == model.KIMI_MODEL
+    assert failure["errorCode"] == "QUOTA_EXCEEDED"
+    assert failure["durationSeconds"] >= 0
     adapter.ask("system", {}, 64)
     assert calls == ["ep-kimi-test", "ep-coze-test", "ep-coze-test"]
+
+
+def test_risk_timeout_and_invalid_json_fall_back_with_recorded_attempts(monkeypatch):
+    attempts = []
+    monkeypatch.setenv("GAI_KIMI_EP", "ep-kimi-test")
+    monkeypatch.setenv("GAI_COZE_EP", "ep-coze-test")
+    monkeypatch.setenv("GAI_ARK_PRIMARY", "kimi")
+    monkeypatch.setenv("GAI_ARK_TIMEOUT_RISK", "177")
+    monkeypatch.setattr(model.time, "sleep", lambda _: None)
+
+    def respond(cmd, **kwargs):
+        endpoint = cmd[cmd.index("--model") + 1]
+        attempts.append((endpoint, kwargs["timeout"]))
+        if len(attempts) == 1:
+            raise model.subprocess.TimeoutExpired(cmd, kwargs["timeout"])
+        response = {
+            "model": model.KIMI_MODEL if endpoint == "ep-kimi-test" else model.COZE_MODEL,
+            "status": "completed",
+            "content": "{" if endpoint == "ep-kimi-test" else '{"status":"PASS"}',
+            "usage": {"total_tokens": 12},
+        }
+        return model.subprocess.CompletedProcess(cmd, 0, json.dumps(response), "")
+
+    monkeypatch.setattr(model.subprocess, "run", respond)
+    result, receipt = model.Ark().ask("system", {}, 64, stage="risk", max_attempts=3)
+    assert attempts == [("ep-kimi-test", 177), ("ep-kimi-test", 177), ("ep-coze-test", 177)]
+    assert result == {"status": "PASS"}
+    assert receipt["attemptsUsed"] == 3
+    assert [entry["errorCode"] for entry in receipt["fallbackAttempts"]] == ["TIMEOUT", "INVALID_JSON"]
