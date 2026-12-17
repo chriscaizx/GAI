@@ -1,0 +1,296 @@
+{
+  "country": "US",
+  "mode": "demo",
+  "retainedStages": [
+    "plan",
+    "lookup",
+    "macro"
+  ],
+  "status": "BLOCKED",
+  "stage": "committee",
+  "error": "Repair cap exceeded at committee",
+  "calls": [
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "research",
+      "inputHash": "11e53a70a0f61e85ace2451d4aa51fc555635777da91ae7bf263b544c7134cae",
+      "promptHash": "efa89b1f4d46ff5967a104823a49ce0e9e70a93309c4f91108799ade0f886a3e",
+      "time": "2026-12-17T07:30:36.325207+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 7076,
+      "sha256": "90a7f1d6bc9af20954c267c1ecb2e9c9d00fb2ab84c2c897ab58c14c8a0c265f",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "cio",
+      "stage": "committee",
+      "kind": "research",
+      "inputHash": "39473365bbe2f6c4349dc94125e41bba565f89be43538d8cf1c967842e1e9a68",
+      "promptHash": "8faba9d85c5eeb61ea0f9ae3ff57d017be7f96a4ad0d11c465ff15f2b9030770",
+      "time": "2026-12-17T07:30:47.970210+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 7732,
+      "sha256": "74bd8d869776b6fc112310060d430f05ac2267db1712c648061ebf61b577d329",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "strategist",
+      "stage": "strategist",
+      "kind": "research",
+      "inputHash": "389d9006cf91908fa5907ef84bc7d797629ea571e5f9c7866e9f1de218ea3d41",
+      "promptHash": "bce507b1fb8dcd0f21a4ebf9d12db68a873a03f223d70fe0ab459cbdf64d2542",
+      "time": "2026-12-17T07:30:52.638991+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 7804,
+      "sha256": "97ecc28341cc79fe4715fde2f24c9f690c75642c67e53db23e94df009a93284b",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "risk",
+      "stage": "risk",
+      "kind": "research",
+      "inputHash": "dd434a11770614fa210ccd556b0211a74ddcb25577e702770016bdf4db93c41b",
+      "promptHash": "aef04ee588418e2fdb1425fcc8b1c574aa1a49a120789484b7d6d369014c6fc6",
+      "time": "2026-12-17T07:30:57.040494+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 9264,
+      "sha256": "d0ba6258f002817623cc82b1118c8bc4b5bb5a6fff5e7e5d50a484520ad9a9e9",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "research",
+      "inputHash": "3d73f869facbbbfa475fcca0b0d42275e618564280e4b9c27c7f8d3292103adf",
+      "promptHash": "efa89b1f4d46ff5967a104823a49ce0e9e70a93309c4f91108799ade0f886a3e",
+      "time": "2026-12-17T07:31:01.487655+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 7105,
+      "sha256": "daa265d441fc4b869c73f0023c29c3c1b469629850a11026aa3872ee70bf52b5",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "cio",
+      "stage": "committee",
+      "kind": "research",
+      "inputHash": "19bcfc5f2b61cecf16e8985e9a6d33dfd1226fb10724d92004354b2cdce8d19c",
+      "promptHash": "8faba9d85c5eeb61ea0f9ae3ff57d017be7f96a4ad0d11c465ff15f2b9030770",
+      "time": "2026-12-17T07:31:12.832519+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 7257,
+      "sha256": "3b2d3d6d71ea672557d7ca3b1fc214608a76aca873167df4c828c7ffdd1086e8",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "research",
+      "inputHash": "f21da1521243dc3b5d18a5df2adb5713af796e94afdbf7b093723db6cc04cf68",
+      "promptHash": "efa89b1f4d46ff5967a104823a49ce0e9e70a93309c4f91108799ade0f886a3e",
+      "time": "2026-12-17T07:31:17.260632+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 7204,
+      "sha256": "7c2efcc2d6f6be674d8a0d0e200fa88f5cbc75a680f5c534a61f2ff3e39dd90d",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "cio",
+      "stage": "committee",
+      "kind": "research",
+      "inputHash": "0315fa1a927e588b4fdc0eb9a2e8dfa2eb4d3455e92a17d9e3dab0cf90012ef3",
+      "promptHash": "8faba9d85c5eeb61ea0f9ae3ff57d017be7f96a4ad0d11c465ff15f2b9030770",
+      "time": "2026-12-17T07:31:29.830300+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 7822,
+      "sha256": "3f02dc4e814984c7744b5259d68c2566c0245a3927df02f5e021819bb6d692b7",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "research",
+      "inputHash": "2ef503095e78f421cd431cbbc7f85175c943548e4b3d03cd546ea035b37c364f",
+      "promptHash": "efa89b1f4d46ff5967a104823a49ce0e9e70a93309c4f91108799ade0f886a3e",
+      "time": "2026-12-17T07:31:36.256571+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 7319,
+      "sha256": "6a17b8cb447179086d3aa703596bc61f5b4d30079b8ae3694c553f1e1d0ea667",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "cio",
+      "stage": "committee",
+      "kind": "research",
+      "inputHash": "0a75461d3fc222f9f2af88a9b90b288d57461eb12e614c40a50f72c0fa8a23bc",
+      "promptHash": "8faba9d85c5eeb61ea0f9ae3ff57d017be7f96a4ad0d11c465ff15f2b9030770",
+      "time": "2026-12-17T07:31:53.035167+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 7915,
+      "sha256": "c516005bee0a58cace07761974a60a0a55048cfe9dd9724fa7b1d12b3ba34baa",
+      "fallbackAttempts": []
+    }
+  ],
+  "tools": [
+    {
+      "tool": "lookup",
+      "requested": [
+        [
+          "UNRATE",
+          "CPIAUCSL",
+          "DGS3MO",
+          "DGS2",
+          "DGS5",
+          "DGS10",
+          "DFII10",
+          "PAYEMS",
+          "CPILFESL"
+        ],
+        [
+          "DGS3MO",
+          "DGS2",
+          "DGS5",
+          "DGS10",
+          "CPIAUCSL",
+          "DFII10",
+          "PAYEMS",
+          "CPILFESL",
+          "VTI_PE",
+          "VTI_EARNINGS",
+          "MCHI_PE",
+          "MCHI_EARNINGS",
+          "CGB_3M",
+          "CN_CPI",
+          "GOLD_SPOT",
+          "COMMODITY_BROAD"
+        ]
+      ],
+      "supplemental": [],
+      "returned": [
+        "COMMODITY_AGRICULTURE",
+        "COMMODITY_BROAD",
+        "COMMODITY_ENERGY",
+        "COMMODITY_METALS",
+        "CPIAUCSL",
+        "CPILFESL",
+        "DFII10",
+        "DGS10",
+        "DGS2",
+        "DGS3MO",
+        "DGS5",
+        "GOLD_SPOT",
+        "PAYEMS",
+        "UNRATE"
+      ],
+      "time": "2026-12-17T07:29:39.706808+00:00"
+    },
+    {
+      "tool": "optimize",
+      "time": "2026-12-17T07:30:57.037896+00:00",
+      "digest": "c61a6aafdc3e669dc9bb6a724096d5c8d6de5c554d1eb86cf984d7e51e17ac49"
+    }
+  ],
+  "candidates": {
+    "Equity": {
+      "proposedScore": null,
+      "proposedBasis": "NOT_RATED",
+      "validatedScore": null,
+      "reason": "Missing scope-matched direct evidence and corroboration.",
+      "missing": [],
+      "support": [
+        "UNRATE"
+      ],
+      "contrary": [
+        "CPILFESL",
+        "DGS10",
+        "PAYEMS"
+      ]
+    },
+    "Government": {
+      "proposedScore": null,
+      "proposedBasis": "MACRO_ONLY",
+      "validatedScore": null,
+      "reason": "Missing scope-matched direct evidence and corroboration.",
+      "missing": [],
+      "support": [
+        "DFII10",
+        "DGS10"
+      ],
+      "contrary": [
+        "CPILFESL"
+      ]
+    },
+    "Gold": {
+      "proposedScore": null,
+      "proposedBasis": "MACRO_ONLY",
+      "validatedScore": null,
+      "reason": "Missing scope-matched direct evidence and corroboration.",
+      "missing": [],
+      "support": [
+        "DFII10"
+      ],
+      "contrary": [
+        "CPILFESL",
+        "GOLD_SPOT"
+      ]
+    },
+    "Commodities": {
+      "proposedScore": -1,
+      "proposedBasis": "TACTICAL",
+      "validatedScore": null,
+      "reason": "Missing scope-matched direct evidence and corroboration.",
+      "missing": [],
+      "support": [
+        "COMMODITY_AGRICULTURE",
+        "COMMODITY_BROAD",
+        "COMMODITY_ENERGY",
+        "COMMODITY_METALS"
+      ],
+      "contrary": []
+    },
+    "Cash": {
+      "proposedScore": 0,
+      "proposedBasis": "TACTICAL",
+      "validatedScore": 0,
+      "reason": null,
+      "missing": [],
+      "support": [
+        "CPIAUCSL",
+        "DGS3MO"
+      ],
+      "contrary": [
+        "CPILFESL"
+      ]
+    },
+    "UST": {
+      "proposedScore": 1,
+      "proposedBasis": "TACTICAL",
+      "validatedScore": 1,
+      "reason": null,
+      "missing": [],
+      "support": [
+        "DFII10",
+        "DGS10",
+        "DGS2",
+        "DGS5"
+      ],
+      "contrary": [
+        "DGS3MO"
+      ]
+    }
+  },
+  "committee": null,
+  "risk": null,
+  "checks": null,
+  "tactical": false
+}

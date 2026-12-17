@@ -171,6 +171,20 @@ class Session:
                       strategist=['macro','assets','committee'],risk=['macro','assets','committee','strategist'],
                       report=['macro','assets','committee','strategist','risk'])[stage]:
             payload[k]=a[k]
+        if active and 'assets' in payload:
+            # Decision makers receive validated scores. The analyst's pre-validation
+            # proposal stays in the local audit trail.
+            book = payload['assets']
+            views = []
+            for asset_view in book['views']:
+                view = {key: value for key, value in asset_view.items() if key != 'ratingAudit'}
+                quality = dict(view.get('quality', {}))
+                withheld = quality.pop('ratingWithheld', None)
+                if withheld:
+                    view['validationNote'] = withheld['reason']
+                view['quality'] = quality
+                views.append(view)
+            payload['assets'] = dict(book, views=views)
         if stage=='strategist':
             payload['format']+=' No digits, percent signs or numbers in rationale. Acknowledge risk, mandate cash floor, possible shortfall and any requested remediation qualitatively. If score evidence is weak reduce intensity. Never claim a guaranteed outcome.'
         if stage=='report':

@@ -1,0 +1,257 @@
+{
+  "country": "CN",
+  "mode": "demo",
+  "retainedStages": [
+    "plan",
+    "lookup",
+    "macro"
+  ],
+  "status": "VERIFIED",
+  "stage": "report",
+  "error": null,
+  "calls": [
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "research",
+      "inputHash": "e6c6892a447642ffdde02cbef7d3ca38efc868457c354716f9f138bcfdb3e9aa",
+      "promptHash": "efa89b1f4d46ff5967a104823a49ce0e9e70a93309c4f91108799ade0f886a3e",
+      "time": "2026-12-17T07:31:38.754145+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 7283,
+      "sha256": "b1ce3d833eb7877d7c7ab74e2e35eaef8662215bfaa20a14b09bafd0afed7718",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "cio",
+      "stage": "committee",
+      "kind": "research",
+      "inputHash": "1dbcf5acd431295e19572c42ae91c66505454e26a462a328d314bbd932cf2b30",
+      "promptHash": "8faba9d85c5eeb61ea0f9ae3ff57d017be7f96a4ad0d11c465ff15f2b9030770",
+      "time": "2026-12-17T07:31:49.361243+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 7540,
+      "sha256": "8ea3690596fcfbde267f76c78fbd126cdae2af326ce9c9d48a7133d094aa8a98",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "strategist",
+      "stage": "strategist",
+      "kind": "research",
+      "inputHash": "c0fede942daa1bdf5239a262c3f236001237ad63cba059ded404454d6b233c69",
+      "promptHash": "bce507b1fb8dcd0f21a4ebf9d12db68a873a03f223d70fe0ab459cbdf64d2542",
+      "time": "2026-12-17T07:31:53.052823+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 7570,
+      "sha256": "ead78c8c53c361a120ecb55b558bef134c62d7d3333c00fc3ccbf245eea53ed2",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "risk",
+      "stage": "risk",
+      "kind": "research",
+      "inputHash": "30486104adcbd909011e07c28163836444b4e52af0624d1982f6f160f4cb2891",
+      "promptHash": "aef04ee588418e2fdb1425fcc8b1c574aa1a49a120789484b7d6d369014c6fc6",
+      "time": "2026-12-17T07:31:57.652185+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 8949,
+      "sha256": "10827a1b12763f6617c5255a17fc73309ce697fa93221bf51ec01a8f1d69e795",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "cio",
+      "stage": "report",
+      "kind": "research",
+      "inputHash": "f642b3f49e297aba84c58e416921d109300c8ac5b87191b91f25cfd3a21597f0",
+      "promptHash": "a4f27c7bd42dc5d15961cb536db152c2797db9693171aa9743da9bb040850062",
+      "time": "2026-12-17T07:32:01.178265+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 9139,
+      "sha256": "4db901fdd478b60ee8a1c0e7d90245907225d492a005da67e6ab482999ecd798",
+      "fallbackAttempts": []
+    }
+  ],
+  "tools": [
+    {
+      "tool": "lookup",
+      "requested": [
+        [
+          "UNRATE",
+          "CPIAUCSL",
+          "DGS3MO",
+          "DGS2",
+          "DGS5",
+          "DGS10",
+          "DFII10",
+          "PAYEMS",
+          "CPILFESL",
+          "CGB_3M",
+          "CN_CPI"
+        ],
+        [
+          "DGS3MO",
+          "DGS2",
+          "DGS5",
+          "DGS10",
+          "CPIAUCSL",
+          "DFII10",
+          "PAYEMS",
+          "CPILFESL",
+          "VTI_PE",
+          "VTI_EARNINGS",
+          "MCHI_PE",
+          "MCHI_EARNINGS",
+          "CGB_3M",
+          "CN_CPI",
+          "GOLD_SPOT",
+          "COMMODITY_BROAD"
+        ]
+      ],
+      "supplemental": [],
+      "returned": [
+        "COMMODITY_AGRICULTURE",
+        "COMMODITY_BROAD",
+        "COMMODITY_ENERGY",
+        "COMMODITY_METALS",
+        "CPIAUCSL",
+        "CPILFESL",
+        "DFII10",
+        "DGS10",
+        "DGS2",
+        "DGS3MO",
+        "DGS5",
+        "GOLD_SPOT",
+        "PAYEMS",
+        "UNRATE"
+      ],
+      "time": "2026-12-17T07:28:01.875672+00:00"
+    },
+    {
+      "tool": "optimize",
+      "time": "2026-12-17T07:31:57.649585+00:00",
+      "digest": "d22123552f02ca6fc8e34d2b3d21d484dc7ba345f0d986dccec86b7936d7eae2"
+    }
+  ],
+  "candidates": {
+    "Equity": {
+      "proposedScore": null,
+      "proposedBasis": "MACRO_ONLY",
+      "validatedScore": null,
+      "reason": "Missing scope-matched direct evidence and corroboration.",
+      "missing": [],
+      "support": [
+        "DGS10",
+        "DGS2",
+        "DGS5",
+        "UNRATE"
+      ],
+      "contrary": [
+        "CPILFESL",
+        "PAYEMS"
+      ],
+      "committeeScore": null,
+      "portfolioInputScore": null,
+      "activeWeightChange": 0.0
+    },
+    "Government": {
+      "proposedScore": null,
+      "proposedBasis": "NOT_RATED",
+      "validatedScore": null,
+      "reason": "Missing scope-matched direct evidence and corroboration.",
+      "missing": [],
+      "support": [],
+      "contrary": [],
+      "committeeScore": null,
+      "portfolioInputScore": null,
+      "activeWeightChange": 0.0
+    },
+    "Gold": {
+      "proposedScore": null,
+      "proposedBasis": "TACTICAL",
+      "validatedScore": null,
+      "reason": "Missing scope-matched direct evidence and corroboration.",
+      "missing": [],
+      "support": [
+        "CPIAUCSL",
+        "DFII10",
+        "DGS5"
+      ],
+      "contrary": [
+        "CPILFESL",
+        "GOLD_SPOT",
+        "PAYEMS"
+      ],
+      "committeeScore": null,
+      "portfolioInputScore": null,
+      "activeWeightChange": 0.0
+    },
+    "Commodities": {
+      "proposedScore": null,
+      "proposedBasis": "TACTICAL",
+      "validatedScore": null,
+      "reason": "Missing scope-matched direct evidence and corroboration.",
+      "missing": [],
+      "support": [
+        "CPIAUCSL"
+      ],
+      "contrary": [
+        "COMMODITY_AGRICULTURE",
+        "COMMODITY_BROAD",
+        "COMMODITY_ENERGY",
+        "COMMODITY_METALS"
+      ],
+      "committeeScore": null,
+      "portfolioInputScore": null,
+      "activeWeightChange": 0.0
+    },
+    "Cash": {
+      "proposedScore": null,
+      "proposedBasis": "NOT_RATED",
+      "validatedScore": null,
+      "reason": "Missing scope-matched direct evidence and corroboration.",
+      "missing": [
+        "CGB_3M",
+        "CN_CPI"
+      ],
+      "support": [],
+      "contrary": [],
+      "committeeScore": null,
+      "portfolioInputScore": null,
+      "activeWeightChange": 0.0
+    },
+    "UST": {
+      "proposedScore": 1,
+      "proposedBasis": "TACTICAL",
+      "validatedScore": 1,
+      "reason": null,
+      "missing": [],
+      "support": [
+        "DFII10",
+        "DGS10",
+        "DGS2",
+        "DGS5"
+      ],
+      "contrary": [
+        "DGS3MO"
+      ],
+      "committeeScore": 1,
+      "portfolioInputScore": 1,
+      "activeWeightChange": 0.0
+    }
+  },
+  "committee": "PASS_WITH_LIMITATIONS",
+  "risk": "PASS",
+  "checks": {
+    "budget": true,
+    "volatility": true,
+    "weights": true,
+    "active": true,
+    "stress": true
+  },
+  "tactical": false
+}
