@@ -1,0 +1,372 @@
+{
+  "country": "US",
+  "mode": "Live public research; simulated portfolio history",
+  "initialStatus": "BLOCKED",
+  "status": "VERIFIED",
+  "stage": "report",
+  "error": null,
+  "calls": [
+    {
+      "role": "cio",
+      "stage": "plan",
+      "kind": "research",
+      "inputHash": "0eee1534d7b66c97f5059b82e5bd8d573854a31f4582c06503d2e3df821c5854",
+      "promptHash": "cd3ae6a6462fef59e426b552719fa465607cea1798858c4c796ea3960c21618f",
+      "time": "2026-12-17T07:49:54.599265+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 560,
+      "sha256": "aaaf5379325dde04a574ec99c7727ddad2b5cae9216ccd05925a516d46257477",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "research",
+      "inputHash": "c2fdfec5569109e715ea54a46b9da3d47227b6112a2124625c3ad81842e76ce3",
+      "promptHash": "fd3b44efd2dfd115a9a3272aca70acf704a4586228d3bae35895ee48a74267a0",
+      "time": "2026-12-17T07:50:00.477813+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 466,
+      "sha256": "384eff26bc7a562738fe9abb269fece7ca25db97366d01432beaee0a7412c526",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "research",
+      "inputHash": "75ec754f4921ef64cf8bf7dda5678f8405049567bc050d2720e60b1fe5a1a823",
+      "promptHash": "fd3b44efd2dfd115a9a3272aca70acf704a4586228d3bae35895ee48a74267a0",
+      "time": "2026-12-17T07:50:03.178035+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 4555,
+      "sha256": "4d0690e28daf5a67e1693a077a859b27edea767395f29444e3d05de16c6f8a7d",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "research",
+      "inputHash": "f353adb777db983c44e7ef6effbe8c4e043d34ffdfb49a784a8019aa10ea6831",
+      "promptHash": "fd3b44efd2dfd115a9a3272aca70acf704a4586228d3bae35895ee48a74267a0",
+      "time": "2026-12-17T07:50:36.184415+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 3902,
+      "sha256": "3bdca2ef99d32bd70b0409bb8ce9f44bc0488978c3dfc394474e18abe07e5272",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "research",
+      "inputHash": "c93bd9a70a7eadc0ac5805921390c0a70d3f7704e01739d628724529255034a5",
+      "promptHash": "10fe7ee78a11c376b57bf6a3a38917ac0c4bf81688e9d3e346f71abcf3361ab5",
+      "time": "2026-12-17T07:51:34.089242+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 3191,
+      "sha256": "a98605b4f237f5cb349bf471353fa275a701e2e2ed252daddae79582830f0e34",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "research",
+      "inputHash": "4166ef49ce358a716d2b0723d17ee8055b608a72e931196049b01d10bbbca3cb",
+      "promptHash": "5a702bfd0aeefb7e65103d86df1e2acc7d7793c2cba4c58e8ca21f2b7dbf3cab",
+      "time": "2026-12-17T07:51:45.472664+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 1196,
+      "sha256": "9fd302eafafc86ed17517cc509a8b9989ba303ee5dbbcd795d44e82f0836c5ff",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "research",
+      "inputHash": "4fcce8a7459d08c6dc052c6f44609c5d61c4b3b1b138de03934117ae2e46b60d",
+      "promptHash": "5a702bfd0aeefb7e65103d86df1e2acc7d7793c2cba4c58e8ca21f2b7dbf3cab",
+      "time": "2026-12-17T07:51:47.687701+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 4684,
+      "sha256": "c264e0bb097f9d74155b395f42b3e4d97d97a58433fd628e16fb2b01b29dad88",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "strategist",
+      "stage": "strategist",
+      "kind": "research",
+      "inputHash": "385b6c535b6353207d1f093361f4f438e8bd0b922f05d5e6978ae2dc80199864",
+      "promptHash": "e9c88878ae89ff3f881c14388e5a18e84d61396a4561400886fad18b0cede43b",
+      "time": "2026-12-17T07:52:03.993006+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 2589,
+      "sha256": "45b7c459688883c92834f860326e467a6c8b456301d81071f278d11227146563",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "risk",
+      "stage": "risk",
+      "kind": "research",
+      "inputHash": "5bb51d4a7e7bc2575aed1110f2e274f7cf2b951321af1d82986a99aeaa628d18",
+      "promptHash": "45c97c2e3e8aba2253d66cc45212b56583e5865121249dac2105b4b2e3125994",
+      "time": "2026-12-17T07:52:09.893024+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 5676,
+      "sha256": "a2581d9a485dc507a005c42919c181f809ae7790bb8d0cbc0e3c0bc00e9e225a",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "risk",
+      "stage": "risk",
+      "kind": "research",
+      "inputHash": "4dd4303a308f41a972cbb0f2b5351716bf40f01b9d166ad18e6f3fca266973ca",
+      "promptHash": "45c97c2e3e8aba2253d66cc45212b56583e5865121249dac2105b4b2e3125994",
+      "time": "2026-12-17T07:52:21.841581+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 5568,
+      "sha256": "6b8527d98a37ad77159dbb7dd7ad063590fc812cede780a4ee45b8b0e4207e28",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "cio",
+      "stage": "report",
+      "kind": "research",
+      "inputHash": "72017587cabc103500d307516cb2e75a414af7e80ff7275ce257730bad9b44a7",
+      "promptHash": "1d60142851281158a73b5b6648ccbe300219e4ff3a37a9a78bce164d73ec8062",
+      "time": "2026-12-17T07:52:26.925990+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 3217,
+      "sha256": "69e97107aaff88af75d951680d52490289aa24d3781987ed89ee2f8d22c0bb01",
+      "fallbackAttempts": []
+    }
+  ],
+  "tools": [
+    {
+      "tool": "web_search",
+      "query": "China GDP latest release",
+      "returned": [
+        "src-f166c80e8bc3",
+        "src-58ab22795b0f",
+        "src-cab0d3c41e5c",
+        "src-25512190f78a",
+        "src-92acab2b7053"
+      ],
+      "stage": "macro"
+    },
+    {
+      "tool": "web_search",
+      "query": "US CPI inflation release",
+      "returned": [
+        "src-cb5281be6e12",
+        "src-a6a1c5313fa9",
+        "src-f166c80e8bc3",
+        "src-25512190f78a",
+        "src-2bd524bbc6ac"
+      ],
+      "stage": "macro"
+    },
+    {
+      "tool": "web_search",
+      "query": "US Treasury yields Federal Reserve policy",
+      "returned": [
+        "src-f166c80e8bc3",
+        "src-725b707e4bfa",
+        "src-2a0c2d127660",
+        "src-967028988506",
+        "src-25512190f78a"
+      ],
+      "stage": "macro"
+    },
+    {
+      "tool": "web_search",
+      "query": "gold spot commodities market",
+      "returned": [
+        "src-ac5ced930a29",
+        "src-f166c80e8bc3",
+        "src-ba75f1c0a14f",
+        "src-2a0c2d127660",
+        "src-1f7eab039398"
+      ],
+      "stage": "macro"
+    },
+    {
+      "tool": "web_search",
+      "query": "China GDP latest",
+      "returned": [
+        "src-58ab22795b0f",
+        "src-cab0d3c41e5c",
+        "src-92acab2b7053"
+      ],
+      "stage": "assets"
+    },
+    {
+      "tool": "web_search",
+      "query": "US CPI Fed policy",
+      "returned": [
+        "src-cb5281be6e12",
+        "src-a6a1c5313fa9",
+        "src-2bd524bbc6ac",
+        "src-86bc2bbc5b74",
+        "src-e3f7e1495d3c"
+      ],
+      "stage": "assets"
+    },
+    {
+      "tool": "web_search",
+      "query": "Treasury yields government bonds",
+      "returned": [
+        "src-2bd524bbc6ac",
+        "src-86bc2bbc5b74",
+        "src-e3f7e1495d3c",
+        "src-05282348dff1"
+      ],
+      "stage": "assets"
+    },
+    {
+      "tool": "web_search",
+      "query": "gold spot commodities",
+      "returned": [
+        "src-ac5ced930a29"
+      ],
+      "stage": "assets"
+    }
+  ],
+  "completed": [
+    "plan",
+    "macro",
+    "assets",
+    "strategist",
+    "portfolio",
+    "risk",
+    "report"
+  ],
+  "ratings": {
+    "Equity": 0,
+    "Government": 1,
+    "Gold": 0,
+    "Commodities": null,
+    "Cash": 1
+  },
+  "risk": "PASS",
+  "checks": {
+    "budget": true,
+    "volatility": true,
+    "weights": true,
+    "active": true,
+    "stress": true
+  },
+  "sources": [
+    {
+      "id": "src-f166c80e8bc3",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+      "date": "2026-12-09",
+      "publisher": "Federal Reserve"
+    },
+    {
+      "id": "src-58ab22795b0f",
+      "url": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
+      "date": "2026-12-02",
+      "publisher": "BEA"
+    },
+    {
+      "id": "src-cab0d3c41e5c",
+      "url": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026",
+      "date": "2026-11-25",
+      "publisher": "BEA"
+    },
+    {
+      "id": "src-25512190f78a",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916b.htm",
+      "date": "2026-09-16",
+      "publisher": "Federal Reserve"
+    },
+    {
+      "id": "src-92acab2b7053",
+      "url": "https://www.bea.gov/news/2026/outdoor-recreation-economic-statistics-us-and-states-2025",
+      "date": "2026-11-18",
+      "publisher": "BEA"
+    },
+    {
+      "id": "src-cb5281be6e12",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+      "date": "2026-11-30",
+      "publisher": "BLS"
+    },
+    {
+      "id": "src-a6a1c5313fa9",
+      "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+      "date": "2026-11-30",
+      "publisher": "BLS"
+    },
+    {
+      "id": "src-2bd524bbc6ac",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+      "date": "2026-12-16",
+      "publisher": "Treasury"
+    },
+    {
+      "id": "src-725b707e4bfa",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "date": "2026-12-09",
+      "publisher": "Federal Reserve"
+    },
+    {
+      "id": "src-2a0c2d127660",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+      "date": "2026-11-12",
+      "publisher": "Federal Reserve"
+    },
+    {
+      "id": "src-967028988506",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "date": "2026-10-28",
+      "publisher": "Federal Reserve"
+    },
+    {
+      "id": "src-ac5ced930a29",
+      "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "date": "2026-11-30",
+      "publisher": "The World Bank: Commodity Price Data (The Pink Sheet)"
+    },
+    {
+      "id": "src-ba75f1c0a14f",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
+      "date": "2026-11-18",
+      "publisher": "Federal Reserve"
+    },
+    {
+      "id": "src-1f7eab039398",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261007a.htm",
+      "date": "2026-10-07",
+      "publisher": "Federal Reserve"
+    },
+    {
+      "id": "src-86bc2bbc5b74",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+      "date": "2026-12-16",
+      "publisher": "Treasury"
+    },
+    {
+      "id": "src-e3f7e1495d3c",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+      "date": "2026-12-16",
+      "publisher": "Treasury"
+    },
+    {
+      "id": "src-05282348dff1",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+      "date": "2026-12-16",
+      "publisher": "Treasury"
+    }
+  ]
+}
