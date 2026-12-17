@@ -64,7 +64,12 @@ def validate(stage,out,ids,keys):
             if isinstance(v,str) and key!='asset' and re.search(r'\d+\.?\d*\s*%|guaranteed|risk.free profit|https?://',v,re.I):
                 raise ValueError('Unsupported projection or link')
     if stage=='assets' and sorted(a['asset'] for a in x['views'])!=sorted(keys):
-        raise ValueError('Each coverage key must appear exactly once')
+        from collections import Counter
+        counts = Counter(view['asset'] for view in x['views'])
+        missing = sorted(set(keys)-counts.keys())
+        unexpected = len(counts.keys()-set(keys))
+        repeated = sorted(k for k in keys if counts[k] > 1)
+        raise ValueError(f'Use exact coverage keys. Missing: {missing}; extra keys: {unexpected}; duplicates: {repeated}.')
     if stage=='committee':
         if x['status'] in REVIEWED and set(x['scores'])!=set(keys):
             raise ValueError('Incomplete rating decision')
@@ -196,7 +201,7 @@ class Session:
             fields=payload['requiredFields']['views'][0]
             del fields['evidence'],fields['contrary']
             fields['signals']='object mapping each relevant observed ID to support or counter'
-            payload['format']='Return JSON with views and scenarios. One row per exact coverage key. Each text 3-8 words. Each signals is a JSON object. For missing evidence set score null, signals {}, and describe the gap. Give support only when a matching observation is present. Add counter entries for opposing indications when observed. Keys only from permittedEvidence. No separate evidence or contrary fields. Only assess the requested asset classes. Scope proxy views to documented transmission channels and disclose missing direct inputs. Never claim local fundamentals from US data. No unsupported valuations. Apply repair instructions to scores. score is an integer -2 to 2, or null (not rated) when evidence is insufficient for that class; use null, never 0, for an unrated class. Neutral 0 requires sufficient evidenced quality; otherwise mark null.'
+            payload['format']='Return JSON with views and scenarios. Copy each asset key verbatim from coverage, one row for every key including null scores. UST and Government are distinct rows when both appear. Each text 3-8 words. Each signals is a JSON object. For missing evidence set score null, signals {}, and describe the gap. Give support only when a matching observation is present. Add counter entries for opposing indications when observed. Keys only from permittedEvidence. No separate evidence or contrary fields. Only assess the requested asset classes. Scope proxy views to documented transmission channels and disclose missing direct inputs. Never claim local fundamentals from US data. No unsupported valuations. Apply repair instructions to scores. score is an integer -2 to 2, or null (not rated) when evidence is insufficient for that class; use null, never 0, for an unrated class. Neutral 0 requires sufficient evidenced quality; otherwise mark null.'
             payload['evidenceCoverage']={
                 k: summarize_scope(k,a['lookup'],self.r['created'][:10],p['country'],scoped=active)
                 for k in self.keys

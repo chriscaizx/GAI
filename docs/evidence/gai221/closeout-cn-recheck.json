@@ -1,0 +1,101 @@
+{
+  "country": "CN",
+  "mode": "demo",
+  "retainedStages": [
+    "plan",
+    "lookup",
+    "macro"
+  ],
+  "status": "PAUSED",
+  "stage": "assets",
+  "error": "Handoff assets \u00b7 Each coverage key must appear exactly once",
+  "calls": [
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "research",
+      "inputHash": "2446e7fd1f9bf8a68b645a0acdb46de7448dbd3063f9114f242e2c0b142c3564",
+      "promptHash": "efa89b1f4d46ff5967a104823a49ce0e9e70a93309c4f91108799ade0f886a3e",
+      "time": "2026-12-17T07:30:12.251711+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 7119,
+      "sha256": "37b29a4b0f10b031dfbce269cdfa670d9bd869c807715ad708a567773eef37bd",
+      "fallbackAttempts": []
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "research",
+      "inputHash": "ea1cd604fd9ac8ff6514b231df6691e8728ae4069469573892179781b5b06b7a",
+      "promptHash": "efa89b1f4d46ff5967a104823a49ce0e9e70a93309c4f91108799ade0f886a3e",
+      "time": "2026-12-17T07:30:22.393200+00:00",
+      "status": "received",
+      "model": "coze-2-2-turbo-261215",
+      "tokens": 7264,
+      "sha256": "320cfcbd116c9a5c917d15e5432ffe17ff546037f39826e5c3c177f2ef7ac098",
+      "fallbackAttempts": []
+    }
+  ],
+  "tools": [
+    {
+      "tool": "lookup",
+      "requested": [
+        [
+          "UNRATE",
+          "CPIAUCSL",
+          "DGS3MO",
+          "DGS2",
+          "DGS5",
+          "DGS10",
+          "DFII10",
+          "PAYEMS",
+          "CPILFESL",
+          "CGB_3M",
+          "CN_CPI"
+        ],
+        [
+          "DGS3MO",
+          "DGS2",
+          "DGS5",
+          "DGS10",
+          "CPIAUCSL",
+          "DFII10",
+          "PAYEMS",
+          "CPILFESL",
+          "VTI_PE",
+          "VTI_EARNINGS",
+          "MCHI_PE",
+          "MCHI_EARNINGS",
+          "CGB_3M",
+          "CN_CPI",
+          "GOLD_SPOT",
+          "COMMODITY_BROAD"
+        ]
+      ],
+      "supplemental": [],
+      "returned": [
+        "COMMODITY_AGRICULTURE",
+        "COMMODITY_BROAD",
+        "COMMODITY_ENERGY",
+        "COMMODITY_METALS",
+        "CPIAUCSL",
+        "CPILFESL",
+        "DFII10",
+        "DGS10",
+        "DGS2",
+        "DGS3MO",
+        "DGS5",
+        "GOLD_SPOT",
+        "PAYEMS",
+        "UNRATE"
+      ],
+      "time": "2026-12-17T07:28:01.875672+00:00"
+    }
+  ],
+  "candidates": {},
+  "committee": null,
+  "risk": null,
+  "checks": null,
+  "tactical": false
+}
