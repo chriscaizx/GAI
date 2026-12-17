@@ -18,7 +18,9 @@ ROLE = {
     "assets": "Multi-Asset Researcher", "strategist": "Portfolio Strategist",
     "risk": "Independent Risk Reviewer", "report": "Chief Economist",
 }
-MACRO_FIELDS = list(Macro.model_fields)
+MACRO_FIELDS = {
+    name: "string (3 to 450 characters)" for name in Macro.model_fields
+} | {"cycle": "growth, slowdown or balanced", "evidence": ["supplied source ID"]}
 
 
 def validate_proposal(response, classes):
@@ -100,14 +102,19 @@ class AutonomousSession(Session):
         cache_key = stage + "Sources"
         if cache_key in self.a:
             return self.a[cache_key]
+        limit = 5 if stage == "assets" else 4
+        focus = (
+            "Choose one query per asset: equity, bonds, gold, broad commodities and cash."
+            if stage == "assets" else "Seek separate China, US and global macro sources."
+        )
         request = self.model_json(stage,
-            'Generate up to four short search queries for live publisher releases. Return {"queries":["query"]}. '
-            "Search for China, US, policy or asset evidence using short English terms such as China GDP or gold spot.",
+            f'Choose up to {limit} short English search queries for public releases. {focus} '
+            'Return {"queries":["query"]}. Prefer short terms such as China GDP or gold spot.',
             assignment=assignment, macro=macro)
         queries = request.get("queries")
-        if not isinstance(queries, list) or not 1 <= len(queries) <= 4 or any(
+        if not isinstance(queries, list) or not 1 <= len(queries) <= limit or any(
                 not isinstance(q, str) or not 3 <= len(q) <= 160 for q in queries):
-            raise ValueError("Supply one to four short public research queries.")
+            raise ValueError("Supply a bounded list of short public research queries.")
         records = {}
         for query in dict.fromkeys(queries):
             self.check()
@@ -131,7 +138,7 @@ class AutonomousSession(Session):
         sources = self.sources("macro", self.a["plan"]["macro"])
         response = self.model_json("macro",
             "Analyze China, the US and global policy. Include uncertainty and base, bull and bear scenarios. "
-            "Copy all requested keys. Use one or two short sentences per text field. Evidence is a list of source IDs. Cycle is growth, slowdown or balanced.",
+            "Copy all requested keys. Countries, risks and limits are single plain strings, never arrays or objects. Use one or two short sentences per text field. Evidence is a list of source IDs. Cycle is growth, slowdown or balanced.",
             fields=MACRO_FIELDS, sources=sources)
         result = Macro.model_validate(response).model_dump()
         if set(result["evidence"]) - {r["id"] for r in sources}:
@@ -145,7 +152,7 @@ class AutonomousSession(Session):
             'Return {"views":{"Equity":{"score":null,"confidence":"Low","thesis":"...","risk":"...",'
             '"scope":"...","evidence":["source id"],"limits":"..."}}} with all five exact asset keys. '
             "Score -1, 0, or 1 only when a source reasonably supports it; otherwise null. "
-            "Use Low or Medium confidence. Scope local evidence explicitly, and describe causal links and risks.",
+            "A scoped conditional Low-confidence view can use pertinent observed evidence without complete fundamentals. A relevant release can support a conditional opinion even without an exact market-wide valuation. Abstain when no reasonable evidence exists. Scope local evidence and describe causal links and risks.",
             assetKeys=list(ACTIVE_CLASSES), macro=self.a["macro"], sources=sources)
         views = response.get("views")
         if not isinstance(views, dict) or set(views) != set(ACTIVE_CLASSES):
