@@ -1,0 +1,124 @@
+{
+  "case": "US",
+  "status": "VERIFIED",
+  "stage": "report",
+  "calls": [
+    {
+      "role": "cio",
+      "stage": "plan",
+      "kind": "research",
+      "inputHash": "f1fa55d7ce4bed79616976b28de6c7c0344f336d55f286f1481dea4b8ae978e4",
+      "promptHash": "5e14dbae1f9f32da803744d41cdb5764b7c85af5f9072e2300e54e0ce276b89a",
+      "time": "2026-12-17T01:49:34.035221+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 857,
+      "sha256": "3cc2e29fc76b68065d4f6f99fdf102b7485a6c218b20277460ed81308f390c8c"
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "function",
+      "inputHash": "85dd674680e1ae029967a9b5186fff2641b425c5f17fc3464d4b2f5848c2b820",
+      "promptHash": "b46207d81303ccc477d9cee29ef8d7bc86719f316cd39455bb3093c946b4ef72",
+      "time": "2026-12-17T01:49:39.665624+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 585,
+      "sha256": "4f5f592ed0e2cda798f74506645ac7ff1ff91282eb41575b9d39cb55fc210145"
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "function",
+      "inputHash": "1a6f0179d4a682977609590bce660a08121592f6dd13a9a8426b19076ede6ef0",
+      "promptHash": "c041f0898065f907326697cefba448fcab18d36dd29f1e5f61bae84e9bae7e3d",
+      "time": "2026-12-17T01:49:39.666153+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 580,
+      "sha256": "be4b433e4c17a65159522d3ef038c301527e662656108bf788824c98409292e9"
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "kind": "research",
+      "inputHash": "02577805ff7c821c3e9b7ebd8559f5503deaa74f1add909ab46e4d879357fb0d",
+      "promptHash": "9fbd80f682597dbe2adceab31f7afa60ab93f9ffd6a57117e704c6bdc2652301",
+      "time": "2026-12-17T01:49:43.639701+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 2040,
+      "sha256": "e9d2e7077751619930c612a4c06a754c834030dc70a620fafc5cfc56d52f7eb3"
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "kind": "research",
+      "inputHash": "3d912dafcb16e5a9cad4d682d839e93a90face08ce6d92f06cb31cee90565d70",
+      "promptHash": "efa89b1f4d46ff5967a104823a49ce0e9e70a93309c4f91108799ade0f886a3e",
+      "time": "2026-12-17T01:50:02.421513+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 3199,
+      "sha256": "c81e99a181cb44dda81a2c22c629cafaf97ad8e198b4936e1f3fe40ae4b2b0f3"
+    },
+    {
+      "role": "cio",
+      "stage": "committee",
+      "kind": "research",
+      "inputHash": "cb9988b7a8b878998ab2e9a1f7c5ee494eacfba26f4861b5f0d7ce8fcf7f9ffb",
+      "promptHash": "8faba9d85c5eeb61ea0f9ae3ff57d017be7f96a4ad0d11c465ff15f2b9030770",
+      "time": "2026-12-17T01:50:16.640143+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 3382,
+      "sha256": "337f650ff312365544b12fb25a9c5b355f8f57717c75e347b4441a590f478622"
+    },
+    {
+      "role": "strategist",
+      "stage": "strategist",
+      "kind": "research",
+      "inputHash": "d8bdf52357106016452ce742cb18ee1c42d66f329169fd0666a105b486334c9d",
+      "promptHash": "bce507b1fb8dcd0f21a4ebf9d12db68a873a03f223d70fe0ab459cbdf64d2542",
+      "time": "2026-12-17T01:50:22.049186+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 3475,
+      "sha256": "f005a1ec77e86cebb3d970e781ed715c500580adf566df8089b494518e07d779"
+    },
+    {
+      "role": "risk",
+      "stage": "risk",
+      "kind": "research",
+      "inputHash": "69ae5cc576abebaacaaf496dd95a7eff1bd595bb086d7bcd12f98765a52a9841",
+      "promptHash": "aef04ee588418e2fdb1425fcc8b1c574aa1a49a120789484b7d6d369014c6fc6",
+      "time": "2026-12-17T01:50:25.948474+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 3575,
+      "sha256": "1510c7b8d7f3041556d43c0f05480ed51303387d495fb4ea199982dccd83024d"
+    },
+    {
+      "role": "cio",
+      "stage": "report",
+      "kind": "research",
+      "inputHash": "402539a1cded0bcdbc6323c10fe1368d1a88574f7ee2a36284fa066ba20e5943",
+      "promptHash": "a4f27c7bd42dc5d15961cb536db152c2797db9693171aa9743da9bb040850062",
+      "time": "2026-12-17T01:50:29.821814+00:00",
+      "status": "received",
+      "model": "kimi-k3-1-pro-261024",
+      "tokens": 3679,
+      "sha256": "9dfd5bad62a697205d69756d97c31d0007fb972839bf1005fbd1f0fc5c9fe80b"
+    }
+  ],
+  "error": null,
+  "repairRounds": 0,
+  "ratingStates": {
+    "Equity": "NOT_RATED",
+    "Government": "NOT_RATED",
+    "Gold": "NOT_RATED",
+    "Commodities": "NOT_RATED",
+    "Cash": "NOT_RATED"
+  }
+}

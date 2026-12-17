@@ -1,7 +1,10 @@
-# Global Allocation AI · 2.1
+# Global Allocation AI · Five-Asset 1.0
 Fudan University · AI Coding in Finance · Fall 2026 · Individual final project
 
 **Founder / student** [Name pending] · **Student ID** [studentID] · **GitHub Repository URL** pending owner authorization, local history included.
+
+## Five-Asset 1.0
+New studies support China (CNY) and United States (USD) and five allocation classes. Archived UK reports and global sleeves retain their original definitions. See the [implementation](docs/GAI_FIVE_ASSET_IMPLEMENTATION.md), [data provider](docs/GAI_DATA_PROVIDER_GUIDE.md), [workflow](docs/GAI_AGENT_WORKFLOW_V1.md), and [acceptance](docs/GAI_IMPLEMENTATION_ACCEPTANCE.md). Public AI evidence display remains disabled pending authorization. Historical setup and evidence links below refer to earlier checkpoints.
 
 ## Company, customer and product
 An individual investor wants to know how much portfolio risk actually comes from a preferred market, and whether a return goal fits the allowed basket. GAI is a single-user global allocation research desk. It turns a profile with a 1, 3, 5 or 10+ year horizon into a budget in local currency, compares alternatives, shows the cost of restrictions and records what the research team checked. The owner retains financial judgment and release authority.
