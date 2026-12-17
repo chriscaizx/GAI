@@ -7,6 +7,26 @@ For Research Desk routing, set `GAI_COZE_EP` to your authorized Coze 2.2 Turbo e
 
 An operator may set `GAI_REVIEWED_EVIDENCE_FILE` to a private JSON file containing approved public observations. Each row must give `id`, `status=observed`, `provenance=MANUAL_VERIFIED`, `source`, `url`, `rightsUrl`, `value`, `unit`, `frequency`, ISO `date`, `releaseDate` and `expires`, UTC `retrieved`, and `permission=public research`. Only use observations the operator has verified at their source and cleared for processing by the external research model. The allowed series and units are defined in [reviewed_evidence.py](gai/desk/reviewed_evidence.py). Include both `previous` and `previousDate` when a comparable prior observation is available.
 
+## Course demo and local acceptance
+
+The bundled World Bank Pink Sheet snapshot includes the gold spot monthly average, the broad commodity index, and its energy, agriculture, and metals and minerals subindices. It uses October and November 2026 observations from the December 2 release. It expires on January 4, 2027. Replace expired data through the reviewed evidence file. The commodity indices describe prices in USD rather than returns earned by a fund. [World Bank Commodity Markets](https://www.worldbank.org/en/research/commodity-markets) · [Dataset use terms](https://data.worldbank.org/summary-terms-of-use).
+
+From the 2.2 worktree, set `GAI_COZE_EP` in your local shell and run:
+
+```sh
+GAI_ARK_PRIMARY=coze GAI_PORT=8813 ../../.venv/bin/python run.py
+```
+
+Open `http://127.0.0.1:8813/`. The demo uses simulated portfolio histories and approved public research observations. In a second terminal, use `../../.venv/bin/python scripts/check_research_runs.py --port 8813 --mode demo` to submit both illustrative profiles and print compact run receipts.
+
+For private-market acceptance, set the authorized iFinD refresh token and Coze endpoint in your local environment. Run from the same worktree:
+
+```sh
+GAI_ARK_PRIMARY=coze GAI_PORT=8812 GAI_LICENSED_CACHE=0 GAI_SAVE_DERIVED=0 ../../.venv/bin/python run.py --market
+```
+
+Then run `../../.venv/bin/python scripts/check_research_runs.py --port 8812 --mode market` in a second terminal. Use a free local port if another instance is running. The script checks the mode, submits CN and US samples, and reports ratings, model calls, risk results and funding status without printing raw vendor observations or target weights.
+
 ## Five-Asset 1.0
 New studies support China (CNY) and United States (USD) and five allocation classes. Archived UK reports and global sleeves retain their original definitions. See the [implementation](docs/GAI_FIVE_ASSET_IMPLEMENTATION.md), [data provider](docs/GAI_DATA_PROVIDER_GUIDE.md), [workflow](docs/GAI_AGENT_WORKFLOW_V1.md), and [acceptance](docs/GAI_IMPLEMENTATION_ACCEPTANCE.md). Public AI evidence display remains disabled pending authorization. Historical setup and evidence links below refer to earlier checkpoints.
 

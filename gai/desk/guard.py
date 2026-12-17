@@ -50,7 +50,7 @@ def check_evidence(rows, now, *, external=False):
             rdt = datetime.fromisoformat(rt[:-1]).replace(tzinfo=timezone.utc)
         except Exception:
             raise ValueError("bad retrieved")
-        if rdt>now or d>rdt or (release is not None and not d <= release <= rdt) or (now - rdt).total_seconds() > 86400:
+        if rdt>now or d>rdt or (release is not None and not d <= release <= rdt) or (r.get("provenance") != "MANUAL_VERIFIED" and (now - rdt).total_seconds() > 86400):
             raise ValueError("retrieval stale")
         observed.add(rid)
     return observed

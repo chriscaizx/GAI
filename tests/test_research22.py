@@ -44,6 +44,7 @@ def test_tactical_funding_respects_scope_and_abstention():
 
 
 def test_hub_supplies_unique_first_party_observations(monkeypatch):
+    monkeypatch.setattr("gai.desk.research_hub22.read_reviewed", lambda: [])
     monkeypatch.setattr("gai.desk.research_hub22.collect_official", lambda keys: list(keys))
     result = external_observations(["DGS2", "DGS2", "UNRATE"])
     assert len(result) == len(set(result))
@@ -107,3 +108,34 @@ def test_reviewed_single_observations_reach_scope_and_committee():
     assert validate("committee", approved, ids, list(cases))["scores"] == approved["scores"]
     with pytest.raises(ValueError, match="invalid source"):
         check_evidence([dict(fixture("VTI_PE"), permission="local only")], now, external=True)
+
+
+def test_pink_sheet_bundle_preserves_release_and_broad_scope(monkeypatch):
+    from datetime import date, datetime, timezone
+    from gai.desk.guard import check_evidence
+    from gai.desk import reviewed_evidence
+
+    class FixtureDate:
+        fromisoformat = staticmethod(date.fromisoformat)
+
+        @staticmethod
+        def today():
+            return FixtureDate.fromisoformat("2026-12-17")
+
+    monkeypatch.setattr(reviewed_evidence, "date", FixtureDate)
+    monkeypatch.delenv("GAI_REVIEWED_EVIDENCE_FILE", raising=False)
+    rows = reviewed_evidence.read_reviewed()
+    expected = {"COMMODITY_BROAD", "COMMODITY_ENERGY", "COMMODITY_AGRICULTURE", "COMMODITY_METALS", "GOLD_SPOT"}
+    assert {r["id"] for r in rows} == expected
+    assert check_evidence(rows, datetime(2026, 12, 20, tzinfo=timezone.utc), external=True) == expected
+    assert {r["releaseDate"] for r in rows} == {"2026-12-02"}
+    assert {r["unit"] for r in rows if r["id"] == "GOLD_SPOT"} == {"USD/oz"}
+    from gai.desk.evidence_registry import summarize_scope
+    gold = summarize_scope("Gold", rows + [row("DFII10", ASOF)], ASOF, "US", scoped=True)
+    assert gold["state"] == "direct"
+    assert not any(key.endswith(":GOLD_SPOT") for key in gold["rejected"])
+    components_only = [r for r in rows if r["id"] != "COMMODITY_BROAD"]
+    scope = summarize_scope("Commodities", components_only + [row("CPIAUCSL", ASOF)], ASOF, "US", scoped=True)
+    assert scope["state"] != "direct"
+    monkeypatch.setattr(FixtureDate, "today", staticmethod(lambda: FixtureDate.fromisoformat("2027-01-05")))
+    assert reviewed_evidence.read_reviewed() == []

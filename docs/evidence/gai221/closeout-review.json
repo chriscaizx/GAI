@@ -1,0 +1,12 @@
+{
+  "task": "World Bank monthly snapshot scope, expiry and override review",
+  "model": "coze-2-2-turbo-261215",
+  "status": "incomplete",
+  "tokens": 513,
+  "responseHash": "d3d05510d7cbddcee9959eb4eac2513850d495729fa60efbaf2c84bfb9fbddd7",
+  "used": [
+    "same workbook vintage comparison",
+    "preserve source publication date",
+    "label native units"
+  ]
+}

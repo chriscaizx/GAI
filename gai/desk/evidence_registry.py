@@ -161,10 +161,13 @@ def summarize_scope(asset, rows, asof, country, *, scoped=False, supports=None):
             if (spec and spec[:2] == (asset_class, scope) and allowed_for_model(row)
                     and row.get("status") == "observed" and row["date"] <= asof):
                 direct[row["id"]] = spec[2]
+                result["rejected"].pop(f"{row['source']}:{row['id']}", None)
         cited = direct.keys() if supports is None else supports
         has_support = bool(direct.keys() & cited)
         families = set(direct.values())
         corroborated = bool(result["macro"])
+        if asset == "Commodities":
+            has_support = "COMMODITY_BROAD" in direct and "COMMODITY_BROAD" in cited
         if asset == "Cash":
             has_support = (has_support and "CGB_3M" in cited
                            and {"short-rate", "inflation"} <= families)

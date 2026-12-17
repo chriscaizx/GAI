@@ -130,6 +130,7 @@ def test_unavailable_tools_and_model(tmp_path,monkeypatch):
     r.update(budget=10,artifacts={'plan':{'macro':'prices','assets':'yield'}})
     ctx=Session(r,lambda r:None,Broken(),threading.Event())
     monkeypatch.setattr(ctx,'ask',lambda role,*args:dict(codes=['UNRATE' if role=='macro' else 'DGS10']))
+    monkeypatch.setattr("gai.desk.research_hub22.read_reviewed", lambda: [])
     monkeypatch.setattr('gai.desk.research_hub22.collect_official',lambda keys:[])
     with pytest.raises(RuntimeError):ctx.lookup()
     r['artifacts']={'plan':{'macro':'test','assets':'test'}}
