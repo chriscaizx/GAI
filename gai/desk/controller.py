@@ -6,6 +6,7 @@ from .coverage_policy import split_coverage
 from .graph import graph,STAGES
 from .model import Ark, endpoint
 from .market_trend import market_trends
+from .evidence_registry import v1_asset_status
 from gai.daily import daily
 from gai.registry import ACTIVE_METHODOLOGY, validate_active
 
@@ -24,7 +25,7 @@ def deliver(r):
     snapshot=fresh(r['profile'])
     if r['snapshot']!=snapshot['hash']:raise ValueError('New snapshot. Restart.')
     from .guard import check_evidence,check_macro
-    check_evidence(a["lookup"],now())
+    check_evidence(a["lookup"],now(),external=r.get("methodology")==ACTIVE_METHODOLOGY)
     check_macro(a['macro'],a['lookup'])
     if digest(a['portfolio'])!=r['tools'][-1]['digest']:raise ValueError('Candidate changed')
     if not all(a['portfolio']['checks'].values()):raise ValueError('Financial gate')
@@ -45,6 +46,12 @@ def deliver(r):
         result['marketTrends']=market_trends(snapshot,r['profile'])
     result['ratings']=[dict(v,confidence=confidence(v),approved=True,asof=r['created'][:10],
                        expiry=(now().date()+timedelta(days=30)).isoformat()) for v in a['assets']['views']]
+    if r.get('methodology')==ACTIVE_METHODOLOGY:
+        for view in result['ratings']:
+            view['ratingDecision']=v1_asset_status(view,view.get('quality',{}).get('evidenceCoverage',{}))
+            view['approved']=view['ratingDecision']['status']=='APPROVED_RATING'
+            if not view['approved']:
+                view['expiry']=None
     return result
 
 class Service:
@@ -112,7 +119,7 @@ class Service:
             if r.get('methodology')!=METHODOLOGY:raise ValueError('Older methodology. Start a new study.')
             if 'lookup' in r['artifacts']:
                 from .guard import check_evidence
-                check_evidence(r['artifacts']['lookup'],now())
+                check_evidence(r['artifacts']['lookup'],now(),external=True)
             if fresh(r['profile'])['hash']!=r['snapshot']:raise ValueError('New snapshot. Start a fresh study.')
             return self.launch(r)
 service=Service()

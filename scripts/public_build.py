@@ -17,4 +17,4 @@ subprocess.run(['web/node_modules/.bin/vite','build','web','--outDir',str(client
 os.chdir(key.parent)
 from gai.api import config,api_market
 source=(base/'scripts/public_worker.mjs').read_text()
-(d/'dist/server/index.js').write_text(source.replace('KEY_HASH',hashlib.sha256(key.read_bytes()).hexdigest()).replace('PUBLIC_CONFIG',json.dumps(dict(config(),feed="public",research=True,mode='demo',savePrivate=False,versions={}))))
+(d/'dist/server/index.js').write_text(source.replace('KEY_HASH',hashlib.sha256(key.read_bytes()).hexdigest()).replace('PUBLIC_CONFIG',json.dumps(dict(config(),feed="public",research=False,mode='demo',savePrivate=False,versions={}))))

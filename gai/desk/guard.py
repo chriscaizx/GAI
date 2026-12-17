@@ -1,7 +1,9 @@
 from datetime import datetime, timezone
 import math
 
-def check_evidence(rows, now):
+from .official_evidence import allowed_for_model
+
+def check_evidence(rows, now, *, external=False):
     seen = set()
     observed = set()
     required = {"id","status","frequency","date","previousDate","retrieved","unit","value","previous","source","permission"}
@@ -14,7 +16,7 @@ def check_evidence(rows, now):
         seen.add(rid)
         if r["status"] == "unavailable":
             continue
-        if not required.issubset(r) or r['permission']!='public research' or r['source']!='FRED':
+        if not required.issubset(r) or r['permission']!='public research' or not (allowed_for_model(r) if external else (r['source']=='FRED' or allowed_for_model(r))):
             raise ValueError('invalid source')
         if r["status"] != "observed":
             raise ValueError("bad status")
@@ -25,7 +27,7 @@ def check_evidence(rows, now):
             raise ValueError("empty unit")
         for k in ("value","previous"):
             v = r[k]
-            if not isinstance(v,(int,float)) or not math.isfinite(v):
+            if isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v):
                 raise ValueError("nonfinite")
         try:
             d = datetime.strptime(r["date"], "%Y-%m-%d").replace(tzinfo=timezone.utc)

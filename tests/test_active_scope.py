@@ -35,3 +35,21 @@ def test_new_ingress_refuses_legacy_mandate(patch):
 def test_legacy_registry_and_snapshot_are_readable():
     assert demo_case('GB')[0]['currency']=='GBP'
     assert {'IG','REIT','GB'} <= {r['id'] for r in registry('GB','demo')}
+
+
+@pytest.mark.parametrize("country,currency,capital", [
+    ("CN","CNY",860.35), ("US","USD",815.63),
+    ("CN","CNY",750000), ("US","USD",120000),
+])
+def test_unrated_preserves_strategic_weights_and_cents(country,currency,capital):
+    from gai.desk.finance import construct
+    profile=dict(example(country),classes=list(ACTIVE_CLASSES),capital=capital,
+                 liquidity=0.,reserve=0.,loss=None,risk='Conservative')
+    book=dict(assets={'views':[dict(asset=k,score=None) for k in ACTIVE_CLASSES]},
+              committee={'scores':dict.fromkeys(ACTIVE_CLASSES),'cycle':'balanced'},
+              strategist={'intensity':'full'})
+    q=construct(profile,demo_case(country)[0],book)
+    assert q['currency']==currency and all(q['checks'].values())
+    assert all(row['active']==pytest.approx(0) for row in q['rows'])
+    assert sum(round(row['implementationAmount']*100) for row in q['rows'])==round(capital*100)
+    assert sum(row['implemented'] for row in q['rows'])==pytest.approx(1)

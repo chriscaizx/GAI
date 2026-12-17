@@ -1,0 +1,1 @@
+Indicator metadata only ['ths_dividend_rate_stock_stock', 'ths_pb_latest_stock', 'ths_pe_stock']

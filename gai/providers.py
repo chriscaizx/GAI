@@ -45,6 +45,7 @@ _TOKEN_ENDPOINT = _IFIND_BASE + "/get_access_token"
 _HISTORY_ENDPOINT = _IFIND_BASE + "/history_data"
 _REALTIME_ENDPOINT = _IFIND_BASE + "/real_time_quotation"
 _EDB_ENDPOINT = _IFIND_BASE + "/edb_service"
+_BASIC_ENDPOINT = _IFIND_BASE + "/basic_data_service"
 
 _ECB_BASE = "https://data-api.ecb.europa.eu/service/data/EXR"
 _ECB_SERIES = "D.{code}.EUR.SP00.A"
@@ -169,7 +170,8 @@ class IFind:
 
         Raises _QuotaExhausted on -4318 (caller decides whether to swallow).
         """
-        assert url in (_HISTORY_ENDPOINT,_REALTIME_ENDPOINT,_EDB_ENDPOINT)
+        if url not in (_HISTORY_ENDPOINT,_REALTIME_ENDPOINT,_EDB_ENDPOINT,_BASIC_ENDPOINT):
+            raise ValueError("Endpoint is outside iFinD allowlist")
         attempts = 0
         while True:
             tok = self._token_get()
@@ -359,6 +361,25 @@ class IFind:
         )
         # do not persist latest
         return df
+
+    def pe_snapshot(self, code: str, trade_date: str) -> float | None:
+        """Retrieve one local A-share PE observation using verified TD, LT parameters."""
+        import math, re
+        if not re.fullmatch(r"[0-9]{6}\.(SH|SZ)", code):
+            raise ValueError("Requires one mainland A-share code")
+        if date.fromisoformat(trade_date).isoformat() != trade_date or date.fromisoformat(trade_date) > date.today():
+            raise ValueError("Invalid trading date")
+        field = "ths_pe_stock"
+        payload = {"codes": code, "indipara": [{"indicator": field, "indiparams": [trade_date, "2"]}]}
+        data = self._post(_BASIC_ENDPOINT, payload)
+        rows = [row.get("table", {}).get(field) for row in data.get("tables", [])
+                if row.get("thscode") == code]
+        if len(rows) != 1 or not isinstance(rows[0], list) or len(rows[0]) != 1:
+            return None
+        value = rows[0][0]
+        if type(value) in (int, float) and math.isfinite(value):
+            return float(value)
+        return None
 
     def edb(self, ids: Sequence[str], start: str, end: str):
         ids = [str(i) for i in ids]

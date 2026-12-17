@@ -32,7 +32,8 @@ def boot():
         if name.startswith(('IFIND','GAI_')) and name != 'GAI_KIMI_EP':os.environ.pop(name)
     if not re.fullmatch('ep-[a-z0-9-]+',os.environ.get('GAI_KIMI_EP','')):sys.exit('Endpoint not configured')
     sys.path.insert(0,str(BASE))
-    from gai.api import PortfolioParams,api_preview
+    from gai.api import ActivePortfolioParams,api_preview
+    from gai.desk.official_evidence import REGISTRY
     from gai.desk.routes import RunParams,service
     from gai.desk.model import Ark
     class Limited(Ark):
@@ -53,7 +54,11 @@ def boot():
         if len(job['body'])>2048 or body.get('mode','demo')!='demo' or body.get('ai'):return 400,{'detail':'Synthetic mode only'}
         if path in ('/api/market','/api/refresh'):
             return 200,public_market.get(force=path=='/api/refresh')
-        if path=='/api/preview':return 200,api_preview(PortfolioParams.model_validate(body))
+        if path=='/api/preview':return 200,api_preview(ActivePortfolioParams.model_validate(body))
+        if ((path=='/api/research/runs' and body) or path.endswith('/resume')) and not all(
+            series.public_display for series in REGISTRY.values()
+        ):
+            return 403, {'detail':'Public AI evidence display is not approved'}
         if HOLD.exists() and ((path=='/api/research/runs' and body) or path.endswith('/resume')):
             return 429,{'detail':NOTICE}
         left=CAP-db.execute('select spent from pool').fetchone()[0]

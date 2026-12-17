@@ -1,4 +1,4 @@
-"""The only model boundary. Never include the raw run, amounts or private metrics."""
+"""Research model boundary. Never include the raw run, amounts or private metrics."""
 import hashlib, json, threading, os, re, time
 from datetime import datetime, timezone, timedelta
 from concurrent.futures import ThreadPoolExecutor
@@ -12,6 +12,7 @@ from .quality import assess,check_revision,check_ratings
 from .evidence_registry import review_proposed_rating, summarize_scope
 from .guard import check_evidence,derived,check_macro
 from .feeds import collect, CAT
+from .official_evidence import collect_official, CAT as OFFICIAL_CAT
 from gai.registry import CLASS, EQUITIES, ACTIVE_CLASSES, ACTIVE_METHODOLOGY, validate_active
 
 def now():return datetime.now(timezone.utc)
@@ -31,7 +32,7 @@ def decode_evidence(out,ids):
     for view in out.get('views',[]):
         if not isinstance(view,dict):raise ValueError('Invalid research row')
         labels=view.pop('signals',None)
-        if not isinstance(labels,dict) or not labels or 'contrary' in view or 'evidence' in view:
+        if not isinstance(labels,dict) or (not labels and ('score' not in view or view['score'] is not None)) or 'contrary' in view or 'evidence' in view:
             raise ValueError('Use signals only, a map of observed code to support or counter.')
         if not set(labels)<=ids or not all(x in ('support','counter') for x in labels.values()):
             raise ValueError('Use exact permittedEvidence keys mapped to support or counter only.')
@@ -81,7 +82,7 @@ class Session:
             r['calls'].append(rec)
             self.event(ROLES[stage]+' · '+rec['kind']+' submitted')
         try:
-            out,info=self.model.ask(sys,data,256 if tool else 5600 if stage=='assets' else 1500,tool)
+            out,info=self.model.ask(sys,data,384 if tool else 6500 if stage=='assets' else 3200 if stage=='macro' else 1800,tool)
         except Exception:
             with self.lock:
                 rec.update(status='failed')
@@ -92,15 +93,17 @@ class Session:
             self.check()
         return out
     def lookup(self):
+        active=self.r.get('methodology')==ACTIVE_METHODOLOGY
+        catalog=OFFICIAL_CAT if active else CAT
         def worker(role):
             key=role+'Request'
             if key in self.a:return self.a[key]
-            tool=ROOT/(role+'.json')
+            tool=ROOT/(role+('-v1' if active else '')+'.json')
             allowed=json.loads(tool.read_text())[0]['parameters']['properties']['codes']['items']['enum']
             from .quality import choose_codes
             def retry(owner):
                 with self.lock:self.event('Revision required · '+owner+' must use permitted series')
-            codes=choose_codes(self.ask,role,tool,allowed,self.a['plan'][role],CAT,retry)
+            codes=choose_codes(self.ask,role,tool,allowed,self.a['plan'][role],catalog,retry)
             with self.lock:
                 self.a[key]=codes
                 self.event(role+' selected '+', '.join(codes))
@@ -111,21 +114,31 @@ class Session:
         for role in ('macro','assets'):
             allowed.update(json.loads((ROOT/(role+'.json')).read_text())[0]['parameters']['properties']['codes']['items']['enum'])
         requested=requests[0]+requests[1]
-        codes=supplement(self.p['country'],self.universe,allowed.intersection(CAT),requested)
-        observations=collect(codes)
-        ids=sorted(check_evidence(observations,now()))
+        if active:
+            codes=list(dict.fromkeys([*requested,'DGS3MO','DGS2','DGS10']))
+            observations=collect_official(codes)
+        else:
+            codes=supplement(self.p['country'],self.universe,allowed.intersection(CAT),requested)
+            observations=collect(codes)
+        ids=sorted(check_evidence(observations,now(),external=active))
         self.r['tools'].append(dict(tool='lookup',requested=requests,supplemental=[k for k in codes if k not in requested],returned=ids,time=now().isoformat()))
-        if len(ids)<4 or any(not set(group)&set(ids) for group in requests):
+        if (len(ids)<2 if active else len(ids)<4 or any(not set(group)&set(ids) for group in requests)):
             raise RuntimeError('Insufficient fresh public observations')
         return observations
     def research(self,stage):
         a,p=self.a,self.p
-        facts=[{k:v for k,v in x.items() if k in ('id','indicator','unit','date','previousDate','value','previous')}
+        active=self.r.get('methodology')==ACTIVE_METHODOLOGY
+        if active and 'lookup' in a:
+            check_evidence(a['lookup'],now(),external=True)
+        facts=[{k:v for k,v in x.items() if k in ('id','indicator','unit','date','previousDate','value','previous','source','originalSeries')}
                for x in a.get('lookup',[]) if x['status']=='observed']
         payload=dict(date=self.r['created'][:10],profile={k:p[k] for k in ('country','risk','horizon','classes','exclude','method')},
                      liquidityRequired=bool(p['reserve'] or p['liquidity']),goalBand='higher' if p['target']>.08 else 'standard',lossScreen=p['loss'] is not None,
                      coverage=self.keys,coveragePolicy=review_policy(self.withheld),observations=facts,observedChanges=derived(a.get("lookup",[])),requiredFields=spec(SCHEMA[stage]),
                      format='All fields required. Text strings 3-350 chars. evidence arrays of exact indicator codes. scores object keyed by coverage. Keep each asset text under twelve words. No numerical claims.')
+        if active:
+            payload['availability']=[v['id'] for v in a.get('lookup',[]) if v['status']=='unavailable']
+            payload['scopeNotes']='This approved catalog contains US first-party observations only. Disclose missing China and rest-of-world observations. No fabricated values or rankings.'
         for k in dict(plan=[],macro=['plan'],assets=['plan','macro'],committee=['plan','macro','assets'],
                       strategist=['macro','assets','committee'],risk=['macro','assets','committee','strategist'],
                       report=['macro','assets','committee','strategist','risk'])[stage]:
@@ -155,12 +168,12 @@ class Session:
         if stage=='strategist':
             payload['format']+=' Output ONLY {"tool":"optimize","intensity":"half","rationale":"brief English reason"}. intensity must be full or half or neutral. Explain in fewer than fifty words. Address any prior finding based on actual mandate rules.'
         if stage=='assets':
-            payload['gaps']={k:v['missingDirect'][:2] for k,v in json.loads((ROOT/'catalog.json').read_text()).items()}
+            payload['gaps']={k:v['missingDirect'][:2] for k,v in json.loads((ROOT/'catalog.json').read_text()).items() if k in self.keys}
             payload['permittedEvidence']=sorted(v['id'] for v in facts)
             fields=payload['requiredFields']['views'][0]
             del fields['evidence'],fields['contrary']
             fields['signals']='object mapping each relevant observed ID to support or counter'
-            payload['format']='Return JSON with views and scenarios. One row per exact coverage key. Each text 3-8 words. Each signals is a JSON object with at least one support entry. Add counter entries for opposing indications when observed. Keys only from permittedEvidence. No separate evidence or contrary fields. Only assess the requested asset classes. Scope proxy views to documented transmission channels and disclose missing direct inputs. Never claim local fundamentals from US data. No unsupported valuations. Apply repair instructions to scores. score is an integer -2 to 2, or null (not rated) when evidence is insufficient for that class; use null, never 0, for an unrated class. Neutral 0 requires sufficient evidenced quality; otherwise mark null.'
+            payload['format']='Return JSON with views and scenarios. One row per exact coverage key. Each text 3-8 words. Each signals is a JSON object. For missing evidence set score null, signals {}, and describe the gap. Give support only when a matching observation is present. Add counter entries for opposing indications when observed. Keys only from permittedEvidence. No separate evidence or contrary fields. Only assess the requested asset classes. Scope proxy views to documented transmission channels and disclose missing direct inputs. Never claim local fundamentals from US data. No unsupported valuations. Apply repair instructions to scores. score is an integer -2 to 2, or null (not rated) when evidence is insufficient for that class; use null, never 0, for an unrated class. Neutral 0 requires sufficient evidenced quality; otherwise mark null.'
             payload['evidenceCoverage']={
                 k: summarize_scope(k,a['lookup'],self.r['created'][:10],p['country'])
                 for k in self.keys

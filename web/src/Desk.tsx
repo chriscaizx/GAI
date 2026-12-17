@@ -1,3 +1,4 @@
+import {FiveAssetAllocation} from './FiveAssetAllocation';
 import React,{useState,useEffect} from 'react'
 import {Timeline} from './Timeline'
 import {Attribution} from './Attribution'
@@ -36,6 +37,14 @@ export function Desk({r,send,open,busy,versions}:any){
  {r.profile.mode==='market'&&<p>External review covers public research and policy only. Private numerical checks run locally.</p>}
  {!r.private&&r.profile.mode!=='market'&&<button className="secondary" onClick={()=>save(r)}>Export study JSON</button>}</>}</section>
  {q&&<>
+ {r.methodology==='1.0-five-asset' && <FiveAssetAllocation portfolio={q}/>}
+ {r.methodology==='1.0-five-asset' && Array.isArray(z.lookup) && <section className="panel">
+   <h2>Market evidence</h2>
+   <p>Approved US first-party series. China and other regional research coverage remains limited.</p>
+   <ul>{z.lookup.map((row:any)=><li key={row.id}>
+     {row.indicator || row.id} · {row.originalOwner || row.source} · {row.status==='observed' ? row.date : 'Unavailable'}
+   </li>)}</ul>
+ </section>}
  <section className="panel"><h2>Global outlook · {z.macro.regime}</h2><p>{z.macro.summary}</p><p>{z.macro.countries}</p>
  <details><summary>Drivers, policies &amp; alternative paths</summary>{['drivers','policy','implications','base','bull','bear','risks','limits','evidence'].map(k=><p key={k}><b>{k}</b> · {String(z.macro[k])}</p>)}<p>{z.assets.scenarios}</p></details>
  <p><b>Committee</b> · {z.committee.reason}</p></section>

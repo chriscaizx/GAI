@@ -14,11 +14,13 @@ export function Matrix({views, marketTrends}:{views:any[]; marketTrends?:Record<
     <div className="scale">{steps.map((s,i)=><div key={s} className="chip" >{labels[i]||s}</div>)}</div>
     {views.map((v,idx)=>{
       const trend=marketTrends?.[v.asset];
+      const decision=v.ratingDecision;
       const notRated=v.score===null||v.score===undefined;
       const c=notRated?"#667085":color(v.score);
       return <article className="card" key={v.asset+idx} style={{["--c" as any]:c}}>
-        <div className="top"><div><div className="asset">{v.asset}</div><div className="meta">Confidence {v.confidence} · Expiry {v.expiry}</div></div><strong style={{color:c}}>{notRated?"Fundamental rating withheld":steps[v.score+2]===0?"Neutral":labels[v.score+2]||labels[0]}</strong></div>
+        <div className="top"><div><div className="asset">{v.asset}</div><div className="meta">{notRated ? 'No active view' : `Confidence ${v.confidence} · Expiry ${v.expiry}`}</div></div><strong style={{color:c}}>{notRated?(decision?.status==="MACRO_ONLY"?"Macro view only":"Not rated"):steps[v.score+2]===0?"Neutral":labels[v.score+2]||labels[0]}</strong></div>
         <div className="bar" role="img" aria-label={notRated?"not rated":`score ${v.score}`}>{steps.map(s=><i key={s} className={!notRated&&s===v.score?"on":""}/>)}</div>
+        {decision && <p className="meta">{decision.reason}</p>}
         {v.quality?.ratingWithheld && <p className="meta">{v.quality.ratingWithheld.reason}</p>}
         {marketTrends && <div className="cell">
           <div className="k">Market trend rating</div>

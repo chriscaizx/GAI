@@ -1,0 +1,30 @@
+[
+  {
+    "type": "function",
+    "name": "lookup",
+    "description": "Select relevant authorized first-party US observations. Other markets have no verified external evidence.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "UNRATE",
+              "CPIAUCSL",
+              "DGS3MO",
+              "DGS2",
+              "DGS5",
+              "DGS10"
+            ]
+          }
+        }
+      },
+      "required": [
+        "codes"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

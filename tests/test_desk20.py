@@ -129,8 +129,8 @@ def test_unavailable_tools_and_model(tmp_path,monkeypatch):
     assert wait()['status']=='BLOCKED'
     r.update(budget=10,artifacts={'plan':{'macro':'prices','assets':'yield'}})
     ctx=Session(r,lambda r:None,Broken(),threading.Event())
-    monkeypatch.setattr(ctx,'ask',lambda role,*args:dict(codes=['UNRATE' if role=='macro' else 'DFII10']))
-    monkeypatch.setattr('gai.desk.research.collect',lambda keys:[])
+    monkeypatch.setattr(ctx,'ask',lambda role,*args:dict(codes=['UNRATE' if role=='macro' else 'DGS10']))
+    monkeypatch.setattr('gai.desk.research.collect_official',lambda keys:[])
     with pytest.raises(RuntimeError):ctx.lookup()
     r['artifacts']={'plan':{'macro':'test','assets':'test'}}
     ctx.a=r['artifacts']

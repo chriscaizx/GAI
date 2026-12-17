@@ -1,0 +1,12 @@
+{
+  "model": "kimi-k3-1-pro-261024",
+  "id": "resp_021797433655115224e48d86a92802fb042a98fb209ea2b24b45f",
+  "status": "completed",
+  "usage": {
+    "prompt_tokens": 162,
+    "completion_tokens": 1662,
+    "total_tokens": 1824
+  },
+  "sha256": "4350d06b37c740b7f8efde3dc16b78cc34c50acbb6704539083bf63ce72a6b67",
+  "integration": "Status classifier reviewed and used"
+}

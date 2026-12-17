@@ -5,6 +5,7 @@ from datetime import date
 from typing import Mapping
 
 from .feeds import CAT
+from .official_evidence import REGISTRY
 
 SUPPORTED_CLASSES = frozenset({
     "Equity", "Government", "Credit", "Gold", "Commodities", "REITs", "Cash",
@@ -52,6 +53,17 @@ DEFAULT_REGISTRY = {
     )
     for code, targets in _CONTEXT.items()
 }
+
+
+for code, official in REGISTRY.items():
+    prior = DEFAULT_REGISTRY.get(('FRED',code))
+    macro = prior.macro_targets if prior else frozenset({'Government','Equity','Gold'})
+    direct = frozenset({'Government'}) if code in {'DGS2','DGS5','DGS10'} else frozenset()
+    DEFAULT_REGISTRY[(official.provider,code)] = EvidenceSpec(
+        official.provider, code, official.unit, 7 if official.frequency=='daily' else 45,
+        direct, 'direct' if direct else 'macro', 'US', macro_targets=macro,
+        global_transmission=True,
+    )
 
 
 def _iso_date(value):
@@ -166,3 +178,23 @@ def review_proposed_rating(view, rows, asof, country):
     if reason:
         quality["ratingWithheld"] = {"proposedScore": score, "reason": reason}
         view["score"] = None
+
+
+def v1_asset_status(view, coverage):
+    """Classify rating use without mutating inputs or changing portfolio weights."""
+    score = view.get("score")
+    state = coverage.get("state")
+    if state == "direct" and type(score) is int and -2 <= score <= 2:
+        return {
+            "status": "APPROVED_RATING",
+            "reason": "Scope-matched evidence and approved review.",
+        }
+    if state == "macro":
+        return {
+            "status": "MACRO_ONLY",
+            "reason": "Macro context only. No active adjustment.",
+        }
+    return {
+        "status": "NOT_RATED",
+        "reason": "No approved rating. The strategic allocation still applies.",
+    }

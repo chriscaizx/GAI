@@ -19,6 +19,8 @@ class Ark:
                "--format","json","--no-progress","--",json.dumps(payload,ensure_ascii=False)]
         if tool:
             cmd[cmd.index("--"):cmd.index("--")] = ["--tools-file",str(tool),"--tool-choice","required"]
+        else:
+            cmd[cmd.index("--"):cmd.index("--")] = ["--text-format","json_object"]
         # The workflow owns retries so each billed invocation has its own receipt.
         try:
             p = subprocess.run(["ve"]+cmd, capture_output=True, text=True,

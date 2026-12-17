@@ -1,6 +1,6 @@
 from typing import Annotated, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=3, max_length=600)]
@@ -46,7 +46,13 @@ class View(Base):
     limits: Text
     macro: Text
     score: Rating
-    evidence: list[Text] = Field(min_length=1)
+    evidence: list[Text]
+
+    @model_validator(mode="after")
+    def _support_for_numeric_rating(self):
+        if self.score is not None and not self.evidence:
+            raise ValueError("A numeric rating requires supporting citations")
+        return self
 
 
 class Book(Base):

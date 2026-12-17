@@ -57,7 +57,7 @@ def test_delivery_keeps_trend_local_and_never_creates_a_formal_score(monkeypatch
 
     snapshot, profile = fixture()
     monkeypatch.setattr(controller, 'fresh', lambda _: snapshot)
-    monkeypatch.setattr(guard, 'check_evidence', lambda *_: None)
+    monkeypatch.setattr(guard, 'check_evidence', lambda *_, **kw: None)
     monkeypatch.setattr(guard, 'check_macro', lambda *_: None)
     keys, _ = controller.split_coverage(controller.coverage(profile))
     portfolio = {'checks': {'budget': True, 'volatility': True}}
