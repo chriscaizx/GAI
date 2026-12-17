@@ -1,0 +1,12 @@
+{
+  "task": "Live public release ranking",
+  "model": "coze-2-2-turbo-261215",
+  "status": "completed",
+  "usage": {
+    "prompt_tokens": 123,
+    "completion_tokens": 546,
+    "total_tokens": 669
+  },
+  "responseHash": "fb6d5cd4fc9e293f71fd675b490be82eceae429a5bcce7bae6abe0159f02d1dd",
+  "integrated": "Token matching and date filters reviewed and adapted for the bounded public source search."
+}

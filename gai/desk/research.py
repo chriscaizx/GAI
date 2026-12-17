@@ -96,8 +96,11 @@ class Session:
         with self.lock:
             self.r['events'].append(dict(time=now().isoformat(),stage=self.r['stage'],message=msg))
             self.save(self.r)
+    def instructions(self, stage, tool):
+        return system(stage, tool)
+
     def ask(self,stage,data,tool=None):
-        sys=system(stage,bool(tool))
+        sys=self.instructions(stage, bool(tool))
         with self.lock:
             self.check()
             r=self.r

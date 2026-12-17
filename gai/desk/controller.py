@@ -83,16 +83,29 @@ class Service:
                 self.db.save(r)
     def get(self,id):
         r=self.db.get(id)
-        return {k:v for k,v in r.items() if k not in ('artifacts','digest')}
+        public = {k:v for k,v in r.items() if k not in ('artifacts','digest')}
+        if r.get("methodology") == "3.0-autonomous":
+            artifacts = r.get("artifacts", {})
+            public["researchProgress"] = {k:artifacts[k] for k in ("macro", "assets") if k in artifacts}
+        return public
     def list(self):
         return sorted([{k:r[k] for k in ('id','status','created')} for r in self.db.all()],key=lambda x:x['created'],reverse=True)
     def start(self,p):
         validate_active(p['country'],p['classes'])
         if not endpoint() and isinstance(self.model,Ark):raise ValueError('Configure local model endpoint')
         if 'Cash' not in p['classes'] and max(p['liquidity'],p['reserve']):raise ValueError('Cash required')
-        s=fresh(p)
+        from .autonomous30 import VERSION
+        version = os.getenv("GAI_RESEARCH_VERSION", VERSION)
+        if version not in (VERSION, METHODOLOGY):
+            raise ValueError("Unknown research version")
+        try:
+            s=fresh(p)
+        except ValueError:
+            if version != VERSION or p['mode'] != 'market':
+                raise
+            s=dict(hash=None, source="Market history unavailable", asof=None)
         r=dict(id=uuid.uuid4().hex,profile=p,private=p['mode']=='market' and os.getenv('GAI_SAVE_DERIVED')!='1',
-               created=now().isoformat(),snapshot=s['hash'],source=s['source'],asof=s['asof'],methodology=METHODOLOGY,
+               created=now().isoformat(),snapshot=s['hash'],source=s['source'],asof=s['asof'],methodology=version,
                budget=min(40,int(os.getenv('GAI_MAX_CALLS','24'))),deadline=time.time()+min(3600,int(os.getenv('GAI_SECONDS','1800'))),
                completed=[],events=[],tools=[],calls=[],repairs=[],artifacts={},stage='plan')
         return self.launch(r)
@@ -107,11 +120,18 @@ class Service:
             threading.Thread(target=self.work,args=(r,token),daemon=True).start()
             return self.get(rid)
     def work(self,r,token):
-        ctx=Session(r,self.db.save,self.model,token)
+        from .autonomous30 import VERSION, AutonomousSession
+        autonomous = r['methodology'] == VERSION
+        ctx=(AutonomousSession if autonomous else Session)(r,self.db.save,self.model,token)
         try:
-            graph(ctx)
-            ctx.check()
-            result=deliver(r)
+            if autonomous:
+                ctx.run_workflow()
+                ctx.check()
+                result=ctx.delivery()
+            else:
+                graph(ctx)
+                ctx.check()
+                result=deliver(r)
             r.update(result=result,resultHash=digest(result),status='VERIFIED')
         except InterruptedError:r['status']='CANCELLED'
         except ValueError as e:r.update(status='BLOCKED',error=str(e)[:240])
@@ -133,10 +153,11 @@ class Service:
         with self.lock:
             r=self.db.get(id)
             if r['status']!='PAUSED':raise ValueError('Only paused runs can resume')
-            if r.get('methodology')!=METHODOLOGY:raise ValueError('Older methodology. Start a new study.')
+            from .autonomous30 import VERSION
+            if r.get('methodology') not in (METHODOLOGY, VERSION):raise ValueError('Older methodology. Start a new study.')
             if 'lookup' in r['artifacts']:
                 from .guard import check_evidence
                 check_evidence(r['artifacts']['lookup'],now(),external=True)
-            if fresh(r['profile'])['hash']!=r['snapshot']:raise ValueError('New snapshot. Start a fresh study.')
+            if r['snapshot'] is not None and fresh(r['profile'])['hash']!=r['snapshot']:raise ValueError('New snapshot. Start a fresh study.')
             return self.launch(r)
 service=Service()

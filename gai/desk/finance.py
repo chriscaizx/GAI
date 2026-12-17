@@ -33,20 +33,34 @@ def confidence(v):
     # Frozen 2.0 reproduction only. Regional ratings remain provisional without local earnings evidence.
     return 'Medium' if len(set(v['evidence']))>=2 and v['asset'] not in EQUITIES else 'Low'
 
-def construct(p,s,a):
+def construct(p,s,a, *, proposal=None):
     R=np.asarray(s['returns'])
     mu,cov=estimate(R,p['estimator'])
     strategic_w,cap,cons,bounds,maximum=strategic(p,mu,cov)
-    views=a['assets']['views']
-    scores={}
-    for v in views:
-        raw=a['committee']['scores'][v['asset']]
-        if raw is None:
-            # Not rated: insufficient evidence, no active view and no funded tilt.
-            continue
-        scores[v['asset']]=raw*{'High':1.,'Medium':.65,'Low':.25}[confidence(v)]
-    intensity={'half':.5,'full':1.,'neutral':0.}[a['strategist']['intensity']]
-    delta=tilt(strategic_w,CLASS,IDS,scores,intensity)
+    scores = {}
+    if proposal is None:
+        views=a['assets']['views']
+        for v in views:
+            raw=a['committee']['scores'][v['asset']]
+            if raw is None:
+                # Not rated: insufficient evidence, no active view and no funded tilt.
+                continue
+            scores[v['asset']]=raw*{'High':1.,'Medium':.65,'Low':.25}[confidence(v)]
+        intensity={'half':.5,'full':1.,'neutral':0.}[a['strategist']['intensity']]
+        delta=tilt(strategic_w,CLASS,IDS,scores,intensity)
+    else:
+        goal = np.zeros(len(IDS))
+        classes = np.array(CLASS)
+        for name, weight in proposal.items():
+            mask = classes == name
+            eligible = (classes == name) & (np.array(bounds)[:,1] > 0)
+            old = strategic_w[mask]
+            if old.sum() > 0:
+                goal[mask] = weight * old / old.sum()
+            elif eligible.any():
+                goal[eligible] = weight / eligible.sum()
+        delta = goal - strategic_w
+
     def verify(w):_verify(w,cov,bounds,mu,cons,p)
     # Clip only binding individual directions, match funding and shrink to the risk cap.
     lo,hi=np.array(bounds).T
@@ -61,8 +75,12 @@ def construct(p,s,a):
         except ValueError:return False
         for c in set(CLASS):
             change=(w-strategic_w)[np.array(CLASS)==c].sum()
-            if abs(change)>.0400001 or change*scores.get(c,0)<-1e-8:return False
+            if proposal is None and (abs(change)>.0400001 or change*scores.get(c,0)<-1e-8):return False
         return True
+    if proposal is not None:
+        objective = lambda w: .5 * np.sum((w-goal)**2)
+        jac = lambda w: w-goal
+        move = _solve(mu,cov,strategic_w,objective,jac,cons,bounds,p) - strategic_w
     scale=1.
     if not valid(strategic_w+move):
         l,h=0.,1.
@@ -90,7 +108,7 @@ def construct(p,s,a):
     impl=np.asarray(amounts)/capital
     _verify(impl,cov,bounds,mu,cons[:-1],p)
     if abs(impl-w).max()>.030001:raise ValueError('Ticket rounding exceeds implementation tolerance')
-    paths=scenarios(impl,CLASS,capital,a['committee']['cycle'])
+    paths=scenarios(impl,CLASS,capital,(a['committee'] if proposal is None else a['macro'])['cycle'])
     worst_loss=max(x['loss'] for x in paths)
     vol=float(np.sqrt(max(0,impl@cov@impl)))
     if p['loss'] is not None and worst_loss/capital > p['loss'] + 1e-12:
@@ -102,7 +120,7 @@ def construct(p,s,a):
         if hi[i]==0:impact='Excluded by mandate'
         elif abs(active-delta[i])>1e-7:impact='Limited by risk, position bounds or available funding'
         elif abs(active)<1e-8 and (scores.get(k) or scores.get(CLASS[i])):impact='No eligible offset or strategic holding, or neutral budget'
-        elif CLASS[i] not in scores and k not in scores:impact='Not rated · no active view'
+        elif proposal is None and CLASS[i] not in scores and k not in scores:impact='Not rated · no active view'
         rows.append(dict(id=k,name=NAMES[i],strategic=float(strategic_w[i]),proposed=float(delta[i]),
                        active=active,weight=float(w[i]),amount=target[i],implemented=float(impl[i]),
                        implementationAmount=amounts[i],impact=impact))
@@ -111,7 +129,7 @@ def construct(p,s,a):
                stresses={x['name']:x['returnRate'] for x in paths})
     cents=round(capital*100)
     checks=dict(budget=all(sum(round(v*100) for v in col)==cents for col in [target,amounts]),
-                volatility=bool(vol<=cap+1e-8),weights=valid(w),active=bool(np.abs(w-strategic_w).sum()<=.120001),
+                volatility=bool(vol<=cap+1e-8),weights=valid(w),active=bool(proposal is not None or np.abs(w-strategic_w).sum()<=.120001),
                 stress=all(abs(x['returnRate']-impl@x['shocks'])<1e-9 for x in paths))
     if not all(checks.values()):raise ValueError('Financial checks failed')
     return dict(currency=s['currency'],rows=rows,scenarios=paths,audit=audit,checks=checks,

@@ -10,6 +10,7 @@ export function Timeline({ run }: { run: any }) {
     ["risk", "Independent risk review"],
     ["report", "Final CIO synthesis"],
   ] as const;
+  const flow = run.methodology === "3.0-autonomous" ? stages.filter(([id]) => id !== "lookup" && id !== "committee") : stages;
 
   const statusName: Record<string, string> = {
     RUNNING: "Running",
@@ -31,7 +32,7 @@ export function Timeline({ run }: { run: any }) {
 
   const completed = new Set<string>(Array.isArray(run?.completed) ? run.completed : []);
   const events = Array.isArray(run?.events) ? run.events : [];
-  const currentIndex = Math.max(0, stages.findIndex(([id]) => id === run?.stage));
+  const currentIndex = Math.max(0, flow.findIndex(([id]) => id === run?.stage));
   const c = statusColor[run?.status] || "#9aa7bd";
 
   const fmt = (t: string) => {
@@ -109,7 +110,7 @@ export function Timeline({ run }: { run: any }) {
       </div>
 
       <div className="steps20" style={{ ["--c" as any]: c }}>
-        {stages.map(([id, name], i) => {
+        {flow.map(([id, name], i) => {
           const isDone = completed.has(id);
           const isActive = id === run?.stage;
           return (

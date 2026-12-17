@@ -96,6 +96,7 @@ def test_vintage_contract():
     with pytest.raises(ValueError):assumption('Credit',data)
 
 def test_unavailable_tools_and_model(tmp_path,monkeypatch):
+    monkeypatch.setenv("GAI_RESEARCH_VERSION", "2.2-five-asset")
     import threading,time
     from gai.desk.controller import Service
     from gai.desk.research import Session,now
