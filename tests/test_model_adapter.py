@@ -48,7 +48,7 @@ def test_unknown_model_and_bad_endpoint_rejected(monkeypatch):
     with pytest.raises(RuntimeError, match="bad ark response"):
         model.Ark().ask("sys", {"task": "x"}, 64)
 
-def test_transport_failure_spends_only_one_controller_call(monkeypatch):
+def test_unknown_transport_failure_retries_bounded_and_redacts(monkeypatch):
     calls = []
 
     def fail(cmd, **kw):
@@ -57,9 +57,14 @@ def test_transport_failure_spends_only_one_controller_call(monkeypatch):
 
     monkeypatch.setenv('GAI_KIMI_EP', 'ep-kimi-test')
     monkeypatch.setattr(model.subprocess, 'run', fail)
-    with pytest.raises(RuntimeError, match='^ark cli error$'):
+    monkeypatch.delenv('GAI_COZE_EP', raising=False)
+    monkeypatch.setattr(model.time, 'sleep', lambda _: None)
+    with pytest.raises(model.ArkUnavailable, match='exit 1') as exc:
         model.Ark().ask('sys', {}, 64)
-    assert len(calls) == 1
+    assert len(calls) == 2
+    assert exc.value.code == 'TRANSPORT_ERROR'
+    assert 'private detail' not in str(exc.value.attempts)
+    assert len(exc.value.attempts) == 2
 
 
 def test_coze_fallback_skips_exhausted_kimi(monkeypatch):
@@ -112,3 +117,108 @@ def test_risk_timeout_and_invalid_json_fall_back_with_recorded_attempts(monkeypa
     assert result == {"status": "PASS"}
     assert receipt["attemptsUsed"] == 3
     assert [entry["errorCode"] for entry in receipt["fallbackAttempts"]] == ["TIMEOUT", "INVALID_JSON"]
+
+def test_unknown_transport_error_recovers_on_backup(monkeypatch):
+    monkeypatch.setenv("GAI_KIMI_EP", "ep-kimi-test")
+    monkeypatch.setenv("GAI_COZE_EP", "ep-coze-test")
+    monkeypatch.setenv("GAI_ARK_PRIMARY", "kimi")
+    monkeypatch.setattr(model.time, "sleep", lambda _: None)
+    calls = []
+    def respond(cmd, **kw):
+        ep = cmd[cmd.index("--model")+1]
+        calls.append(ep)
+        if ep == "ep-kimi-test":
+            return model.subprocess.CompletedProcess(cmd, 1, "", "unclassified failure")
+        return model.subprocess.CompletedProcess(cmd, 0, json.dumps({
+            "model":model.COZE_MODEL,"status":"completed","usage":{"total_tokens":8},
+            "content":'{"ok":true}'}), "")
+    monkeypatch.setattr(model.subprocess, "run", respond)
+    result, receipt = model.Ark().ask("sys", {}, 2400, stage="assets")
+    assert result == {"ok":True}
+    assert calls == ["ep-kimi-test", "ep-kimi-test", "ep-coze-test"]
+    assert receipt["attemptsUsed"] == 3
+
+def test_limit_rejected_then_reduced(monkeypatch):
+    monkeypatch.setenv("GAI_KIMI_EP", "ep-kimi-test")
+    monkeypatch.delenv("GAI_COZE_EP", raising=False)
+    limits = []
+    def respond(cmd, **kw):
+        limits.append(int(cmd[cmd.index("--max-output-tokens")+1]))
+        if len(limits)==1:
+            return model.subprocess.CompletedProcess(cmd, 2, "", "max-output-tokens must be in range")
+        return model.subprocess.CompletedProcess(cmd, 0, json.dumps({
+            "model":model.KIMI_MODEL,"status":"completed","usage":{"total_tokens":8},
+            "content":'{"ok":true}'}), "")
+    monkeypatch.setattr(model.subprocess, "run", respond)
+    result, receipt = model.Ark().ask("sys", {}, 2400, stage="assets")
+    assert result == {"ok":True}
+    assert limits == [2400,1200]
+    assert receipt["fallbackAttempts"][0]["errorCode"] == "OUTPUT_LIMIT"
+
+def test_schema_format_fallback_keeps_local_validator(monkeypatch):
+    monkeypatch.setenv("GAI_KIMI_EP", "ep-kimi-test")
+    monkeypatch.delenv("GAI_COZE_EP", raising=False)
+    formats = []
+    def respond(cmd, **kw):
+        formats.append(cmd[cmd.index("--text-format")+1])
+        if len(formats)==1:
+            return model.subprocess.CompletedProcess(cmd, 2, "", "json_schema unsupported")
+        return model.subprocess.CompletedProcess(cmd, 0, json.dumps({
+            "model":model.KIMI_MODEL,"status":"completed","usage":{"total_tokens":8},
+            "content":'{"status":"PASS"}'}), "")
+    monkeypatch.setattr(model.subprocess, "run", respond)
+    checked = []
+    def validator(result):
+        checked.append(result)
+        assert result == {"status":"PASS"}
+        return result
+    model.Ark().ask("sys", {}, 1800, stage="risk", schema="risk.json", validator=validator)
+    assert formats == ["json_schema", "json_object"]
+    assert len(checked) == 1
+
+def test_explicit_resume_can_recheck_totally_exhausted_routes(monkeypatch):
+    monkeypatch.setenv("GAI_KIMI_EP", "ep-kimi-test")
+    monkeypatch.delenv("GAI_COZE_EP", raising=False)
+    adapter = model.Ark()
+    fake_run(monkeypatch, [], {"model":model.KIMI_MODEL,"status":"completed",
+                              "usage":{"total_tokens":3},"content":"{}"})
+    adapter.unavailable["ep-kimi-test"] = {"reason":"quota", "errorCode":"QUOTA_EXCEEDED"}
+    adapter.reset_exhausted_routes()
+    _, receipt = adapter.ask("sys", {}, 64)
+    assert receipt["model"] == model.KIMI_MODEL
+
+
+def test_ark_safe_experience_usage_cap_is_permanent():
+    failure = model.cli_failure(
+        "Your account has reached the set usage limit for the model, and the "
+        'model service has been paused. Adjust "Safe Experience Mode".',
+        returncode=1,
+    )
+    assert failure.code == "QUOTA_EXCEEDED"
+    assert failure.permanent
+    assert str(failure) == "model usage cap reached"
+
+
+def test_codex_research_uses_local_login_and_validates_json(monkeypatch):
+    from gai.desk import codex_model
+
+    monkeypatch.setenv("GAI_RESEARCH_PROVIDER", "codex")
+    monkeypatch.setenv("IFIND_REFRESH_TOKEN", "test-token")
+    monkeypatch.setattr(codex_model.shutil, "which", lambda _: "/bin/codex")
+
+    def respond(command, **kwargs):
+        assert "read-only" in command and "--ephemeral" in command
+        assert "shell_tool" in command and "--ignore-user-config" in command
+        assert "IFIND_REFRESH_TOKEN" not in kwargs["env"]
+        assert "public evidence" in kwargs["input"]
+        events = [
+            {"type": "item.completed", "item": {"type": "agent_message", "text": '{"ok":true}'}},
+            {"type": "turn.completed", "usage": {"input_tokens": 10, "output_tokens": 3}},
+        ]
+        return model.subprocess.CompletedProcess(command, 0, "\n".join(map(json.dumps, events)), "")
+
+    monkeypatch.setattr(model.subprocess, "run", respond)
+    result, receipt = codex_model.configured_model().ask("Check evidence", {"context": "public evidence"}, 64)
+    assert result == {"ok": True}
+    assert receipt["provider"] == "OpenAI Codex"
+    assert receipt["tokens"] == 13 and receipt["attemptsUsed"] == 1

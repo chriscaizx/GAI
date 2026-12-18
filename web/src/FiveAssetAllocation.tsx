@@ -3,7 +3,7 @@ import {fiveAssetTotals} from './fiveAssetTotals';
 const colors = ['#147d76','#3e75a0','#a46e28','#6b65a1','#657484'];
 const pct = (weight: number) => `${(weight*100).toFixed(1)}%`;
 
-export function FiveAssetAllocation({portfolio}: {portfolio:any}) {
+export function FiveAssetAllocation({portfolio,embedded=false}: {portfolio:any;embedded?:boolean}) {
   const classes=fiveAssetTotals(portfolio.rows);
   const money = new Intl.NumberFormat('en-US',{style:'currency',currency:portfolio.currency});
   let end=0;
@@ -12,8 +12,8 @@ export function FiveAssetAllocation({portfolio}: {portfolio:any}) {
     end+=Math.max(0,entry.weight)*100;
     return `${colors[index]} ${start}% ${end}%`;
   });
-  return <section className="panel">
-    <h2>Five-asset allocation</h2>
+  return <section className={embedded?undefined:"panel"}>
+    {!embedded&&<h2>Recommended Portfolio</h2>}
     <p>Implemented portfolio by asset class and strategic reference.</p>
     <div style={{display:'flex',alignItems:'center',gap:'1rem',flexWrap:'wrap'}}>
       <div aria-hidden="true" style={{

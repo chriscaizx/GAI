@@ -5,7 +5,9 @@ from .research import Session,digest,now,coverage,research_coverage
 from .contracts import REVIEWED
 from .coverage_policy import split_coverage
 from .graph import graph,STAGES
-from .model import Ark, endpoint
+from .model import Ark
+from .codex_model import CodexRuntime, configured_model
+from .byok import BYOK, DisabledModel
 from .market_trend import market_trends
 from .evidence_registry import v1_asset_status
 from gai.daily import daily
@@ -71,31 +73,56 @@ def deliver(r):
         result['ratings']=[v for v in result['ratings'] if v['asset'] in ACTIVE_CLASSES]
     return result
 
+def blocked_by_legacy_risk(r):
+    return (r.get("methodology") == "3.0-autonomous" and r.get("status") == "BLOCKED"
+            and r.get("stage") == "risk"
+            and r["artifacts"].get("risk", {}).get("status") in ("REVISE", "BLOCKED")
+            and r.get("error") == "Independent risk review did not approve this allocation.")
+
+
 class Service:
     def __init__(self,store=None,model=None):
         self.db=store or Store('runtime/desk-market' if daily.token else 'runtime/desk')
-        self.model=model or Ark()
+        self.model=model or configured_model()
         self.lock=threading.RLock()
         self.active={}
         for r in self.db.all():
             if r['status']=='RUNNING':
                 r.update(status='PAUSED',error='Process restarted. Resume from checkpoint.')
                 self.db.save(r)
+    def apply_model(self, model):
+        with self.lock:
+            if self.active:
+                raise ValueError("Finish or cancel the active study before changing settings.")
+            self.model = model
+
+    def model_settings(self):
+        with self.lock:
+            chosen = self.model
+            configured = isinstance(chosen, BYOK)
+            return {"configured": configured, "provider": chosen.provider,
+                    "research": bool(chosen.routes()) if isinstance(chosen, Ark) else True,
+                    "defaultModel": chosen.default.config.model if configured else None,
+                    "assignments": {role: adapter.config.model for role,adapter in chosen.assignments.items()} if configured else {}}
+
     def get(self,id):
         r=self.db.get(id)
-        public = {k:v for k,v in r.items() if k not in ('artifacts','digest')}
+        public = {k:v for k,v in r.items() if k not in ('artifacts','digest','legacyRiskReview')}
         if r.get("methodology") == "3.0-autonomous":
             artifacts = r.get("artifacts", {})
+            public["canResumeRisk"] = blocked_by_legacy_risk(r)
             public["researchProgress"] = {k:artifacts[k] for k in ("macro", "assets") if k in artifacts}
         return public
     def list(self):
         return sorted([{k:r[k] for k in ('id','status','created')} for r in self.db.all()],key=lambda x:x['created'],reverse=True)
     def start(self,p):
         validate_active(p['country'],p['classes'])
-        if not endpoint() and isinstance(self.model,Ark):raise ValueError('Configure local model endpoint')
+        if isinstance(self.model,Ark) and not self.model.routes():raise ValueError('Configure a local research model')
         if 'Cash' not in p['classes'] and max(p['liquidity'],p['reserve']):raise ValueError('Cash required')
         from .autonomous30 import VERSION
         version = os.getenv("GAI_RESEARCH_VERSION", VERSION)
+        if isinstance(self.model,(CodexRuntime,BYOK)) and version != VERSION:
+            raise ValueError("This model provider uses the 3.0 workflow.")
         if version not in (VERSION, METHODOLOGY):
             raise ValueError("Unknown research version")
         try:
@@ -112,6 +139,14 @@ class Service:
     def launch(self,r):
         with self.lock:
             if self.active:raise ValueError('Another study is running')
+            if isinstance(self.model, Ark) and not self.model.routes():
+                raise ValueError("Configure a local research model.")
+            if r.get("customAPI") and not isinstance(self.model, BYOK):
+                raise ValueError("Configure your custom API again before resuming.")
+            if isinstance(self.model, BYOK):
+                if r.get("methodology") != "3.0-autonomous":
+                    raise ValueError("Custom API research uses the 3.0 workflow.")
+                r["customAPI"] = True
             rid=r['id']
             token=threading.Event()
             r.update(status='RUNNING',error=None)
@@ -152,7 +187,8 @@ class Service:
     def resume(self,id):
         with self.lock:
             r=self.db.get(id)
-            if r['status']!='PAUSED':raise ValueError('Only paused runs can resume')
+            legacy_risk = blocked_by_legacy_risk(r)
+            if r['status']!='PAUSED' and not legacy_risk:raise ValueError('This run cannot resume')
             from .autonomous30 import VERSION
             if r.get('methodology') not in (METHODOLOGY, VERSION):raise ValueError('Older methodology. Start a new study.')
             if 'lookup' in r['artifacts']:
@@ -177,7 +213,14 @@ class Service:
                     if reference and reference != current:
                         raise ValueError('Saved portfolio changed.')
                     r['portfolioHash']=current
-                if r['deadline']<=time.time():
+                if legacy_risk:
+                    r['legacyRiskReview'] = artifacts['risk']
+                    artifacts.pop('risk')
+                    artifacts.pop('report', None)
+                    r['completed'] = [stage for stage in r['completed'] if stage not in ('risk', 'report')]
+                if legacy_risk or r['deadline']<=time.time():
                     r['deadline']=time.time()+min(600,max(60,int(os.getenv('GAI_RESUME_SECONDS','420'))))
+            if isinstance(self.model, Ark):
+                self.model.reset_exhausted_routes()
             return self.launch(r)
 service=Service()

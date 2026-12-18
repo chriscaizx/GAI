@@ -8,10 +8,13 @@ import { Strip } from './Strip';
 import { useJourney } from './useJourney';
 import { shared as publicMode } from './publicMode';
 import replay from '../../docs/evidence/gai20_runtime/replay.json';
+import chinaDemo from './demo/cn.json';
+import usDemo from './demo/us.json';
+import {ModelSettings} from './ModelSettings';
 import './journey.css';
 import './desk.css';
 
-type Cfg = { mode: 'demo' | 'market'; feed: 'public' | 'demo' | 'market'; versions: any; registry: any; research: boolean };
+type Cfg = { mode: 'demo' | 'market'; feed: 'public' | 'demo' | 'market'; versions: any; registry: any; research: boolean; researchProvider?: string; homeMarket?: boolean };
 const API = '/api';
 
 async function jget<T>(url: string): Promise<T> {
@@ -48,7 +51,7 @@ function App() {
 
   async function fetchMarket(mode: Cfg['mode'] | string = config?.feed || 'demo') {
     setBusy(true); setErr(null);
-    try { setMarket(await jget(`${API}/market?country=US&mode=${encodeURIComponent(mode as string)}`)); }
+    try { setMarket(await jget(config?.homeMarket ? `${API}/home-market` : `${API}/market?country=US&mode=${encodeURIComponent(mode as string)}`)); }
     catch (e: any) { setErr(String(e.message || e)); }
     finally { setBusy(false); }
   }
@@ -56,7 +59,7 @@ function App() {
   async function refresh() {
     setBusy(true); setErr(null);
     try {
-      const r = await fetch(`${API}/refresh`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      const r = await fetch(config?.homeMarket ? `${API}/home-market/refresh` : `${API}/refresh`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
       if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
       await fetchMarket();
     } catch (e: any) { setErr(String(e.message || e)); setBusy(false); }
@@ -71,11 +74,15 @@ function App() {
 
   useEffect(() => {
     const raw = sessionStorage.getItem('journey.frozen');
-    if (raw) { try { setFrozen(replay); } catch {} }
+    if (raw) { try { setFrozen(raw==='US'?usDemo:raw==='CN'?chinaDemo:replay); } catch {} }
   }, []);
 
-  function loadArchived() {
-    setFrozen(replay); sessionStorage.setItem('journey.frozen', 'archived');
+  function loadArchived(country:'CN'|'US'='CN') {
+    setFrozen(country==='US'?usDemo:chinaDemo); sessionStorage.setItem('journey.frozen', country);
+  }
+  async function reloadConfig(){
+    const c=await jget<Cfg>(`${API}/config`);
+    setConfig(c);
   }
   function clearArchived() { setFrozen(null); sessionStorage.removeItem('journey.frozen'); }
 
@@ -124,10 +131,11 @@ function App() {
       )}
 
       {j.stage === 'LANDING' && !frozen && (
-        <Home market={market} start={j.begin} refresh={refresh} busy={busy || j.busy} error={err || j.error} />
+        <>{!publicMode&&<ModelSettings provider={config?.researchProvider} onChange={reloadConfig} openDemo={loadArchived}/>}
+        <Home market={market} start={j.begin} refresh={refresh} busy={busy || j.busy} error={err || j.error} /></>
       )}
 
-      {frozen && <div className="notice">Archived 2.0 study · fixed synthetic example, independent of your inputs. No new research.</div>}
+      {frozen && <div className="notice">Archived demonstration · research date {frozen.created?.slice(0,10)} · public evidence and synthetic portfolio history · independent of current inputs. No new research.</div>}
       {secondary && (err||j.error) && <div role="alert" className="notice">{err||j.error}</div>}
       {!frozen && (j.stage === 'MANDATE') && (
         <Profile
@@ -141,13 +149,15 @@ function App() {
         <div className="offlinePanel">
           {config!.mode === 'demo' && <div className="notice synthetic">Synthetic demo data — results are hypothetical.</div>}
           {publicMode && <div className="notice">Enter hypothetical amounts only.</div>}
+          {researchOn && config?.researchProvider && <p>Research provider · {config.researchProvider}</p>}
           {!researchOn && (
             <div className="notice offline">
               AI research is offline. You may load a frozen archived replay instead.
-              <button onClick={loadArchived}>Load archived replay</button>
+              <button onClick={()=>loadArchived()}>Load China demo</button>
             </div>
           )}
-          <button onClick={loadArchived}>Open archived replay (frozen)</button>
+          <button onClick={()=>loadArchived()}>Open China demo (archived)</button>
+          <button onClick={()=>loadArchived('US')}>Open US demo (archived)</button>
         </div>
       )}
 

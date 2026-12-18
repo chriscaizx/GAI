@@ -109,16 +109,21 @@ class Session:
             self.check()
             r=self.r
             remaining = r['budget'] - self.calls_used()
+            deadline = r['deadline']
+            if stage == "risk" and r.get("methodology") == "3.0-autonomous":
+                remaining -= 1  # Reserve one call for synthesis if analysis falls back.
+                deadline -= 60  # Leave time for synthesis.
             if remaining<=0:raise ValueError('Call budget exhausted')
-            rec=dict(role=ROLES[stage],stage=stage,kind='function' if tool else 'research',
+            role = "Investment Risk Analyst" if stage == "risk" and r.get("methodology") == "3.0-autonomous" else ROLES[stage]
+            rec=dict(role=role,stage=stage,kind='function' if tool else 'research',
                      inputHash=digest(data),promptHash=digest(sys),time=now().isoformat(),status='submitted')
             r['calls'].append(rec)
-            self.event(ROLES[stage]+' · '+rec['kind']+' submitted')
+            self.event(role+' · '+rec['kind']+' submitted')
         started = time.monotonic()
-        limit = 384 if tool or phase == 'search' else 6500 if stage=='assets' else 3200 if stage=='macro' else 1800
+        limit = 384 if tool or phase == 'search' else (2400 if r.get('methodology') == '3.0-autonomous' else 6500) if stage=='assets' else 3200 if stage=='macro' else 1800
         try:
             if isinstance(self.model, Ark):
-                out,info=self.model.ask(sys,data,limit,tool,stage=phase or stage,deadline=r['deadline'],
+                out,info=self.model.for_stage(stage).ask(sys,data,limit,tool,stage=phase or stage,deadline=deadline,
                                         max_attempts=remaining,schema=schema,validator=validator)
             else:
                 out,info=self.model.ask(sys,data,limit,tool)
@@ -132,7 +137,7 @@ class Session:
                 if exc.attempts:
                     rec['model']=exc.attempts[-1]['model']
                 self.event(f'{exc.code} · {exc}')
-            label = "Risk reviewer" if stage == "risk" else ROLES[stage]
+            label = role
             reason = "timed out" if exc.code == "TIMEOUT" else str(exc)
             raise RuntimeError(f'{label}: {reason}. Resume from {stage}. [{exc.code}]') from None
         except ValueError:

@@ -45,3 +45,6 @@ Kimi 3.1 Pro on Ark is the engineering and runtime target. The local adapter req
 ## GAI 2.2 · scoped research checkpoint
 
 See [implementation and acceptance](docs/GAI_22_DELIVERY.md) and [sanitized receipts](docs/evidence/gai22/). CN and US completed private, live Kimi research. The US case produced a funded tactical adjustment. Approval remains scoped to the IEF sleeve and USD cash opportunity cost. Remaining fundamental inputs and their permission dependencies are listed by asset.
+
+## Final course delivery — 27EMF001
+Freeze autonomous 3.0 research and portfolio calculations. The 3.0.2 stability patch preserves checkpoints and bounded retry; 3.0.3 replaces subjective approval with risk analysis and local hard gates. The homepage refreshes separately from study data. Delivery adds in-memory teacher API configuration, role assignment, two real archived demo records with synthetic numerical inputs, current course documentation, and a standalone Git archive check. See docs/FINAL_VERIFICATION.md.

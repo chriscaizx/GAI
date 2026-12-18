@@ -81,7 +81,7 @@ export function Home({ market, start, refresh, busy, error }: any) {
         <div key={a.id ?? `${a.name}-${i}`} style={{ padding: "8px 10px", background: "#fff", border: "1px solid #e1ebf1", borderRadius: 8, minWidth: 0 }}>
           <div style={{ color: "#087f8c", fontWeight: 650, fontSize: 13, overflowWrap: "anywhere" }}>{a.name}</div>
           <div style={{ fontSize: 12, lineHeight: 1.35 }}>
-            {a.assetClass ? `${a.assetClass}: ` : ""}No licensed public series connected
+            {a.assetClass ? `${a.assetClass}: ` : ""}No verified current observation available
           </div>
         </div>
       ))}
@@ -93,7 +93,7 @@ export function Home({ market, start, refresh, busy, error }: any) {
 )}
         {market?.warning && <div className="warning">{market.warning}</div>}{error && <div className="error">{String(error)}</div>}
         <div className="provenance"><span><b>Observation dates:</b> {dates("observation")}</span><span><b>Retrieval dates:</b> {dates("retrieved")}</span><span><b>FX convention:</b> units per EUR; returns shown in the instrument’s stated basis.</span><span><b>Yield changes:</b> basis points; other changes: decimals formatted as percentages.</span></div>
-        <div className="disclaimer">Unavailable means no value was supplied. {market?.instruments?.some((x:any)=>x.assetClass==='FX')?'Source: ECB statistics and U.S. Treasury. FX changes use units per euro. Treasury changes are basis points, not bond returns.':'Monthly estimates and historical fixtures are for education only.'}</div>
+        <div className="disclaimer">Unavailable means no value was supplied. {market?.instruments?.some((x:any)=>x.assetClass==='FX')?'Rate and FX references: ECB statistics and U.S. Treasury. FX changes use units per euro. Treasury changes are basis points, not bond returns. ETF changes use their stated adjusted-close basis.':'Monthly estimates and historical fixtures are for education only.'}</div>
       </section>
       <section className="macro" aria-label="Macro indicators">
         <div className="macro-title"><span>Context / macro lens</span><strong>Signals behind allocation</strong></div>

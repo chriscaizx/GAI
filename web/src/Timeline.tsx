@@ -7,7 +7,7 @@ export function Timeline({ run }: { run: any }) {
     ["committee", "Research review & committee"],
     ["strategist", "Portfolio strategy"],
     ["portfolio", "Portfolio construction"],
-    ["risk", "Independent risk review"],
+    ["risk", run.methodology === "3.0-autonomous" ? "Investment Risk Analysis" : "Independent risk review"],
     ["report", "Final CIO synthesis"],
   ] as const;
   const flow = run.methodology === "3.0-autonomous" ? stages.filter(([id]) => id !== "lookup" && id !== "committee") : stages;

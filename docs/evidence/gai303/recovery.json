@@ -1,0 +1,55 @@
+{
+  "run": "21874b14cd3c44d884b80316120c8c80",
+  "status": "VERIFIED",
+  "reused": [
+    "plan",
+    "macro",
+    "assets",
+    "strategist",
+    "portfolio"
+  ],
+  "calls": [
+    {
+      "stage": "risk",
+      "model": "OpenAI Codex (CLI default)",
+      "provider": "OpenAI Codex",
+      "status": "received",
+      "durationSeconds": 32.972,
+      "errorCode": null
+    },
+    {
+      "stage": "report",
+      "model": "OpenAI Codex (CLI default)",
+      "provider": null,
+      "status": "failed",
+      "durationSeconds": 39.161,
+      "errorCode": "SCHEMA_ERROR"
+    },
+    {
+      "stage": "report",
+      "model": "OpenAI Codex (CLI default)",
+      "provider": "OpenAI Codex",
+      "status": "received",
+      "durationSeconds": 13.889,
+      "errorCode": null
+    }
+  ],
+  "risk_mode": "ai",
+  "risk_factors": 6,
+  "checks": {
+    "budget": true,
+    "volatility": true,
+    "weights": true,
+    "active": true,
+    "stress": true
+  },
+  "holdings_weight_sum": 1.0,
+  "ratings": {
+    "Equity": 0,
+    "Government": 1,
+    "Gold": 0,
+    "Commodities": -1,
+    "Cash": null
+  },
+  "final_report": true
+}

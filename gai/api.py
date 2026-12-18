@@ -170,6 +170,8 @@ async def _ke_handler(request: Request, exc: KeyError):
 @app.on_event("startup")
 def _startup_recover() -> None:
     wf.recover()
+    from gai.home_market import home_market
+    home_market.schedule()
     if feed()=='public':
         from gai.public_market import schedule
         schedule()
@@ -251,10 +253,22 @@ def feed():
 
 @app.get('/api/config')
 def config():
-    from gai.desk.model import endpoint
-    return dict(feed=feed(),research=bool(endpoint()),mode='market' if daily.token else 'demo',
+    from gai.desk.controller import service
+    return dict(feed=feed(),homeMarket=True,research=bool(service.model.routes()),researchProvider=service.model.provider,mode='market' if daily.token else 'demo',
                 registry=[dict(row, active=row['assetClass'] in ACTIVE_CLASSES) for row in registry('US','demo')],activeCountries=ACTIVE_BASES,activeAssetClasses=ACTIVE_CLASSES,savePrivate=os.getenv('GAI_SAVE_DERIVED')=='1',
                 versions={k:v[0]['hash'] for k,v in daily.cases.items()})
+
+@app.get('/api/home-market')
+def api_home_market():
+    from gai.home_market import home_market
+    return home_market.get()
+
+
+@app.post('/api/home-market/refresh')
+def refresh_home_market():
+    from gai.home_market import home_market
+    return home_market.get(force=True)
+
 
 @app.post('/api/refresh')
 def refresh():
@@ -266,6 +280,8 @@ def refresh():
 
 from gai.desk.routes import router as research_router
 app.include_router(research_router)
+from gai.desk.settings_routes import router as model_settings_router
+app.include_router(model_settings_router)
 
 # ---------- Static frontend (served AFTER routes) ----------
 

@@ -1,0 +1,1150 @@
+{
+  "id": "course-cn",
+  "archived": true,
+  "status": "VERIFIED",
+  "stage": "report",
+  "profile": {
+    "country": "CN",
+    "capital": 100000.0,
+    "target": 0.05,
+    "risk": "Moderate",
+    "horizon": 3,
+    "method": "strategic",
+    "estimator": "shrink",
+    "classes": [
+      "Equity",
+      "Government",
+      "Gold",
+      "Commodities",
+      "Cash"
+    ],
+    "exclude": [],
+    "mode": "demo",
+    "liquidity": 0.0,
+    "reserve": 0.0,
+    "loss": null,
+    "ai": false
+  },
+  "private": false,
+  "created": "2026-12-17T15:46:13.478300+00:00",
+  "asof": "2025-12-31",
+  "snapshot": "03cef343a1039b5a4a3b965f4bf2741c13875ed86ae8fbd1c5a74185125884da",
+  "methodology": "3.0-autonomous",
+  "source": "Archived public-evidence research · synthetic portfolio risk data",
+  "completed": [
+    "plan",
+    "macro",
+    "assets",
+    "strategist",
+    "portfolio",
+    "risk",
+    "report"
+  ],
+  "events": [],
+  "calls": [
+    {
+      "role": "cio",
+      "stage": "plan",
+      "model": "coze-2-2-turbo-261215",
+      "status": "received",
+      "tokens": 459,
+      "durationSeconds": 3.816
+    },
+    {
+      "role": "cio",
+      "stage": "plan",
+      "model": "coze-2-2-turbo-261215",
+      "status": "received",
+      "tokens": 528,
+      "durationSeconds": 4.345
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "model": "coze-2-2-turbo-261215",
+      "status": "received",
+      "tokens": 451,
+      "durationSeconds": 2.471
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "model": "coze-2-2-turbo-261215",
+      "status": "received",
+      "tokens": 3198,
+      "durationSeconds": 11.393
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "model": "coze-2-2-turbo-261215",
+      "status": "failed",
+      "durationSeconds": 2.095,
+      "errorCode": "TRANSPORT_ERROR"
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "model": "coze-2-2-turbo-261215",
+      "status": "failed",
+      "durationSeconds": 5.042,
+      "errorCode": "TRANSPORT_ERROR"
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "model": "coze-2-2-turbo-261215",
+      "status": "failed",
+      "durationSeconds": 5.338,
+      "errorCode": "TRANSPORT_ERROR"
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "model": "coze-2-2-turbo-261215",
+      "status": "failed",
+      "durationSeconds": 2.176,
+      "errorCode": "TRANSPORT_ERROR"
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "model": "OpenAI Codex (CLI default)",
+      "provider": "OpenAI Codex",
+      "status": "received",
+      "tokens": 12955,
+      "durationSeconds": 10.815
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "model": "OpenAI Codex (CLI default)",
+      "provider": "OpenAI Codex",
+      "status": "received",
+      "tokens": 14409,
+      "durationSeconds": 14.837
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "model": "OpenAI Codex (CLI default)",
+      "provider": "OpenAI Codex",
+      "status": "received",
+      "tokens": 14609,
+      "durationSeconds": 19.966
+    },
+    {
+      "role": "strategist",
+      "stage": "strategist",
+      "model": "OpenAI Codex (CLI default)",
+      "provider": "OpenAI Codex",
+      "status": "received",
+      "tokens": 13854,
+      "durationSeconds": 12.722
+    },
+    {
+      "role": "risk",
+      "stage": "risk",
+      "model": "OpenAI Codex (CLI default)",
+      "provider": "OpenAI Codex",
+      "status": "received",
+      "tokens": 14751,
+      "durationSeconds": 12.26
+    },
+    {
+      "role": "strategist",
+      "stage": "strategist",
+      "model": "OpenAI Codex (CLI default)",
+      "provider": "OpenAI Codex",
+      "status": "received",
+      "tokens": 13914,
+      "durationSeconds": 15.951
+    },
+    {
+      "role": "risk",
+      "stage": "risk",
+      "model": "OpenAI Codex (CLI default)",
+      "provider": "OpenAI Codex",
+      "status": "received",
+      "tokens": 14790,
+      "durationSeconds": 13.895
+    },
+    {
+      "role": "Investment Risk Analyst",
+      "stage": "risk",
+      "model": "OpenAI Codex (CLI default)",
+      "provider": "OpenAI Codex",
+      "status": "received",
+      "tokens": 15501,
+      "durationSeconds": 32.972
+    },
+    {
+      "role": "cio",
+      "stage": "report",
+      "model": "OpenAI Codex (CLI default)",
+      "status": "failed",
+      "durationSeconds": 39.161,
+      "errorCode": "SCHEMA_ERROR"
+    },
+    {
+      "role": "cio",
+      "stage": "report",
+      "model": "OpenAI Codex (CLI default)",
+      "provider": "OpenAI Codex",
+      "status": "received",
+      "tokens": 15476,
+      "durationSeconds": 13.889
+    }
+  ],
+  "tools": [
+    {
+      "tool": "web_search",
+      "query": "China GDP inflation policy",
+      "returned": [
+        "src-8f3b4694babe",
+        "src-58ab22795b0f",
+        "src-cab0d3c41e5c",
+        "src-87ca284c5917",
+        "src-849282b92690"
+      ]
+    },
+    {
+      "tool": "web_search",
+      "query": "US rates dollar Treasury",
+      "returned": [
+        "src-2bd524bbc6ac",
+        "src-86bc2bbc5b74",
+        "src-e3f7e1495d3c",
+        "src-05282348dff1",
+        "src-6eec970a03db"
+      ]
+    },
+    {
+      "tool": "web_search",
+      "query": "global macro outlook commodities",
+      "returned": [
+        "src-9a3c351fed01",
+        "src-87ca284c5917"
+      ]
+    },
+    {
+      "tool": "web_search",
+      "query": "gold spot oil external demand",
+      "returned": [
+        "src-ac5ced930a29",
+        "src-87ca284c5917"
+      ]
+    },
+    {
+      "tool": "web_search",
+      "query": "CSI 300 index valuation",
+      "returned": [
+        "src-74bac53fb71c",
+        "src-bac1a3163279",
+        "src-7f759ac78132",
+        "src-b9ff08cfa6d0",
+        "src-cb5281be6e12"
+      ]
+    },
+    {
+      "tool": "web_search",
+      "query": "China government bond yields",
+      "returned": [
+        "src-9a3c351fed01",
+        "src-87ca284c5917",
+        "src-8f3b4694babe"
+      ]
+    },
+    {
+      "tool": "web_search",
+      "query": "Shanghai gold spot price",
+      "returned": [
+        "src-ac5ced930a29",
+        "src-74bac53fb71c",
+        "src-bac1a3163279",
+        "src-7f759ac78132",
+        "src-b9ff08cfa6d0"
+      ]
+    },
+    {
+      "tool": "web_search",
+      "query": "Bloomberg Commodity Index",
+      "returned": [
+        "src-74bac53fb71c",
+        "src-bac1a3163279",
+        "src-7f759ac78132",
+        "src-b9ff08cfa6d0",
+        "src-cb5281be6e12"
+      ]
+    },
+    {
+      "tool": "web_search",
+      "query": "China money market rates",
+      "returned": [
+        "src-f166c80e8bc3",
+        "src-ba75f1c0a14f",
+        "src-2a0c2d127660",
+        "src-1f7eab039398",
+        "src-87ca284c5917"
+      ]
+    }
+  ],
+  "repairs": [],
+  "result": {
+    "plan": {
+      "focus": "Task assignment: assess China-relevant portfolio priorities over a 3-period horizon for a moderate-risk mandate, covering the permitted equity, government bond, gold, commodity and cash classes. Identify key uncertainties, diversification needs and evidence gaps without treating scenarios as observed facts.",
+      "macro": "Task assignment: evaluate the macro backdrop and plausible scenarios for China, including growth, inflation, policy support, rates, liquidity and external demand. Distinguish observations from assumptions, use only supplied source IDs for factual claims, and avoid inventing current data or dates.",
+      "assets": "Task assignment: review implications for Chinese and accessible equity exposure, government bonds, gold, broad commodities and cash within a moderate-risk, 3-period framework. Discuss risk drivers, correlations and implementation trade-offs; no return guarantees, unsourced forecasts or exclusions beyond the empty exclusion list."
+    },
+    "macro": {
+      "summary": "US growth was strong in Q3 2026 while China faces weak domestic demand and slower projected 2027 growth; global policy divergence and high sovereign yields keep the outlook uncertain. For a moderate-risk, three-year China mandate, this favors diversification and disciplined exposure rather than a single macro bet.",
+      "regime": "The supplied evidence is mixed: robust US GDP and corporate earnings coexist with soft Chinese demand, elevated US real yields and financial-stability risks. I characterize the global cycle as balanced, with China tilting toward slowdown and the US still showing growth resilience.",
+      "countries": "China: moderately accommodative monetary policy, but weak domestic demand and a World Bank projection of slower 2027 growth. US: Q3 real GDP grew at a 4.3% annualized rate after 2.2% in Q2, while Treasury yields declined from mid-November to mid-December but remained elevated.",
+      "drivers": "Key drivers are US investment and consumer spending, Chinese domestic demand, loan-pricing transmission and global term premia. Technology-sector concentration and sovereign yield shocks also affect equity risk, while the observed fall in gold's monthly average shows that hedges can themselves be volatile.",
+      "policy": "The PBOC report signals a moderately accommodative stance and attention to loan-pricing benchmarks; no further policy path is established by the supplied sources. US yield observations are market data, not Federal Reserve decisions, so the US policy rate and future easing or tightening cannot be inferred from them.",
+      "implications": "For equities, earnings support must be weighed against concentration and valuation pressure from high bond yields. Government bonds may offer income but remain exposed to yield shocks; gold and commodities can diversify, yet recent gold weakness argues against treating them as guaranteed downside protection.",
+      "base": "Base scenario: US growth moderates without a supplied-source recession signal, while Chinese activity remains subdued and policy stays supportive. Over three years, diversified equity and bond exposure with measured gold and commodity allocations is more defensible than relying on synchronized global expansion.",
+      "bull": "Bull scenario: stronger Chinese demand and effective policy transmission lift growth, while US earnings remain resilient and sovereign yields stabilize or fall. This would support equities and commodities, but the scenario is conditional and not a forecast or return guarantee.",
+      "bear": "Bear scenario: Chinese demand weakens further, a US sovereign-yield shock tightens financial conditions, and technology concentration amplifies equity losses. Gold and commodities could also decline, so diversification may not prevent portfolio drawdowns and liquidity needs should not be assumed away.",
+      "risks": "Main risks are slower Chinese growth, policy-transmission disappointment, US yield and real-rate volatility, concentrated technology equity exposure and commodity-price swings. Evidence is incomplete on fiscal policy, trade restrictions, inflation and the exact global stance, so these are uncertainties rather than measured conclusions.",
+      "limits": "The analysis uses only the supplied sources and does not establish current conditions beyond their dates. Scenarios are analytical possibilities, not predictions; no portfolio return, capital protection or precise allocation is promised, and no excluded assets are introduced.",
+      "evidence": [
+        "src-8f3b4694babe",
+        "src-cab0d3c41e5c",
+        "src-87ca284c5917",
+        "src-05282348dff1",
+        "src-6eec970a03db",
+        "src-9a3c351fed01",
+        "src-ac5ced930a29"
+      ],
+      "cycle": "balanced"
+    },
+    "assets": {
+      "views": [
+        {
+          "thesis": "A neutral stance balances potential support from accommodative monetary policy against weak Chinese domestic demand and projected slower growth in 2027.",
+          "risk": "Persistent demand weakness could depress corporate earnings if monetary support fails to stimulate spending.",
+          "scope": "The view covers diversified Chinese equities over a three-year horizon for a moderate-risk investor.",
+          "limits": "The supplied evidence lacks Chinese equity valuations, domestic earnings forecasts and market performance data.",
+          "asset": "Equity",
+          "score": 0,
+          "evidence": [
+            "src-8f3b4694babe",
+            "src-87ca284c5917"
+          ],
+          "confidence": "Low",
+          "ratingBasis": "TACTICAL"
+        },
+        {
+          "thesis": "Weak domestic demand and a moderately accommodative PBOC stance could support Chinese government bond prices if domestic yields decline.",
+          "risk": "A stronger economic recovery or rising inflation could push yields higher and reduce bond prices.",
+          "scope": "The conditional positive view covers renminbi-denominated Chinese government bonds with moderate duration over a three-year horizon.",
+          "limits": "The supplied evidence lacks Chinese sovereign yields, domestic inflation readings and a confirmed future monetary policy path.",
+          "asset": "Government",
+          "score": 1,
+          "evidence": [
+            "src-8f3b4694babe",
+            "src-87ca284c5917"
+          ],
+          "confidence": "Low",
+          "ratingBasis": "TACTICAL"
+        },
+        {
+          "thesis": "Gold's diversification potential is balanced by a US ten-year real yield of 2.81% and a decline in November's average gold price.",
+          "risk": "Rising real yields could pressure gold, while financial market stress could strengthen demand.",
+          "scope": "Neutral strategic exposure as a potential diversifier for a moderate-risk, three-year China portfolio.",
+          "limits": "The supplied evidence lacks RMB gold prices, exchange rates, positioning and central bank purchase data.",
+          "asset": "Gold",
+          "score": 0,
+          "evidence": [
+            "src-ac5ced930a29",
+            "src-6eec970a03db",
+            "src-9a3c351fed01"
+          ],
+          "confidence": "Low",
+          "ratingBasis": "TACTICAL"
+        },
+        {
+          "thesis": "November declines across energy, metals and agriculture support a cautious view alongside weak Chinese domestic demand and projected slower growth.",
+          "risk": "Supply disruptions, stronger global demand or effective Chinese stimulus could reverse recent commodity price declines.",
+          "scope": "A conditional underweight in broad commodities while Chinese demand remains weak within the three-year mandate.",
+          "limits": "Monthly USD price indices provide limited evidence of sustained trends, and supply balances, futures curves and RMB returns are unavailable.",
+          "asset": "Commodities",
+          "score": -1,
+          "evidence": [
+            "src-74bac53fb71c",
+            "src-bac1a3163279",
+            "src-7f759ac78132",
+            "src-b9ff08cfa6d0",
+            "src-87ca284c5917"
+          ],
+          "confidence": "Low",
+          "ratingBasis": "TACTICAL"
+        },
+        {
+          "thesis": "The PBOC's moderately accommodative stance provides insufficient evidence to assess the relative attractiveness of RMB cash.",
+          "risk": "Further easing could reduce reinvestment income, while higher inflation could erode purchasing power.",
+          "scope": "RMB cash and short-term liquidity holdings for a moderate-risk, three-year mandate without a specified liquidity requirement.",
+          "limits": "The supplied sources lack Chinese deposit rates, money market yields and domestic inflation observations needed for a directional assessment.",
+          "asset": "Cash",
+          "score": null,
+          "evidence": [
+            "src-8f3b4694babe"
+          ],
+          "confidence": "Low",
+          "ratingBasis": "NOT_RATED"
+        }
+      ]
+    },
+    "strategist": {
+      "weights": {
+        "Equity": 0.3,
+        "Government": 0.45,
+        "Gold": 0.1,
+        "Commodities": 0.05,
+        "Cash": 0.1
+      },
+      "rationale": "Weak Chinese demand and accommodative monetary policy favor a defensive allocation with diversified Chinese equities, RMB cash and exclusively RMB-denominated Chinese central government bonds targeting 3–5 years of modified duration. Gold provides potential diversification, while modest broad commodity exposure limits cyclical risk; RMB appreciation could reduce returns on unhedged USD-linked holdings.",
+      "scenarioAssumptions": "The base case assumes subdued Chinese demand and supportive policy, while stronger demand could benefit equities and commodities but raise bond yields. Further weakness or a yield shock could cause simultaneous losses across assets; missing domestic yields, currency data and instrument details limit assessment, so the calculator must rerun risk checks before implementation."
+    },
+    "portfolio": {
+      "currency": "CNY",
+      "rows": [
+        {
+          "id": "US",
+          "name": "US equity",
+          "strategic": 0.20618983957219247,
+          "proposed": -0.057591708731071,
+          "active": -0.057591708731070945,
+          "weight": 0.14859813084112153,
+          "amount": 14859.81,
+          "implemented": 0.14859809999999998,
+          "implementationAmount": 14859.81,
+          "impact": "Within budget"
+        },
+        {
+          "id": "CN",
+          "name": "China broad (MCHI)",
+          "strategic": 0.041860427807486625,
+          "proposed": -0.01169220350842121,
+          "active": -0.011692203508421237,
+          "weight": 0.030168224299065387,
+          "amount": 3016.82,
+          "implemented": 0.030168200000000003,
+          "implementationAmount": 3016.82,
+          "impact": "Within budget"
+        },
+        {
+          "id": "GB",
+          "name": "UK equity",
+          "strategic": 0.021319251336898402,
+          "proposed": -0.005954765355589985,
+          "active": -0.005954765355589987,
+          "weight": 0.015364485981308415,
+          "amount": 1536.45,
+          "implemented": 0.0153645,
+          "implementationAmount": 1536.45,
+          "impact": "Within budget"
+        },
+        {
+          "id": "EU",
+          "name": "Euro area",
+          "strategic": 0.062401604278074875,
+          "proposed": -0.017429641661252437,
+          "active": -0.01742964166125241,
+          "weight": 0.044971962616822465,
+          "amount": 4497.2,
+          "implemented": 0.044972,
+          "implementationAmount": 4497.2,
+          "impact": "Within budget"
+        },
+        {
+          "id": "JP",
+          "name": "Japan equity",
+          "strategic": 0.03364395721925133,
+          "proposed": -0.009397228247288718,
+          "active": -0.009397228247288704,
+          "weight": 0.024246728971962624,
+          "amount": 2424.67,
+          "implemented": 0.0242467,
+          "implementationAmount": 2424.67,
+          "impact": "Within budget"
+        },
+        {
+          "id": "DM",
+          "name": "Canada",
+          "strategic": 0.0213192513368984,
+          "proposed": -0.005954765355589985,
+          "active": -0.0059547653555899836,
+          "weight": 0.015364485981308415,
+          "amount": 1536.45,
+          "implemented": 0.0153645,
+          "implementationAmount": 1536.45,
+          "impact": "Within budget"
+        },
+        {
+          "id": "EM",
+          "name": "EM ex China",
+          "strategic": 0.0295357219251337,
+          "proposed": -0.00824974061672248,
+          "active": -0.00824974061672248,
+          "weight": 0.02128598130841122,
+          "amount": 2128.6,
+          "implemented": 0.021286,
+          "implementationAmount": 2128.6,
+          "impact": "Within budget"
+        },
+        {
+          "id": "UST",
+          "name": "US Treasury 7–10y",
+          "strategic": 0.14342513368983953,
+          "proposed": 0.08157486631016048,
+          "active": 0.08157486631016042,
+          "weight": 0.22499999999999995,
+          "amount": 22500.0,
+          "implemented": 0.225,
+          "implementationAmount": 22500.0,
+          "impact": "Within budget"
+        },
+        {
+          "id": "GOV",
+          "name": "Ex-US sovereign",
+          "strategic": 0.14342513368983953,
+          "proposed": 0.08157486631016048,
+          "active": 0.0815748663101605,
+          "weight": 0.22500000000000003,
+          "amount": 22500.0,
+          "implemented": 0.225,
+          "implementationAmount": 22500.0,
+          "impact": "Within budget"
+        },
+        {
+          "id": "IG",
+          "name": "USD IG credit",
+          "strategic": 0.0,
+          "proposed": 0.0,
+          "active": 0.0,
+          "weight": 0.0,
+          "amount": 0.0,
+          "implemented": 0.0,
+          "implementationAmount": 0.0,
+          "impact": "Excluded by mandate"
+        },
+        {
+          "id": "GOLD",
+          "name": "Gold",
+          "strategic": 0.10348395721925135,
+          "proposed": -0.003483957219251349,
+          "active": -0.003483957219251335,
+          "weight": 0.10000000000000002,
+          "amount": 10000.0,
+          "implemented": 0.1,
+          "implementationAmount": 10000.0,
+          "impact": "Within budget"
+        },
+        {
+          "id": "CMD",
+          "name": "Broad commodities",
+          "strategic": 0.0485,
+          "proposed": 0.0015000000000000013,
+          "active": 0.0015000000000000083,
+          "weight": 0.05000000000000001,
+          "amount": 5000.0,
+          "implemented": 0.05,
+          "implementationAmount": 5000.0,
+          "impact": "Within budget"
+        },
+        {
+          "id": "REIT",
+          "name": "Global REITs",
+          "strategic": 0.0,
+          "proposed": 0.0,
+          "active": 0.0,
+          "weight": 0.0,
+          "amount": 0.0,
+          "implemented": 0.0,
+          "implementationAmount": 0.0,
+          "impact": "Excluded by mandate"
+        },
+        {
+          "id": "CASH",
+          "name": "Local cash",
+          "strategic": 0.14489572192513372,
+          "proposed": -0.04489572192513372,
+          "active": -0.04489572192513369,
+          "weight": 0.10000000000000003,
+          "amount": 10000.0,
+          "implemented": 0.1,
+          "implementationAmount": 10000.0,
+          "impact": "Within budget"
+        }
+      ],
+      "scenarios": [
+        {
+          "name": "Base",
+          "assumptions": "12m · FX flat · Inflation stable, policy neutral, demand stable, supply stable, yield +0.00%, spread +0.00%",
+          "shocks": [
+            0.07,
+            0.07,
+            0.07,
+            0.07,
+            0.07,
+            0.07,
+            0.07,
+            0.03,
+            0.03,
+            0.04,
+            0.02,
+            0.03,
+            0.05,
+            0.0
+          ],
+          "returnRate": 0.038000000000000006,
+          "value": 103800.0,
+          "loss": 0.0,
+          "drivers": {
+            "Equity": 2100.0,
+            "Government": 1350.0,
+            "Credit": 0.0,
+            "Gold": 200.0,
+            "Commodities": 150.0,
+            "REITs": 0.0,
+            "Cash": 0.0
+          }
+        },
+        {
+          "name": "Bull",
+          "assumptions": "12m · FX flat · Inflation rising mildly, policy accommodative, demand strong, supply tight, yield -1.00%, spread -1.00%, shock risk-on",
+          "shocks": [
+            0.18,
+            0.18,
+            0.18,
+            0.18,
+            0.18,
+            0.18,
+            0.18,
+            0.09,
+            0.09,
+            0.14,
+            0.03,
+            0.1,
+            0.15000000000000002,
+            0.0
+          ],
+          "returnRate": 0.10250000000000001,
+          "value": 110250.0,
+          "loss": 0.0,
+          "drivers": {
+            "Equity": 5399.999999999999,
+            "Government": 4050.0,
+            "Credit": 0.0,
+            "Gold": 300.0,
+            "Commodities": 500.0000000000001,
+            "REITs": 0.0,
+            "Cash": 0.0
+          }
+        },
+        {
+          "name": "Bear",
+          "assumptions": "12m · FX flat · Inflation elevated, policy tightening, demand weak, supply loose, yield +2.00%, spread +3.00%, shock risk-off",
+          "shocks": [
+            -0.15,
+            -0.15,
+            -0.15,
+            -0.15,
+            -0.15,
+            -0.15,
+            -0.15,
+            -0.09,
+            -0.09,
+            -0.21,
+            0.08,
+            -0.12,
+            -0.09999999999999999,
+            0.0
+          ],
+          "returnRate": -0.08349999999999999,
+          "value": 91650.0,
+          "loss": 8350.0,
+          "drivers": {
+            "Equity": -4500.0,
+            "Government": -4050.0,
+            "Credit": 0.0,
+            "Gold": 800.0,
+            "Commodities": -600.0,
+            "REITs": 0.0,
+            "Cash": 0.0
+          }
+        },
+        {
+          "name": "Stress",
+          "assumptions": "12m · FX flat · Inflation high, policy emergency, demand collapse, supply disrupted, yield +3.50%, spread +5.00%, shock liquidity-crisis",
+          "shocks": [
+            -0.35,
+            -0.35,
+            -0.35,
+            -0.35,
+            -0.35,
+            -0.35,
+            -0.35,
+            -0.18000000000000002,
+            -0.18000000000000002,
+            -0.38500000000000006,
+            0.15,
+            -0.25,
+            -0.28,
+            0.0
+          ],
+          "returnRate": -0.18349999999999997,
+          "value": 81650.0,
+          "loss": 18350.0,
+          "drivers": {
+            "Equity": -10499.999999999998,
+            "Government": -8100.000000000002,
+            "Credit": 0.0,
+            "Gold": 1500.0,
+            "Commodities": -1250.0,
+            "REITs": 0.0,
+            "Cash": 0.0
+          }
+        }
+      ],
+      "audit": {
+        "weights": {
+          "US": 0.148598,
+          "CN": 0.030168,
+          "GB": 0.015364,
+          "EU": 0.044972,
+          "JP": 0.024247,
+          "DM": 0.015364,
+          "EM": 0.021286,
+          "UST": 0.225,
+          "GOV": 0.225,
+          "IG": 0.0,
+          "GOLD": 0.1,
+          "CMD": 0.05,
+          "REIT": 0.0,
+          "CASH": 0.1
+        },
+        "cap": 0.11900000000000001,
+        "vol": 0.08144253715289004,
+        "hhi": 0.15027712837624002,
+        "goalFeasible": true,
+        "stresses": {
+          "Base": 0.038000000000000006,
+          "Bull": 0.10250000000000001,
+          "Bear": -0.08349999999999999,
+          "Stress": -0.18349999999999997
+        }
+      },
+      "checks": {
+        "budget": true,
+        "volatility": true,
+        "weights": true,
+        "active": true,
+        "stress": true
+      },
+      "expected": 0.04203208027381787,
+      "gap": -0.007967919726182132,
+      "maximum": 0.062332433507178014,
+      "ticket": 350,
+      "residual": 0.0,
+      "worstScenarioLoss": 18350.0,
+      "riskShares": [
+        0.30560999032530517,
+        0.06665397057975823,
+        0.027767854350873405,
+        0.08534295256198932,
+        0.044858391533062494,
+        0.02934970964585436,
+        0.045960937476310575,
+        0.15241360110225308,
+        0.1589288175740909,
+        0.0,
+        0.06055905004133298,
+        0.019187169422415003,
+        0.0,
+        0.0033675553867543364
+      ],
+      "activeBudget": 1.0,
+      "tacticalFunding": {
+        "sources": [
+          "US",
+          "CN",
+          "GB",
+          "EU",
+          "JP",
+          "DM",
+          "EM",
+          "GOLD",
+          "CASH"
+        ],
+        "destinations": [
+          "UST",
+          "GOV",
+          "CMD"
+        ]
+      },
+      "riskDataMode": "demo"
+    },
+    "risk": {
+      "factors": [
+        {
+          "title": "Investment views and implementation mismatch",
+          "description": "The equity allocation is 30%, including 14.86% in the US equity proxy and 3.02% in the China broad proxy. The equity thesis covers Chinese equities. International diversification could reduce reliance on Chinese demand, but its effectiveness is unverified.",
+          "impact": "Implemented returns could diverge materially from the China-focused thesis. Global earnings weakness or equity concentration shocks could undermine diversification (src-9a3c351fed01).",
+          "monitor": "Verify underlying holdings, geographic and sector composition, correlations and the rationale for international diversification. Reconcile implemented exposures with the investment views."
+        },
+        {
+          "title": "Government bond composition and duration uncertainty",
+          "description": "Government bonds represent 45%, split equally between the US Treasury 7–10y and ex-US sovereign proxies. Neither label establishes alignment with the stated moderate-duration RMB Chinese government bond thesis. Effective duration remains unknown.",
+          "impact": "Rising sovereign yields could cause substantial losses in the largest asset class. Divergent monetary policies could weaken the expected benefit of Chinese monetary accommodation (src-8f3b4694babe, src-9a3c351fed01).",
+          "monitor": "Obtain sovereign constituents, currency denominations, effective duration, maturity distributions and hedging details. Rerun yield-curve and sovereign spread stresses using verified holdings."
+        },
+        {
+          "title": "Unverified RMB currency risk",
+          "description": "The portfolio reporting currency is CNY. Proxy labels do not establish underlying currency exposures, settlement currencies or hedge ratios. The supplied evidence does not quantify net foreign currency sensitivity.",
+          "impact": "RMB appreciation could reduce the CNY value of any unhedged foreign currency assets. Currency movements could amplify asset losses or offset diversification benefits. Hedging could introduce costs and residual risk.",
+          "monitor": "Verify currency look-through, hedge instruments, hedge ratios and costs. Stress RMB appreciation and depreciation jointly with equity and sovereign yield shocks."
+        },
+        {
+          "title": "Equity earnings and demand weakness",
+          "description": "The portfolio allocates 30% to equity proxies. Weak Chinese domestic demand and slower projected 2027 growth create earnings uncertainty (src-87ca284c5917). Global technology concentration is a separate market risk (src-9a3c351fed01).",
+          "impact": "Disappointing earnings or valuation compression could cause equity losses. A synchronized global slowdown could reduce the protection available from international diversification over the three-year horizon.",
+          "monitor": "Track domestic demand, earnings revisions, valuations and verified sector concentrations. Test simultaneous equity declines across the implemented proxies."
+        },
+        {
+          "title": "Gold and commodity diversification uncertainty",
+          "description": "Gold represents 10% and broad commodities 5%. November USD gold averages and broad commodity, energy and agriculture indices declined (src-ac5ced930a29, src-74bac53fb71c, src-bac1a3163279, src-7f759ac78132). These observations do not establish RMB portfolio returns.",
+          "impact": "Rising real yields could pressure gold, while weaker demand could depress commodities. Both holdings could lose value alongside equities, reducing downside protection.",
+          "monitor": "Track real yields (src-6eec970a03db), RMB asset returns, commodity supply balances, futures curves and cross-asset correlations. Verify the commodity proxy composition."
+        },
+        {
+          "title": "Model uncertainty and three-year recovery risk",
+          "description": "The supplied model reports volatility of 8.14% against an 11.90% cap. Its bear and stress scenarios indicate losses of 8.35% and 18.35%, respectively. These are model outputs with unverified underlying assumptions.",
+          "impact": "Volatility below the cap can coexist with material drawdowns. Joint market shocks and changing correlations could produce losses exceeding modeled scenarios, with insufficient recovery time within three years.",
+          "monitor": "Rerun volatility, concentration, drawdown and joint stress checks after verifying holdings, duration and currency hedges. Review covariance assumptions and recovery sensitivity."
+        }
+      ],
+      "downside": "The supplied stress scenario indicates an 18.35% loss, without establishing a maximum loss. A severe combination of falling equities, rising sovereign yields, weaker gold and commodities, and adverse currency movements on any unhedged positions could produce deeper losses. The 10% cash proxy may provide a partial buffer. Recovery within three years is uncertain.",
+      "limitations": "Proxy labels cannot establish geographic or currency look-through. Sovereign constituents, effective duration, hedge ratios and model methodology are unavailable, preventing an independent risk rerun. The metals record (src-b9ff08cfa6d0) lacks price observations, so no November metals decline is asserted. USD observations do not establish CNY returns. Scenario probabilities and maximum losses remain unknown.",
+      "mode": "ai"
+    },
+    "report": {
+      "summary": "Weak Chinese demand supports diversifying beyond domestic equities. The international equity proxies serve that purpose, while gold and local cash may cushion volatility. Broad commodities remain limited. US Treasury and ex-US sovereign proxies do not establish alignment with the favorable view on Chinese government bonds.",
+      "risks": "Rising sovereign yields could hurt bonds, while RMB appreciation could reduce the value of any unhedged foreign assets.",
+      "monitor": "Verify sovereign holdings, effective duration, currency exposures, hedges and model assumptions before rerunning risk checks, which remain incomplete.",
+      "evidence": [
+        "src-87ca284c5917",
+        "src-8f3b4694babe",
+        "src-9a3c351fed01",
+        "src-74bac53fb71c"
+      ]
+    },
+    "allocationFacts": {
+      "currency": "CNY",
+      "classWeights": {
+        "Equity": 0.3,
+        "Government": 0.45,
+        "Gold": 0.1,
+        "Commodities": 0.05,
+        "Cash": 0.1
+      },
+      "holdings": {
+        "US": {
+          "label": "US equity",
+          "weight": 0.1485981
+        },
+        "CN": {
+          "label": "China broad (MCHI)",
+          "weight": 0.0301682
+        },
+        "GB": {
+          "label": "UK equity",
+          "weight": 0.0153645
+        },
+        "EU": {
+          "label": "Euro area",
+          "weight": 0.044972
+        },
+        "JP": {
+          "label": "Japan equity",
+          "weight": 0.0242467
+        },
+        "DM": {
+          "label": "Canada",
+          "weight": 0.0153645
+        },
+        "EM": {
+          "label": "EM ex China",
+          "weight": 0.021286
+        },
+        "UST": {
+          "label": "US Treasury 7–10y",
+          "weight": 0.225
+        },
+        "GOV": {
+          "label": "Ex-US sovereign",
+          "weight": 0.225
+        },
+        "GOLD": {
+          "label": "Gold",
+          "weight": 0.1
+        },
+        "CMD": {
+          "label": "Broad commodities",
+          "weight": 0.05
+        },
+        "CASH": {
+          "label": "Local cash",
+          "weight": 0.1
+        }
+      }
+    },
+    "ratings": [
+      {
+        "thesis": "A neutral stance balances potential support from accommodative monetary policy against weak Chinese domestic demand and projected slower growth in 2027.",
+        "risk": "Persistent demand weakness could depress corporate earnings if monetary support fails to stimulate spending.",
+        "scope": "The view covers diversified Chinese equities over a three-year horizon for a moderate-risk investor.",
+        "limits": "The supplied evidence lacks Chinese equity valuations, domestic earnings forecasts and market performance data.",
+        "asset": "Equity",
+        "score": 0,
+        "evidence": [
+          "src-8f3b4694babe",
+          "src-87ca284c5917"
+        ],
+        "confidence": "Low",
+        "ratingBasis": "TACTICAL"
+      },
+      {
+        "thesis": "Weak domestic demand and a moderately accommodative PBOC stance could support Chinese government bond prices if domestic yields decline.",
+        "risk": "A stronger economic recovery or rising inflation could push yields higher and reduce bond prices.",
+        "scope": "The conditional positive view covers renminbi-denominated Chinese government bonds with moderate duration over a three-year horizon.",
+        "limits": "The supplied evidence lacks Chinese sovereign yields, domestic inflation readings and a confirmed future monetary policy path.",
+        "asset": "Government",
+        "score": 1,
+        "evidence": [
+          "src-8f3b4694babe",
+          "src-87ca284c5917"
+        ],
+        "confidence": "Low",
+        "ratingBasis": "TACTICAL"
+      },
+      {
+        "thesis": "Gold's diversification potential is balanced by a US ten-year real yield of 2.81% and a decline in November's average gold price.",
+        "risk": "Rising real yields could pressure gold, while financial market stress could strengthen demand.",
+        "scope": "Neutral strategic exposure as a potential diversifier for a moderate-risk, three-year China portfolio.",
+        "limits": "The supplied evidence lacks RMB gold prices, exchange rates, positioning and central bank purchase data.",
+        "asset": "Gold",
+        "score": 0,
+        "evidence": [
+          "src-ac5ced930a29",
+          "src-6eec970a03db",
+          "src-9a3c351fed01"
+        ],
+        "confidence": "Low",
+        "ratingBasis": "TACTICAL"
+      },
+      {
+        "thesis": "November declines across energy, metals and agriculture support a cautious view alongside weak Chinese domestic demand and projected slower growth.",
+        "risk": "Supply disruptions, stronger global demand or effective Chinese stimulus could reverse recent commodity price declines.",
+        "scope": "A conditional underweight in broad commodities while Chinese demand remains weak within the three-year mandate.",
+        "limits": "Monthly USD price indices provide limited evidence of sustained trends, and supply balances, futures curves and RMB returns are unavailable.",
+        "asset": "Commodities",
+        "score": -1,
+        "evidence": [
+          "src-74bac53fb71c",
+          "src-bac1a3163279",
+          "src-7f759ac78132",
+          "src-b9ff08cfa6d0",
+          "src-87ca284c5917"
+        ],
+        "confidence": "Low",
+        "ratingBasis": "TACTICAL"
+      },
+      {
+        "thesis": "The PBOC's moderately accommodative stance provides insufficient evidence to assess the relative attractiveness of RMB cash.",
+        "risk": "Further easing could reduce reinvestment income, while higher inflation could erode purchasing power.",
+        "scope": "RMB cash and short-term liquidity holdings for a moderate-risk, three-year mandate without a specified liquidity requirement.",
+        "limits": "The supplied sources lack Chinese deposit rates, money market yields and domestic inflation observations needed for a directional assessment.",
+        "asset": "Cash",
+        "score": null,
+        "evidence": [
+          "src-8f3b4694babe"
+        ],
+        "confidence": "Low",
+        "ratingBasis": "NOT_RATED"
+      }
+    ],
+    "sources": [
+      {
+        "title": "PBOC China monetary policy implementation",
+        "summary": "The third-quarter central bank report discusses a moderately accommodative policy stance and the loan-pricing benchmark framework.",
+        "date": "2026-11-23",
+        "publisher": "People’s Bank of China, hosted by Ministry of Commerce",
+        "url": "https://cif.mofcom.gov.cn/cif/html/upload/20261123141508627_2026%E5%B9%B4%E7%AC%AC%E4%B8%89%E5%AD%A3%E5%BA%A6%E4%B8%AD%E5%9B%BD%E8%B4%A7%E5%B8%81%E6%94%BF%E7%AD%96%E6%89%A7%E8%A1%8C%E6%8A%A5%E5%91%8A.pdf",
+        "id": "src-8f3b4694babe"
+      },
+      {
+        "title": "GDP by County and Personal Income by County, 2025",
+        "summary": "Real gross domestic product (GDP) increased in 2,131 counties, decreased in 947 counties, and was unchanged in 37 counties in 2025. County-level changes ranged from a 127.2 percent increase in Esmeralda County, NV, to a 32.4 percent decline in Haskell County, KS. Personal income, in current dollars, increased in 3,087 counties, and decreased in 28 counties in 2025. County-level changes ranged from",
+        "url": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
+        "date": "2026-12-02",
+        "publisher": "BEA",
+        "id": "src-58ab22795b0f"
+      },
+      {
+        "title": "GDP, (Second Estimate) and Corporate Profits, 3rd Quarter 2026",
+        "summary": "Real gross domestic product (GDP) increased at an annual rate of 4.3 percent in the third quarter of 2026 (July, August, and September), according to the second estimate released today by the U.S. Bureau of Economic Analysis (BEA). In the second quarter, real GDP increased 2.2 percent. The contributors to the increase in real GDP in the third quarter were increases in investment, consumer spending",
+        "url": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026",
+        "date": "2026-11-25",
+        "publisher": "BEA",
+        "id": "src-cab0d3c41e5c"
+      },
+      {
+        "title": "China macroeconomic outlook and domestic demand",
+        "summary": "The East Asia and Pacific update describes weak domestic demand in China and projects slower growth in 2027.",
+        "date": "2026-10-06",
+        "publisher": "World Bank",
+        "url": "https://www.worldbank.org/en/publication/east-asia-and-pacific-economic-update",
+        "id": "src-87ca284c5917"
+      },
+      {
+        "title": " Christine Lagarde, Boris Vujčić: Monetary policy statement",
+        "summary": "",
+        "url": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
+        "date": "2026-12-17",
+        "publisher": "ECB",
+        "id": "src-849282b92690"
+      },
+      {
+        "title": "US Treasury three-month par yield",
+        "summary": "Observed 4.39 %; previous 4.33 on 2026-11-17",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+        "date": "2026-12-16",
+        "publisher": "Treasury",
+        "id": "src-2bd524bbc6ac"
+      },
+      {
+        "title": "US Treasury two-year par yield",
+        "summary": "Observed 4.71 %; previous 4.8 on 2026-11-17",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+        "date": "2026-12-16",
+        "publisher": "Treasury",
+        "id": "src-86bc2bbc5b74"
+      },
+      {
+        "title": "US Treasury five-year par yield",
+        "summary": "Observed 4.73 %; previous 4.9 on 2026-11-17",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+        "date": "2026-12-16",
+        "publisher": "Treasury",
+        "id": "src-e3f7e1495d3c"
+      },
+      {
+        "title": "US Treasury ten-year par yield",
+        "summary": "Observed 4.9 %; previous 5.1 on 2026-11-17",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+        "date": "2026-12-16",
+        "publisher": "Treasury",
+        "id": "src-05282348dff1"
+      },
+      {
+        "title": "US 10-year real par yield from TIPS",
+        "summary": "Observed 2.81 %; previous 2.89 on 2026-11-17",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+        "date": "2026-12-16",
+        "publisher": "TreasuryReal",
+        "id": "src-6eec970a03db"
+      },
+      {
+        "title": "Global equity earnings, concentration and government bond yields",
+        "summary": "The IMF finds corporate earnings have supported equities and identifies technology concentration and sovereign yield shocks as financial risks.",
+        "date": "2026-10-13",
+        "publisher": "IMF",
+        "url": "https://www.imf.org/en/publications/gfsr/issues/2026/10/13/global-financial-stability-report-october-2026/",
+        "id": "src-9a3c351fed01"
+      },
+      {
+        "title": "Gold spot monthly average",
+        "summary": "Observed 3821 USD/oz; previous 4105 on 2026-10-31",
+        "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+        "date": "2026-11-30",
+        "publisher": "The World Bank: Commodity Price Data (The Pink Sheet)",
+        "id": "src-ac5ced930a29"
+      },
+      {
+        "title": "Total Index (2010=100, nominal USD)",
+        "summary": "Observed 126.2 index; previous 149.2 on 2026-10-31",
+        "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+        "date": "2026-11-30",
+        "publisher": "The World Bank: Commodity Price Data (The Pink Sheet)",
+        "id": "src-74bac53fb71c"
+      },
+      {
+        "title": "Energy (2010=100, nominal USD)",
+        "summary": "Observed 127.7 index; previous 159.6 on 2026-10-31",
+        "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+        "date": "2026-11-30",
+        "publisher": "The World Bank: Commodity Price Data (The Pink Sheet)",
+        "id": "src-bac1a3163279"
+      },
+      {
+        "title": "Agriculture (2010=100, nominal USD)",
+        "summary": "Observed 116.1 index; previous 119.7 on 2026-10-31",
+        "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+        "date": "2026-11-30",
+        "publisher": "The World Bank: Commodity Price Data (The Pink Sheet)",
+        "id": "src-7f759ac78132"
+      },
+      {
+        "title": "Metals & Minerals (2010=100, nominal USD)",
+        "summary": "Observed 135.4 index; previous 143.1 on 2026-10-31",
+        "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+        "date": "2026-11-30",
+        "publisher": "The World Bank: Commodity Price Data (The Pink Sheet)",
+        "id": "src-b9ff08cfa6d0"
+      },
+      {
+        "title": "US seasonally adjusted CPI",
+        "summary": "Observed 337.196 index; previous 337.476 on 2026-10-31",
+        "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+        "date": "2026-11-30",
+        "publisher": "BLS",
+        "id": "src-cb5281be6e12"
+      },
+      {
+        "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting ",
+        "summary": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+        "date": "2026-12-09",
+        "publisher": "Federal Reserve",
+        "id": "src-f166c80e8bc3"
+      },
+      {
+        "title": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
+        "summary": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
+        "date": "2026-11-18",
+        "publisher": "Federal Reserve",
+        "id": "src-ba75f1c0a14f"
+      },
+      {
+        "title": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
+        "summary": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+        "date": "2026-11-12",
+        "publisher": "Federal Reserve",
+        "id": "src-2a0c2d127660"
+      },
+      {
+        "title": "Minutes of the Federal Open Market Committee, September 15-16, 2026",
+        "summary": "Minutes of the Federal Open Market Committee, September 15-16, 2026",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261007a.htm",
+        "date": "2026-10-07",
+        "publisher": "Federal Reserve",
+        "id": "src-1f7eab039398"
+      }
+    ]
+  }
+}

@@ -4,6 +4,10 @@ import os, sys, threading
 def prepare():
     from gai.daily import daily
     secret=os.environ.pop('IFIND_REFRESH_TOKEN',None)
+    # Homepage prices are separate from the portfolio engine and its snapshots.
+    if os.getenv('GAI_PUBLIC_FEED') != '1':
+        from gai.home_market import home_market
+        home_market.enable(secret)
     if '--market' in sys.argv:
         daily.enable(secret,os.getenv('GAI_LICENSED_CACHE')=='1')
         try:daily.refresh()

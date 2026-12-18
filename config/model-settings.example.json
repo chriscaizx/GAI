@@ -1,0 +1,13 @@
+{
+  "default": {
+    "provider": "openai",
+    "baseUrl": "https://api.openai.com/v1",
+    "model": "YOUR_ENABLED_MODEL_ID",
+    "apiKey": ""
+  },
+  "roles": {
+    "cio": {
+      "model": "OPTIONAL_CIO_MODEL_ID"
+    }
+  }
+}

@@ -35,3 +35,14 @@
 .deskResearch input,.deskResearch select{max-width:100%;min-width:0;border:1px solid #bfcfd0;padding:8px;border-radius:7px;background:white;color:#102d3c}
 .deskResearch input{display:block;width:100%}.deskResearch aside{font-size:13px}.deskResearch .attr20 .row{display:block}
 @media(max-width:800px){.drLayout{grid-template-columns:1fr}.deskResearch .rail20{width:100%!important}.deskResearch .grid{min-width:0}}
+
+.drLayoutResult{grid-template-columns:minmax(0,1fr)}
+.drLayoutResult .mat20{max-width:none;margin:0 0 16px}
+.drLayoutResult .mat20 h2{font-size:clamp(1.35rem,2.1vw,1.85rem)}
+.drLayoutResult .drProfile{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px 18px;margin:12px 0 20px}
+.drProfile div,.drProfile dt,.drProfile dd{min-width:0;overflow-wrap:anywhere}
+.drProfile dt{font-size:12px;color:#637982}
+.drProfile dd{font-size:15px;font-weight:650;margin:3px 0 0}
+@media(max-width:480px){
+ .drLayoutResult .drProfile{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+}

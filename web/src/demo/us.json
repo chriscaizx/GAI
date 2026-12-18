@@ -1,0 +1,1157 @@
+{
+  "id": "course-us",
+  "archived": true,
+  "status": "VERIFIED",
+  "stage": "report",
+  "profile": {
+    "country": "US",
+    "capital": 100000.0,
+    "target": 0.08,
+    "risk": "Conservative",
+    "horizon": 5,
+    "method": "strategic",
+    "estimator": "shrink",
+    "classes": [
+      "Equity",
+      "Government",
+      "Gold",
+      "Commodities",
+      "Cash"
+    ],
+    "exclude": [],
+    "mode": "demo",
+    "liquidity": 0.0,
+    "reserve": 0.0,
+    "loss": null,
+    "ai": false
+  },
+  "private": false,
+  "created": "2026-12-18T03:29:05.416225+00:00",
+  "asof": "2025-12-31",
+  "snapshot": "ffa8aad87770fc7d59e48e136a195f97b6a08392903b4b03162db495549f6db5",
+  "methodology": "3.0-autonomous",
+  "source": "Archived public-evidence research · synthetic portfolio risk data",
+  "completed": [
+    "plan",
+    "macro",
+    "assets",
+    "strategist",
+    "portfolio",
+    "risk",
+    "report"
+  ],
+  "events": [],
+  "calls": [
+    {
+      "role": "cio",
+      "stage": "plan",
+      "model": "OpenAI Codex (CLI default)",
+      "provider": "OpenAI Codex",
+      "status": "received",
+      "tokens": 12221,
+      "durationSeconds": 51.935
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "model": "OpenAI Codex (CLI default)",
+      "provider": "OpenAI Codex",
+      "status": "received",
+      "tokens": 12165,
+      "durationSeconds": 18.062
+    },
+    {
+      "role": "macro",
+      "stage": "macro",
+      "model": "OpenAI Codex (CLI default)",
+      "provider": "OpenAI Codex",
+      "status": "received",
+      "tokens": 14742,
+      "durationSeconds": 32.184
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "model": "OpenAI Codex (CLI default)",
+      "provider": "OpenAI Codex",
+      "status": "received",
+      "tokens": 12755,
+      "durationSeconds": 17.861
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "model": "OpenAI Codex (CLI default)",
+      "provider": "OpenAI Codex",
+      "status": "received",
+      "tokens": 15016,
+      "durationSeconds": 23.884
+    },
+    {
+      "role": "assets",
+      "stage": "assets",
+      "model": "OpenAI Codex (CLI default)",
+      "provider": "OpenAI Codex",
+      "status": "received",
+      "tokens": 15165,
+      "durationSeconds": 29.38
+    },
+    {
+      "role": "strategist",
+      "stage": "strategist",
+      "model": "OpenAI Codex (CLI default)",
+      "provider": "OpenAI Codex",
+      "status": "received",
+      "tokens": 13761,
+      "durationSeconds": 21.105
+    },
+    {
+      "role": "Investment Risk Analyst",
+      "stage": "risk",
+      "model": "OpenAI Codex (CLI default)",
+      "provider": "OpenAI Codex",
+      "status": "received",
+      "tokens": 15692,
+      "durationSeconds": 36.215
+    },
+    {
+      "role": "cio",
+      "stage": "report",
+      "model": "OpenAI Codex (CLI default)",
+      "provider": "OpenAI Codex",
+      "status": "received",
+      "tokens": 15243,
+      "durationSeconds": 24.196
+    }
+  ],
+  "tools": [
+    {
+      "tool": "web_search",
+      "query": "US GDP inflation BEA",
+      "returned": [
+        "src-cab0d3c41e5c",
+        "src-58ab22795b0f",
+        "src-e1601155a36d",
+        "src-9b4bd80a6113",
+        "src-c10b6212ec32"
+      ]
+    },
+    {
+      "tool": "web_search",
+      "query": "Federal Reserve monetary policy real rates",
+      "returned": [
+        "src-f166c80e8bc3",
+        "src-725b707e4bfa",
+        "src-2a0c2d127660",
+        "src-967028988506",
+        "src-25512190f78a"
+      ]
+    },
+    {
+      "tool": "web_search",
+      "query": "China GDP NBS",
+      "returned": [
+        "src-58ab22795b0f",
+        "src-cab0d3c41e5c",
+        "src-87ca284c5917",
+        "src-8f3b4694babe",
+        "src-92acab2b7053"
+      ]
+    },
+    {
+      "tool": "web_search",
+      "query": "IMF World Economic Outlook fiscal projections",
+      "returned": [
+        "src-f166c80e8bc3",
+        "src-25512190f78a",
+        "src-9aeafb19af93",
+        "src-87ca284c5917",
+        "src-11d22aba22b8"
+      ]
+    },
+    {
+      "tool": "web_search",
+      "query": "S&P 500 index",
+      "returned": [
+        "src-3d6385cb55a2",
+        "src-74bac53fb71c",
+        "src-48b25cb533cc",
+        "src-e6f625f92432",
+        "src-fdd56de289e4"
+      ]
+    },
+    {
+      "tool": "web_search",
+      "query": "US Treasury yield curve",
+      "returned": [
+        "src-e1601155a36d",
+        "src-9b4bd80a6113",
+        "src-c10b6212ec32",
+        "src-b26b02c647e9",
+        "src-f6fe4d5fc647"
+      ]
+    },
+    {
+      "tool": "web_search",
+      "query": "Gold spot price",
+      "returned": [
+        "src-ac5ced930a29",
+        "src-74bac53fb71c",
+        "src-bac1a3163279",
+        "src-7f759ac78132",
+        "src-b9ff08cfa6d0"
+      ]
+    },
+    {
+      "tool": "web_search",
+      "query": "Bloomberg Commodity Index",
+      "returned": [
+        "src-74bac53fb71c",
+        "src-bac1a3163279",
+        "src-7f759ac78132",
+        "src-b9ff08cfa6d0",
+        "src-cb5281be6e12"
+      ]
+    },
+    {
+      "tool": "web_search",
+      "query": "US 3-month Treasury bill rate",
+      "returned": [
+        "src-e1601155a36d",
+        "src-9b4bd80a6113",
+        "src-c10b6212ec32",
+        "src-b26b02c647e9",
+        "src-a7c3a687513b"
+      ]
+    }
+  ],
+  "repairs": [],
+  "result": {
+    "plan": {
+      "focus": "Define a conservative US investment strategy for a five-year horizon and standard return objective. Prioritize capital preservation, purchasing power and drawdown control. No additional liquidity requirement applies. Identify key uncertainties and distinguish evidence-based observations from hypothetical scenarios.",
+      "macro": "Assess US growth, inflation, monetary policy, fiscal conditions and real interest rates. Develop baseline, recession and persistent-inflation scenarios over five years. Explain transmission channels and indicators that could invalidate each scenario. Flag missing evidence and avoid unsupported current estimates.",
+      "assets": "Evaluate Equity, Government, Gold, Commodities and Cash for a conservative US portfolio. Assess downside risk, diversification, inflation sensitivity, duration and liquidity across macro scenarios. Recommend allocation ranges, risk limits and rebalancing principles. State assumptions explicitly and avoid return guarantees."
+    },
+    "macro": {
+      "summary": "US growth accelerated in the third quarter of 2026, while Chinese domestic demand remained weak. Elevated US Treasury yields support a conservative, income-oriented portfolio amid an uneven global outlook.",
+      "regime": "The global cycle appears balanced, with strong recent US expansion offset by Chinese demand weakness and uncertainty about monetary policy.",
+      "countries": "US real GDP grew at a 4.3% annualized rate in Q3 2026, up from 2.2% in Q2. The World Bank identified weak Chinese domestic demand and projected slower Chinese growth in 2027.",
+      "drivers": "Investment and consumer spending contributed to US growth. Chinese domestic demand, borrowing costs and the effectiveness of monetary accommodation could shape the next phase of global activity.",
+      "policy": "China's central bank described its stance as moderately accommodative. The Federal Reserve released December projections and a statement, but the supplied excerpts do not establish its rate decision or the direction of broader global monetary policy.",
+      "implications": "For a conservative US investor with a five-year horizon, favor short- and intermediate-term Treasuries, with measured equity exposure and modest gold diversification. Maintain some cash and limit broad commodity exposure given uncertain global demand.",
+      "base": "US growth moderates from its strong third-quarter pace while Chinese policy support cushions weak demand. Treasury income remains an important portfolio component, with selective opportunities in equities.",
+      "bull": "Chinese domestic demand recovers and US growth remains resilient as inflation pressures ease. Lower financing costs could support equities and intermediate-term government bonds.",
+      "bear": "Persistent inflation keeps US yields elevated while Chinese demand deteriorates further. Equities and longer-duration bonds could decline together, increasing the defensive value of cash and short-term Treasuries.",
+      "risks": "Inflation persistence, renewed monetary tightening, ineffective Chinese stimulus and trade disruptions could weaken diversification and increase portfolio volatility.",
+      "limits": "The supplied evidence lacks current inflation, employment, detailed Federal Reserve guidance and comprehensive global policy data. The scenarios are conditional assessments, and observed Treasury yields do not guarantee future portfolio returns.",
+      "evidence": [
+        "src-cab0d3c41e5c",
+        "src-e1601155a36d",
+        "src-9b4bd80a6113",
+        "src-c10b6212ec32",
+        "src-f166c80e8bc3",
+        "src-725b707e4bfa",
+        "src-87ca284c5917",
+        "src-8f3b4694babe"
+      ],
+      "cycle": "balanced"
+    },
+    "assets": {
+      "views": [
+        {
+          "thesis": "US real GDP growth of 4.3% annualized and unemployment of 4.0% support earnings prospects, while elevated real Treasury yields could constrain equity valuations.",
+          "risk": "Persistent high financing costs and weaker Chinese demand could pressure corporate earnings and equity prices.",
+          "scope": "The neutral view applies to diversified US equities within a conservative five-year portfolio.",
+          "limits": "Missing equity valuations, earnings forecasts and market performance data limit assessment of prospective returns.",
+          "asset": "Equity",
+          "score": 0,
+          "evidence": [
+            "src-cab0d3c41e5c",
+            "src-a7c3a687513b",
+            "src-f6fe4d5fc647",
+            "src-87ca284c5917"
+          ],
+          "confidence": "Low",
+          "ratingBasis": "TACTICAL"
+        },
+        {
+          "thesis": "Observed two-year and five-year Treasury yields of 4.81% and 4.82% support a favorable income-oriented allocation for conservative investors.",
+          "risk": "Renewed inflation or monetary tightening could raise yields and reduce bond prices before maturity.",
+          "scope": "The positive view favors US Treasuries with maturities of two to five years aligned with the investment horizon.",
+          "limits": "One monthly CPI decline cannot establish sustained disinflation, and observed par yields do not guarantee realized portfolio returns.",
+          "asset": "Government",
+          "score": 1,
+          "evidence": [
+            "src-9b4bd80a6113",
+            "src-c10b6212ec32",
+            "src-e1601155a36d",
+            "src-b26b02c647e9",
+            "src-cb5281be6e12"
+          ],
+          "confidence": "Low",
+          "ratingBasis": "TACTICAL"
+        },
+        {
+          "thesis": "Gold's potential diversification benefits balance the opportunity cost of a 2.86% US ten-year real yield and recent spot price weakness.",
+          "risk": "Higher real yields could depress gold prices, while renewed inflation or financial stress could increase demand.",
+          "scope": "Maintain modest strategic exposure as a potential diversifier within a conservative five-year US portfolio.",
+          "limits": "One month of price changes and limited real yield observations cannot establish a sustained trend or hedge effectiveness.",
+          "asset": "Gold",
+          "score": 0,
+          "evidence": [
+            "src-ac5ced930a29",
+            "src-f6fe4d5fc647"
+          ],
+          "confidence": "Low",
+          "ratingBasis": "TACTICAL"
+        },
+        {
+          "thesis": "The broad commodity index fell from 149.2 to 126.2 in November, while weak Chinese domestic demand adds downside risk.",
+          "risk": "Supply disruptions, stronger Chinese stimulus or renewed inflation could reverse recent price declines.",
+          "scope": "Favor below-neutral exposure to broad commodities in a conservative five-year US portfolio.",
+          "limits": "Monthly price declines provide limited evidence about future returns, and futures curves, inventories and supply forecasts are unavailable.",
+          "asset": "Commodities",
+          "score": -1,
+          "evidence": [
+            "src-74bac53fb71c",
+            "src-bac1a3163279",
+            "src-7f759ac78132",
+            "src-b9ff08cfa6d0",
+            "src-87ca284c5917",
+            "src-8f3b4694babe"
+          ],
+          "confidence": "Low",
+          "ratingBasis": "TACTICAL"
+        },
+        {
+          "thesis": "The observed 4.4% three-month Treasury yield supports a modest preference for cash equivalents given their income potential and limited duration risk.",
+          "risk": "Falling short-term rates could reduce reinvestment income, while persistent inflation could erode purchasing power.",
+          "scope": "Favor a modest tactical allocation to US Treasury-backed cash equivalents within the five-year conservative portfolio.",
+          "limits": "The three-month Treasury yield is a proxy for cash income and cannot establish five-year returns or future reinvestment rates.",
+          "asset": "Cash",
+          "score": 1,
+          "evidence": [
+            "src-e1601155a36d",
+            "src-c10b6212ec32",
+            "src-cb5281be6e12"
+          ],
+          "confidence": "Low",
+          "ratingBasis": "TACTICAL"
+        }
+      ]
+    },
+    "strategist": {
+      "weights": {
+        "Equity": 0.2,
+        "Government": 0.55,
+        "Gold": 0.08,
+        "Commodities": 0.02,
+        "Cash": 0.15
+      },
+      "rationale": "Observed Treasury yields favor a 55% government bond allocation for a conservative five-year investor, with cash providing additional stability. Diversified equities offer growth potential, gold may improve diversification, and weak Chinese demand warrants limited commodity exposure. Stagger Treasury maturities across two to five years and avoid excessive duration given low tactical confidence.",
+      "scenarioAssumptions": "The base case assumes moderating US growth and continued Treasury income, while easing inflation and recovering Chinese demand could benefit equities and bonds. Persistent inflation could depress both asset classes, erode cash purchasing power and weaken diversification. Falling rates could reduce reinvestment income, and limited market data constrain return estimates."
+    },
+    "portfolio": {
+      "currency": "USD",
+      "rows": [
+        {
+          "id": "US",
+          "name": "US equity",
+          "strategic": 0.07613636363636364,
+          "proposed": 0.020266514061478155,
+          "active": 0.020266514061478128,
+          "weight": 0.09640287769784177,
+          "amount": 9640.29,
+          "implemented": 0.09640290000000001,
+          "implementationAmount": 9640.29,
+          "impact": "Within budget"
+        },
+        {
+          "id": "CN",
+          "name": "China broad (MCHI)",
+          "strategic": 0.016136363636363622,
+          "proposed": 0.004295291039895368,
+          "active": 0.0042952910398953645,
+          "weight": 0.020431654676258987,
+          "amount": 2043.17,
+          "implemented": 0.0204317,
+          "implementationAmount": 2043.17,
+          "impact": "Within budget"
+        },
+        {
+          "id": "GB",
+          "name": "UK equity",
+          "strategic": 0.008636363636363623,
+          "proposed": 0.00229888816219752,
+          "active": 0.002298888162197525,
+          "weight": 0.010935251798561148,
+          "amount": 1093.52,
+          "implemented": 0.010935199999999999,
+          "implementationAmount": 1093.52,
+          "impact": "Within budget"
+        },
+        {
+          "id": "EU",
+          "name": "Euro area",
+          "strategic": 0.023636363636363626,
+          "proposed": 0.006291693917593221,
+          "active": 0.006291693917593214,
+          "weight": 0.02992805755395684,
+          "amount": 2992.81,
+          "implemented": 0.0299281,
+          "implementationAmount": 2992.81,
+          "impact": "Within budget"
+        },
+        {
+          "id": "JP",
+          "name": "Japan equity",
+          "strategic": 0.013136363636363621,
+          "proposed": 0.0034967298888162277,
+          "active": 0.0034967298888162277,
+          "weight": 0.01663309352517985,
+          "amount": 1663.31,
+          "implemented": 0.016633099999999998,
+          "implementationAmount": 1663.31,
+          "impact": "Within budget"
+        },
+        {
+          "id": "DM",
+          "name": "Canada",
+          "strategic": 0.00863636363636362,
+          "proposed": 0.0022988881621975182,
+          "active": 0.0022988881621975148,
+          "weight": 0.010935251798561136,
+          "amount": 1093.52,
+          "implemented": 0.010935199999999999,
+          "implementationAmount": 1093.52,
+          "impact": "Within budget"
+        },
+        {
+          "id": "EM",
+          "name": "EM ex China",
+          "strategic": 0.011636363636363624,
+          "proposed": 0.0030974493132766585,
+          "active": 0.0030974493132766533,
+          "weight": 0.014733812949640277,
+          "amount": 1473.38,
+          "implemented": 0.014733800000000002,
+          "implementationAmount": 1473.38,
+          "impact": "Within budget"
+        },
+        {
+          "id": "UST",
+          "name": "US Treasury 7–10y",
+          "strategic": 0.25113636363636366,
+          "proposed": 0.023863636363636365,
+          "active": 0.023863636363636365,
+          "weight": 0.275,
+          "amount": 27500.0,
+          "implemented": 0.275,
+          "implementationAmount": 27500.0,
+          "impact": "Within budget"
+        },
+        {
+          "id": "GOV",
+          "name": "Ex-US sovereign",
+          "strategic": 0.25113636363636366,
+          "proposed": 0.023863636363636365,
+          "active": 0.023863636363636365,
+          "weight": 0.275,
+          "amount": 27500.0,
+          "implemented": 0.275,
+          "implementationAmount": 27500.0,
+          "impact": "Within budget"
+        },
+        {
+          "id": "IG",
+          "name": "USD IG credit",
+          "strategic": 0.0,
+          "proposed": 0.0,
+          "active": 0.0,
+          "weight": 0.0,
+          "amount": 0.0,
+          "implemented": 0.0,
+          "implementationAmount": 0.0,
+          "impact": "Excluded by mandate"
+        },
+        {
+          "id": "GOLD",
+          "name": "Gold",
+          "strategic": 0.10113636363636362,
+          "proposed": -0.02113636363636362,
+          "active": -0.021136363636363634,
+          "weight": 0.07999999999999999,
+          "amount": 8000.0,
+          "implemented": 0.08,
+          "implementationAmount": 8000.0,
+          "impact": "Within budget"
+        },
+        {
+          "id": "CMD",
+          "name": "Broad commodities",
+          "strategic": 0.04999999999999999,
+          "proposed": -0.02999999999999999,
+          "active": -0.030000000000000006,
+          "weight": 0.019999999999999983,
+          "amount": 2000.0,
+          "implemented": 0.02,
+          "implementationAmount": 2000.0,
+          "impact": "Within budget"
+        },
+        {
+          "id": "REIT",
+          "name": "Global REITs",
+          "strategic": 0.0,
+          "proposed": 0.0,
+          "active": 0.0,
+          "weight": 0.0,
+          "amount": 0.0,
+          "implemented": 0.0,
+          "implementationAmount": 0.0,
+          "impact": "Excluded by mandate"
+        },
+        {
+          "id": "CASH",
+          "name": "Local cash",
+          "strategic": 0.18863636363636357,
+          "proposed": -0.03863636363636358,
+          "active": -0.03863636363636358,
+          "weight": 0.15,
+          "amount": 15000.0,
+          "implemented": 0.15,
+          "implementationAmount": 15000.0,
+          "impact": "Within budget"
+        }
+      ],
+      "scenarios": [
+        {
+          "name": "Base",
+          "assumptions": "12m · FX flat · Inflation stable, policy neutral, demand stable, supply stable, yield +0.00%, spread +0.00%",
+          "shocks": [
+            0.07,
+            0.07,
+            0.07,
+            0.07,
+            0.07,
+            0.07,
+            0.07,
+            0.03,
+            0.03,
+            0.04,
+            0.02,
+            0.03,
+            0.05,
+            0.0
+          ],
+          "returnRate": 0.03270000000000001,
+          "value": 103270.0,
+          "loss": 0.0,
+          "drivers": {
+            "Equity": 1400.0,
+            "Government": 1650.0,
+            "Credit": 0.0,
+            "Gold": 160.0,
+            "Commodities": 59.99999999999999,
+            "REITs": 0.0,
+            "Cash": 0.0
+          }
+        },
+        {
+          "name": "Bull",
+          "assumptions": "12m · FX flat · Inflation rising mildly, policy accommodative, demand strong, supply tight, yield -1.00%, spread -1.00%, shock risk-on",
+          "shocks": [
+            0.18,
+            0.18,
+            0.18,
+            0.18,
+            0.18,
+            0.18,
+            0.18,
+            0.09,
+            0.09,
+            0.14,
+            0.03,
+            0.1,
+            0.15000000000000002,
+            0.0
+          ],
+          "returnRate": 0.08990000000000001,
+          "value": 108990.00000000001,
+          "loss": 0.0,
+          "drivers": {
+            "Equity": 3600.0,
+            "Government": 4950.0,
+            "Credit": 0.0,
+            "Gold": 239.99999999999997,
+            "Commodities": 200.0,
+            "REITs": 0.0,
+            "Cash": 0.0
+          }
+        },
+        {
+          "name": "Bear",
+          "assumptions": "12m · FX flat · Inflation elevated, policy tightening, demand weak, supply loose, yield +2.00%, spread +3.00%, shock risk-off",
+          "shocks": [
+            -0.15,
+            -0.15,
+            -0.15,
+            -0.15,
+            -0.15,
+            -0.15,
+            -0.15,
+            -0.09,
+            -0.09,
+            -0.21,
+            0.08,
+            -0.12,
+            -0.09999999999999999,
+            0.0
+          ],
+          "returnRate": -0.0755,
+          "value": 92450.0,
+          "loss": 7550.0,
+          "drivers": {
+            "Equity": -3000.0,
+            "Government": -4950.0,
+            "Credit": 0.0,
+            "Gold": 640.0,
+            "Commodities": -239.99999999999997,
+            "REITs": 0.0,
+            "Cash": 0.0
+          }
+        },
+        {
+          "name": "Stress",
+          "assumptions": "12m · FX flat · Inflation high, policy emergency, demand collapse, supply disrupted, yield +3.50%, spread +5.00%, shock liquidity-crisis",
+          "shocks": [
+            -0.35,
+            -0.35,
+            -0.35,
+            -0.35,
+            -0.35,
+            -0.35,
+            -0.35,
+            -0.18000000000000002,
+            -0.18000000000000002,
+            -0.38500000000000006,
+            0.15,
+            -0.25,
+            -0.28,
+            0.0
+          ],
+          "returnRate": -0.16200000000000003,
+          "value": 83800.0,
+          "loss": 16200.0,
+          "drivers": {
+            "Equity": -6999.999999999999,
+            "Government": -9900.000000000002,
+            "Credit": 0.0,
+            "Gold": 1200.0,
+            "Commodities": -500.0,
+            "REITs": 0.0,
+            "Cash": 0.0
+          }
+        }
+      ],
+      "audit": {
+        "weights": {
+          "US": 0.096403,
+          "CN": 0.020432,
+          "GB": 0.010935,
+          "EU": 0.029928,
+          "JP": 0.016633,
+          "DM": 0.010935,
+          "EM": 0.014734,
+          "UST": 0.275,
+          "GOV": 0.275,
+          "IG": 0.0,
+          "GOLD": 0.08,
+          "CMD": 0.02,
+          "REIT": 0.0,
+          "CASH": 0.15
+        },
+        "cap": 0.08,
+        "vol": 0.06237774707087011,
+        "hhi": 0.19188956673904004,
+        "goalFeasible": false,
+        "stresses": {
+          "Base": 0.03270000000000001,
+          "Bull": 0.08990000000000001,
+          "Bear": -0.0755,
+          "Stress": -0.16200000000000003
+        }
+      },
+      "checks": {
+        "budget": true,
+        "volatility": true,
+        "weights": true,
+        "active": true,
+        "stress": true
+      },
+      "expected": 0.043362829156273826,
+      "gap": -0.036637170843726176,
+      "maximum": 0.05732894930872628,
+      "ticket": 50,
+      "residual": 0.0,
+      "worstScenarioLoss": 16200.0,
+      "riskShares": [
+        0.19792522933337464,
+        0.04401668388286251,
+        0.019177022922605577,
+        0.0555320028030272,
+        0.02905661430233637,
+        0.020048825835460464,
+        0.03035260290632133,
+        0.26529068003388057,
+        0.27770213530763327,
+        0.0,
+        0.04149840866187279,
+        0.0070927349399215285,
+        0.0,
+        0.0123070590707037
+      ],
+      "activeBudget": 1.0,
+      "tacticalFunding": {
+        "sources": [
+          "GOLD",
+          "CMD",
+          "CASH"
+        ],
+        "destinations": [
+          "US",
+          "CN",
+          "GB",
+          "EU",
+          "JP",
+          "DM",
+          "EM",
+          "UST",
+          "GOV"
+        ]
+      },
+      "riskDataMode": "demo"
+    },
+    "risk": {
+      "factors": [
+        {
+          "title": "Interest-rate and maturity mismatch",
+          "description": "The implemented 7–10-year US Treasury proxy accounts for 27.5% of the portfolio. Its maturity range exceeds the five-year investment horizon and the two-to-five-year range favored by the research view.",
+          "impact": "Renewed inflation or monetary tightening could raise yields and cause substantial bond price losses that persist through the investment horizon.",
+          "monitor": "Track Treasury yields, inflation, effective duration and remaining maturity relative to the investment horizon. Sources include src-b26b02c647e9 and src-cb5281be6e12."
+        },
+        {
+          "title": "Sovereign concentration and implementation uncertainty",
+          "description": "Government holdings represent 55% of the portfolio, split equally between the US Treasury and ex-US sovereign proxies. The latter's underlying issuers, duration and currency hedging are unspecified.",
+          "impact": "Synchronized yield increases or sovereign credit deterioration could weaken portfolio stability. Any unhedged currency exposure could amplify losses.",
+          "monitor": "Review underlying sovereign holdings, credit quality, yield spreads, effective duration and currency hedging disclosures."
+        },
+        {
+          "title": "Equity earnings and valuation risk",
+          "description": "Equity proxies account for 20% of the portfolio. Strong observed US growth contrasts with weak Chinese domestic demand, while elevated real yields could pressure valuations.",
+          "impact": "An economic slowdown, weaker earnings or sustained financing costs could produce equity losses across multiple proxies simultaneously.",
+          "monitor": "Track earnings revisions, valuations, unemployment and demand indicators. Sources include src-cab0d3c41e5c, src-a7c3a687513b and src-87ca284c5917."
+        },
+        {
+          "title": "Unreliable inflation and diversification protection",
+          "description": "Gold and broad commodity proxies account for 8% and 2%, respectively. The observed US ten-year real yield was 2.86%, increasing the opportunity cost of holding gold.",
+          "impact": "Rising real yields could depress gold prices, while weaker demand could reduce commodity prices. Both holdings could fail to offset simultaneous bond and equity losses.",
+          "monitor": "Track real yields, gold prices, commodity indices and correlations during market stress. Sources include src-f6fe4d5fc647, src-ac5ced930a29 and src-74bac53fb71c."
+        },
+        {
+          "title": "Cash reinvestment and purchasing-power risk",
+          "description": "The local cash proxy represents 15% of holdings. Its actual remuneration and underlying instruments are unspecified. The observed three-month Treasury yield of 4.4% is a reference rate only.",
+          "impact": "Falling short-term rates could reduce reinvestment income, while persistent inflation could erode real portfolio value and undermine five-year goal attainment.",
+          "monitor": "Compare actual cash remuneration with inflation and short-term benchmark yields. Sources include src-e1601155a36d and src-cb5281be6e12."
+        },
+        {
+          "title": "Investment goal shortfall",
+          "description": "The supplied risk model reports volatility of approximately 6.24%, below the 8% cap, while separately indicating that the investment goal is infeasible.",
+          "impact": "The portfolio could remain within its modeled volatility constraint yet fail to achieve the intended financial objective. Adverse return sequences could compound the shortfall.",
+          "monitor": "Track realized volatility, cumulative returns, drawdowns and updated goal feasibility against the remaining investment horizon."
+        }
+      ],
+      "downside": "The supplied model estimates losses of 7.55% in the bear scenario and 16.2% in the stress scenario. A severe combination of rising yields, sovereign repricing, falling equities and ineffective diversification could drive deeper losses. These scenarios are hypothetical and do not establish a maximum loss.",
+      "limitations": "All supplied asset views have low confidence. Proxy labels do not establish underlying geographic or currency exposures. Effective duration, hedging, valuations, cash remuneration and stress-model assumptions are unavailable. The goal feasibility result cannot be independently validated. Observed yields and modeled outcomes do not guarantee future returns.",
+      "mode": "ai"
+    },
+    "report": {
+      "summary": "Elevated Treasury yields support the portfolio’s emphasis on government bonds and local cash. Strong US growth supports retaining equities, while weak Chinese demand warrants limited commodity exposure. Gold offers potential diversification amid an uncertain economic outlook.",
+      "risks": "Treasury maturities exceed the investment horizon, increasing exposure to rising yields, and the supplied model flags a potential goal shortfall.",
+      "monitor": "Track inflation, Treasury yields, sovereign bond duration, currency hedging disclosures and progress toward the investment goal.",
+      "evidence": [
+        "src-9b4bd80a6113",
+        "src-c10b6212ec32",
+        "src-cab0d3c41e5c",
+        "src-87ca284c5917"
+      ]
+    },
+    "allocationFacts": {
+      "currency": "USD",
+      "classWeights": {
+        "Equity": 0.2,
+        "Government": 0.55,
+        "Gold": 0.08,
+        "Commodities": 0.02,
+        "Cash": 0.15
+      },
+      "holdings": {
+        "US": {
+          "label": "US equity",
+          "weight": 0.0964029
+        },
+        "CN": {
+          "label": "China broad (MCHI)",
+          "weight": 0.0204317
+        },
+        "GB": {
+          "label": "UK equity",
+          "weight": 0.0109352
+        },
+        "EU": {
+          "label": "Euro area",
+          "weight": 0.0299281
+        },
+        "JP": {
+          "label": "Japan equity",
+          "weight": 0.0166331
+        },
+        "DM": {
+          "label": "Canada",
+          "weight": 0.0109352
+        },
+        "EM": {
+          "label": "EM ex China",
+          "weight": 0.0147338
+        },
+        "UST": {
+          "label": "US Treasury 7–10y",
+          "weight": 0.275
+        },
+        "GOV": {
+          "label": "Ex-US sovereign",
+          "weight": 0.275
+        },
+        "GOLD": {
+          "label": "Gold",
+          "weight": 0.08
+        },
+        "CMD": {
+          "label": "Broad commodities",
+          "weight": 0.02
+        },
+        "CASH": {
+          "label": "Local cash",
+          "weight": 0.15
+        }
+      }
+    },
+    "ratings": [
+      {
+        "thesis": "US real GDP growth of 4.3% annualized and unemployment of 4.0% support earnings prospects, while elevated real Treasury yields could constrain equity valuations.",
+        "risk": "Persistent high financing costs and weaker Chinese demand could pressure corporate earnings and equity prices.",
+        "scope": "The neutral view applies to diversified US equities within a conservative five-year portfolio.",
+        "limits": "Missing equity valuations, earnings forecasts and market performance data limit assessment of prospective returns.",
+        "asset": "Equity",
+        "score": 0,
+        "evidence": [
+          "src-cab0d3c41e5c",
+          "src-a7c3a687513b",
+          "src-f6fe4d5fc647",
+          "src-87ca284c5917"
+        ],
+        "confidence": "Low",
+        "ratingBasis": "TACTICAL"
+      },
+      {
+        "thesis": "Observed two-year and five-year Treasury yields of 4.81% and 4.82% support a favorable income-oriented allocation for conservative investors.",
+        "risk": "Renewed inflation or monetary tightening could raise yields and reduce bond prices before maturity.",
+        "scope": "The positive view favors US Treasuries with maturities of two to five years aligned with the investment horizon.",
+        "limits": "One monthly CPI decline cannot establish sustained disinflation, and observed par yields do not guarantee realized portfolio returns.",
+        "asset": "Government",
+        "score": 1,
+        "evidence": [
+          "src-9b4bd80a6113",
+          "src-c10b6212ec32",
+          "src-e1601155a36d",
+          "src-b26b02c647e9",
+          "src-cb5281be6e12"
+        ],
+        "confidence": "Low",
+        "ratingBasis": "TACTICAL"
+      },
+      {
+        "thesis": "Gold's potential diversification benefits balance the opportunity cost of a 2.86% US ten-year real yield and recent spot price weakness.",
+        "risk": "Higher real yields could depress gold prices, while renewed inflation or financial stress could increase demand.",
+        "scope": "Maintain modest strategic exposure as a potential diversifier within a conservative five-year US portfolio.",
+        "limits": "One month of price changes and limited real yield observations cannot establish a sustained trend or hedge effectiveness.",
+        "asset": "Gold",
+        "score": 0,
+        "evidence": [
+          "src-ac5ced930a29",
+          "src-f6fe4d5fc647"
+        ],
+        "confidence": "Low",
+        "ratingBasis": "TACTICAL"
+      },
+      {
+        "thesis": "The broad commodity index fell from 149.2 to 126.2 in November, while weak Chinese domestic demand adds downside risk.",
+        "risk": "Supply disruptions, stronger Chinese stimulus or renewed inflation could reverse recent price declines.",
+        "scope": "Favor below-neutral exposure to broad commodities in a conservative five-year US portfolio.",
+        "limits": "Monthly price declines provide limited evidence about future returns, and futures curves, inventories and supply forecasts are unavailable.",
+        "asset": "Commodities",
+        "score": -1,
+        "evidence": [
+          "src-74bac53fb71c",
+          "src-bac1a3163279",
+          "src-7f759ac78132",
+          "src-b9ff08cfa6d0",
+          "src-87ca284c5917",
+          "src-8f3b4694babe"
+        ],
+        "confidence": "Low",
+        "ratingBasis": "TACTICAL"
+      },
+      {
+        "thesis": "The observed 4.4% three-month Treasury yield supports a modest preference for cash equivalents given their income potential and limited duration risk.",
+        "risk": "Falling short-term rates could reduce reinvestment income, while persistent inflation could erode purchasing power.",
+        "scope": "Favor a modest tactical allocation to US Treasury-backed cash equivalents within the five-year conservative portfolio.",
+        "limits": "The three-month Treasury yield is a proxy for cash income and cannot establish five-year returns or future reinvestment rates.",
+        "asset": "Cash",
+        "score": 1,
+        "evidence": [
+          "src-e1601155a36d",
+          "src-c10b6212ec32",
+          "src-cb5281be6e12"
+        ],
+        "confidence": "Low",
+        "ratingBasis": "TACTICAL"
+      }
+    ],
+    "sources": [
+      {
+        "title": "GDP, (Second Estimate) and Corporate Profits, 3rd Quarter 2026",
+        "summary": "Real gross domestic product (GDP) increased at an annual rate of 4.3 percent in the third quarter of 2026 (July, August, and September), according to the second estimate released today by the U.S. Bureau of Economic Analysis (BEA). In the second quarter, real GDP increased 2.2 percent. The contributors to the increase in real GDP in the third quarter were increases in investment, consumer spending",
+        "url": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026",
+        "date": "2026-11-25",
+        "publisher": "BEA",
+        "id": "src-cab0d3c41e5c"
+      },
+      {
+        "title": "GDP by County and Personal Income by County, 2025",
+        "summary": "Real gross domestic product (GDP) increased in 2,131 counties, decreased in 947 counties, and was unchanged in 37 counties in 2025. County-level changes ranged from a 127.2 percent increase in Esmeralda County, NV, to a 32.4 percent decline in Haskell County, KS. Personal income, in current dollars, increased in 3,087 counties, and decreased in 28 counties in 2025. County-level changes ranged from",
+        "url": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
+        "date": "2026-12-02",
+        "publisher": "BEA",
+        "id": "src-58ab22795b0f"
+      },
+      {
+        "title": "US Treasury three-month par yield",
+        "summary": "Observed 4.4 %; previous 4.34 on 2026-11-18",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+        "date": "2026-12-17",
+        "publisher": "Treasury",
+        "id": "src-e1601155a36d"
+      },
+      {
+        "title": "US Treasury two-year par yield",
+        "summary": "Observed 4.81 %; previous 4.8 on 2026-11-18",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+        "date": "2026-12-17",
+        "publisher": "Treasury",
+        "id": "src-9b4bd80a6113"
+      },
+      {
+        "title": "US Treasury five-year par yield",
+        "summary": "Observed 4.82 %; previous 4.89 on 2026-11-18",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+        "date": "2026-12-17",
+        "publisher": "Treasury",
+        "id": "src-c10b6212ec32"
+      },
+      {
+        "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting ",
+        "summary": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+        "date": "2026-12-09",
+        "publisher": "Federal Reserve",
+        "id": "src-f166c80e8bc3"
+      },
+      {
+        "title": "Federal Reserve issues FOMC statement",
+        "summary": "Federal Reserve issues FOMC statement",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+        "date": "2026-12-09",
+        "publisher": "Federal Reserve",
+        "id": "src-725b707e4bfa"
+      },
+      {
+        "title": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
+        "summary": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+        "date": "2026-11-12",
+        "publisher": "Federal Reserve",
+        "id": "src-2a0c2d127660"
+      },
+      {
+        "title": "Federal Reserve issues FOMC statement",
+        "summary": "Federal Reserve issues FOMC statement",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+        "date": "2026-10-28",
+        "publisher": "Federal Reserve",
+        "id": "src-967028988506"
+      },
+      {
+        "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the September 15-16 FOMC meeting",
+        "summary": "Federal Reserve Board and Federal Open Market Committee release economic projections from the September 15-16 FOMC meeting",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916b.htm",
+        "date": "2026-09-16",
+        "publisher": "Federal Reserve",
+        "id": "src-25512190f78a"
+      },
+      {
+        "title": "China macroeconomic outlook and domestic demand",
+        "summary": "The East Asia and Pacific update describes weak domestic demand in China and projects slower growth in 2027.",
+        "date": "2026-10-06",
+        "publisher": "World Bank",
+        "url": "https://www.worldbank.org/en/publication/east-asia-and-pacific-economic-update",
+        "id": "src-87ca284c5917"
+      },
+      {
+        "title": "PBOC China monetary policy implementation",
+        "summary": "The third-quarter central bank report discusses a moderately accommodative policy stance and the loan-pricing benchmark framework.",
+        "date": "2026-11-23",
+        "publisher": "People’s Bank of China, hosted by Ministry of Commerce",
+        "url": "https://cif.mofcom.gov.cn/cif/html/upload/20261123141508627_2026%E5%B9%B4%E7%AC%AC%E4%B8%89%E5%AD%A3%E5%BA%A6%E4%B8%AD%E5%9B%BD%E8%B4%A7%E5%B8%81%E6%94%BF%E7%AD%96%E6%89%A7%E8%A1%8C%E6%8A%A5%E5%91%8A.pdf",
+        "id": "src-8f3b4694babe"
+      },
+      {
+        "title": "Outdoor Recreation Economic Statistics, U.S. and States, 2025",
+        "summary": "The value added of the outdoor recreation economy accounted for 2.3 percent ($704.2 billion) of current-dollar gross domestic product (GDP) for the nation in 2025. Across states and the District of Columbia, value added for outdoor recreation as a share of state GDP ranged from 6.1 percent in Hawaii to 1.0 percent in the District of Columbia.",
+        "url": "https://www.bea.gov/news/2026/outdoor-recreation-economic-statistics-us-and-states-2025",
+        "date": "2026-11-18",
+        "publisher": "BEA",
+        "id": "src-92acab2b7053"
+      },
+      {
+        "title": " Philip R. Lane: The next decade of the EU’s economic governance framework: the role of independent fiscal institutions (IFIs)",
+        "summary": "",
+        "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204_1~02a5cfc894.en.pdf",
+        "date": "2026-12-04",
+        "publisher": "ECB",
+        "id": "src-9aeafb19af93"
+      },
+      {
+        "title": " Boris Vujčić: Effective macroprudential policy in an uncertain world",
+        "summary": "",
+        "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html",
+        "date": "2026-12-02",
+        "publisher": "ECB",
+        "id": "src-11d22aba22b8"
+      },
+      {
+        "title": "U.S. International Trade in Goods and Services, October 2026",
+        "summary": "The U.S. goods and services trade deficit increased in October 2026 according to the U.S. Bureau of Economic Analysis and the U.S. Census Bureau. The deficit increased from $104.5 billion in September (revised) to $120.3 billion in October, as imports increased more than exports. The goods deficit increased $14.6 billion in October to $150.3 billion. The services surplus decreased $1.2 billion in ",
+        "url": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-october-2026",
+        "date": "2026-12-08",
+        "publisher": "BEA",
+        "id": "src-3d6385cb55a2"
+      },
+      {
+        "title": "Total Index (2010=100, nominal USD)",
+        "summary": "Observed 126.2 index; previous 149.2 on 2026-10-31",
+        "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+        "date": "2026-11-30",
+        "publisher": "The World Bank: Commodity Price Data (The Pink Sheet)",
+        "id": "src-74bac53fb71c"
+      },
+      {
+        "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
+        "summary": "Minutes of the Board&#39;s discount rate meetings on October 19 and October 28, 2026",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
+        "date": "2026-11-24",
+        "publisher": "Federal Reserve",
+        "id": "src-48b25cb533cc"
+      },
+      {
+        "title": "Activities of U.S. Multinational Enterprises, 2024",
+        "summary": "Worldwide employment by U.S. multinational enterprises increased 0.9 percent to 44.2 million workers in 2024 (preliminary) from 43.8 million workers in 2023 (revised), according to statistics released today by the U.S. Bureau of Economic Analysis on the operations and finances of U.S. parent companies and their majority-owned foreign affiliates.",
+        "url": "https://www.bea.gov/news/2026/activities-us-multinational-enterprises-2024",
+        "date": "2026-11-20",
+        "publisher": "BEA",
+        "id": "src-e6f625f92432"
+      },
+      {
+        "title": "Minutes of the Board's discount rate meetings on August 17, September 9, and September 16, 2026",
+        "summary": "Minutes of the Board&#39;s discount rate meetings on August 17, September 9, and September 16, 2026",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261013a.htm",
+        "date": "2026-10-13",
+        "publisher": "Federal Reserve",
+        "id": "src-fdd56de289e4"
+      },
+      {
+        "title": "US Treasury ten-year par yield",
+        "summary": "Observed 4.99 %; previous 5.07 on 2026-11-18",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+        "date": "2026-12-17",
+        "publisher": "Treasury",
+        "id": "src-b26b02c647e9"
+      },
+      {
+        "title": "US 10-year real par yield from TIPS",
+        "summary": "Observed 2.86 %; previous 2.88 on 2026-11-18",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+        "date": "2026-12-17",
+        "publisher": "TreasuryReal",
+        "id": "src-f6fe4d5fc647"
+      },
+      {
+        "title": "Gold spot monthly average",
+        "summary": "Observed 3821 USD/oz; previous 4105 on 2026-10-31",
+        "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+        "date": "2026-11-30",
+        "publisher": "The World Bank: Commodity Price Data (The Pink Sheet)",
+        "id": "src-ac5ced930a29"
+      },
+      {
+        "title": "Energy (2010=100, nominal USD)",
+        "summary": "Observed 127.7 index; previous 159.6 on 2026-10-31",
+        "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+        "date": "2026-11-30",
+        "publisher": "The World Bank: Commodity Price Data (The Pink Sheet)",
+        "id": "src-bac1a3163279"
+      },
+      {
+        "title": "Agriculture (2010=100, nominal USD)",
+        "summary": "Observed 116.1 index; previous 119.7 on 2026-10-31",
+        "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+        "date": "2026-11-30",
+        "publisher": "The World Bank: Commodity Price Data (The Pink Sheet)",
+        "id": "src-7f759ac78132"
+      },
+      {
+        "title": "Metals & Minerals (2010=100, nominal USD)",
+        "summary": "Observed 135.4 index; previous 143.1 on 2026-10-31",
+        "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+        "date": "2026-11-30",
+        "publisher": "The World Bank: Commodity Price Data (The Pink Sheet)",
+        "id": "src-b9ff08cfa6d0"
+      },
+      {
+        "title": "US seasonally adjusted CPI",
+        "summary": "Observed 337.196 index; previous 337.476 on 2026-10-31",
+        "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+        "date": "2026-11-30",
+        "publisher": "BLS",
+        "id": "src-cb5281be6e12"
+      },
+      {
+        "title": "US seasonally adjusted unemployment rate",
+        "summary": "Observed 4.0 %; previous 4.1 on 2026-10-31",
+        "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+        "date": "2026-11-30",
+        "publisher": "BLS",
+        "id": "src-a7c3a687513b"
+      }
+    ]
+  }
+}

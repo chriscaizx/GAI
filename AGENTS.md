@@ -7,3 +7,5 @@ Never send credentials, account records or restricted market data to models. Nev
 Release gate for 1.1: verify all date windows, Max chart vertices, rate gaps, private isolation and restored study versions. Keep screenshots synthetic. Run clean archive extraction and Git fsck after the last commit.
 
 For 2.0 use docs/research20.md. Require a validated research packet before optimization. Native lookup uses approved public observations only. Never transmit private numbers or export private studies. Classify archived studies separately. Preserve failed cases and rerun affected downstream gates. No current opinions in historic walks.
+
+Final course release uses the 3.0 autonomous workflow and Investment Risk Analyst disclosures. Portfolio hard gates remain binding. BYOK settings are memory-only, use a public HTTPS Chat Completions endpoint and never fall back to a developer route. Only public authorized observations and synthetic metrics may reach external models. Preserve historical evidence and distinguish archived course demos from current research. No release or remote push without owner approval.

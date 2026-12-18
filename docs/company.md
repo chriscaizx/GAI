@@ -1,61 +1,33 @@
-# Company and product brief · 2.0
-GAI provides individual investors with a committee opinion, an implementable research estimate, risk challenges and an evidence ledger. An investor can ask how public evidence changed a neutral allocation, what constrained it, what could invalidate the view and how much a stress could cost. Financial judgment, data rights and investment action remain human decisions.
+# Company and Product Brief
 
-> **Version 2.0** · See [active research workflow, permissions and financial rules](research20.md) and [verified scope](evidence/review20.md). The material below documents the retained baseline.
+**Global Allocation AI**
+Founder and Product Owner: 蔡兆鑫 (27EMF001), Fudan University.
 
-# Company and product brief
-GAI serves self-directed global investors who can specify a budget and risk tier but lack a repeatable way to compare country exposure, downside and return assumptions. The product delivers an allocation study and an auditable decision record. A customer can challenge an assumption, change the allowed universe and compare again. Evaluate usefulness through exact budget reconciliation, policy feasibility, traceable sources, measurable stress impacts, intelligible failure states and reproducible recovery. No trading mandate.
+GAI is an AI-native investment research company prototype for global secondary-market allocation. Its service is a repeatable research study for self-directed investors with China/CNY or United States/USD mandates.
 
-## Team and authority
-```mermaid
-flowchart TD
- O[Founder: approves policy, data rights, cost and release] --> H[Controller: only writer and tool router]
- I[Investor: mandate and exclusions] --> H
- H --> M[Market: rank evidence]
- M -->|dated context| S[Strategy: connect policy to holdings]
- H -->|fresh isolated facts| R[Risk: independent challenge]
- S --> W[Writer: reconcile handoffs]
- R -->|checked verdict| W
- M --> W
- W -->|draft and evidence| H
- H -->|computed facts and review record| O
-```
+## Customer needs and product
 
-Each role uses its own prompt in prompts/, a separate DeepSeek call for opt-in synthetic studies or a deterministic substitute. Available knowledge is limited to the supplied JSON. No direct shell, credential, network, broker, database or portfolio-edit access. The review checklist in skills/SKILL.md is for the supervisor. The official iFinD skill is a local development lookup tool. The executable provider uses fixed queries.
+Individual investors have limited time to compare global growth, inflation, rates and relative asset attractiveness, evaluate currency and portfolio risks, and reconcile their return objectives with risk constraints. GAI organizes these investigations as a five-role research team using traceable market evidence. An investor receives a dated global outlook, asset ratings, a locally calculated portfolio and monetary allocation, investment reasoning, downside risk factors and sources.
 
-|Role|Inputs and skill|Output and recipient|
-|---|---|---|
-|Market|As-of date, source, last returns, correlations and shock assumptions. Identify leadership and weakness.|Text and evidence keys to strategy and writer|
-|Strategy|Market draft, constraints represented by risk tier and computed result, peers, reference and frontier. Explain allocations.|Policy interpretation and selected facts to writer|
-|Risk|Weights, variance shares, HHI, diversification, drawdown, volatility, shocks and mandatory policy verdict. No earlier prose.|Independent challenge, evidence and verdict to controller, then writer if permitted|
-|Writer|Prior notes, checked result, warnings and categorical goal test. Prioritize caveats.|Draft and evidence to restricted renderer|
+The investment universe covers global equity, government bonds, gold, broad commodity proxies and cash. Investors may exclude exposures and provide horizon, liquidity and risk preferences. The product is for education and research; it does not execute trades.
 
-## Annotated workflow
-```mermaid
-flowchart TD
- A[Profile] -->|validate request| B{Source choice}
- B -->|Demo| C[Fixed synthetic factors]
- B -->|Authorized market| D[Daily iFinD and ECB FX to month ends]
- D -->|gap| X[Stop with reason]
- C --> E[Validate dated base returns and hash]
- D --> E
- E --> F[Estimate 36 months, solve policy and replay history]
- F -->|invalid| X
- F -->|preview accepted by user| G[Freeze result and save run]
- G --> H[Market then strategy then isolated risk then report]
- H -->|schema or evidence failure| J{Attempt left?}
- J -->|yes, retry current role| H
- J -->|no or risk veto| X
- H -->|transport or restart| P[Pause and preserve prior roles]
- P -->|resume with same hash| H
- H -->|each valid role| K[SQLite checkpoint and audit]
- K -->|all complete| L[Render selected facts and allow demo export]
- L --> U[Human review and acceptance]
-```
+## Customer journey
 
-## Controller and contracts
-A single FastAPI process serves the compiled UI and handles POST /api/preview and /api/runs. Both accept country US/CN/GB, capital in local units, target as a decimal, risk tier, classes, excluded equity IDs in exclude, mode demo/market and ai boolean, with method strategic/goal, estimator shrink/mean and horizon 1/3/5/10. Preview is stateless. Run creation recomputes the case and checkpoints before background execution. GET /api/market returns the four rolling returns per asset and metadata. POST /api/refresh requests a bounded private update. Dashboard previews include current-weight simulations and rolling decisions against local and global comparisons. GET /api/runs lists local history. GET /api/runs/{id} returns status, events, reports, frozen analysis z and error. POST /api/runs/{id}/resume continues a paused study.
+1. Review current homepage observations, where authorized and available.
+2. Set a mandate and allowed asset classes.
+3. Start a research study with the locally configured AI model or open a clearly labelled archived example.
+4. Follow authentic stage progress and resume a paused study.
+5. Read the recommended mix and weights first, then ratings, executive summary, macro outlook, risk factors and evidence.
 
-Weights pass numerical gates before AI. Fresh role contexts prevent the strategist from steering the risk verdict. Drawdown below −40% blocks, below −25% or annual volatility above 18% triggers caution, otherwise clear. These prototype thresholds and all policy changes belong to the owner. The harness checks paths and structure, limits replies to 350 output tokens, times out calls after 60 seconds and checks a 600-second run budget before attempts. Two attempts per role, global ceiling 12, effectively at most eight calls. The budget persists across resume. Role failures never override financial constraints. Hash comparison detects accidental changes and does not authenticate a malicious database.
+## Quality criteria
 
-Development uses a separate planner–executor loop. Codex routes functional tasks to DeepSeek and visual tasks to Doubao, reviews output before local execution, and records repairs and independent tests. See [review](evidence/REVIEW.md). Only the owner authorizes data redistribution, deployment, real customer use or expenditure beyond approved access.
+- Evidence and dates traceable to actual source records, with uncertainty and abstention allowed.
+- All numerical checks, portfolio amounts and asset constraints enforced locally.
+- Independent risk factors identify meaningful downside and monitoring variables.
+- Final prose refers to actual portfolio construction, with proxy and data limitations.
+- Bounded recovery preserves expensive completed research.
+- The user can independently run the prototype using a compatible model API or archived demonstrations.
+
+## Long-term development scope
+
+Extend independently licensed first-party data, currency exposure mapping, forward capital-market assumptions, coverage-aware regional research and verified institution-specific constraints. Introduce authorization and operational monitoring before public hosting. The founder, as product owner, approves financial policy, model spending, data permissions, public release and acceptance. See [team and workflow](FINAL_WORKFLOW.md), [methodology](FINAL_METHODOLOGY.md) and [verification](FINAL_VERIFICATION.md). The earlier committee-based versions remain documented in Git and research20.md.

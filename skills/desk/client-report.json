@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "summary",
+    "risks",
+    "monitor",
+    "evidence"
+  ],
+  "properties": {
+    "summary": {
+      "type": "string"
+    },
+    "risks": {
+      "type": "string"
+    },
+    "monitor": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
