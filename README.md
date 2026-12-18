@@ -3,7 +3,7 @@
 **Student:** 蔡兆鑫 · **Student ID:** 27EMF001
 **Course:** AI Coding in Finance, Fall 2026 · Fudan University
 **Company:** Global Allocation AI · AI-native investment research prototype
-**GitHub:** No remote repository is configured. The submission includes local Git history.
+**GitHub:** [https://github.com/chriscaizx/GAI](https://github.com/chriscaizx/GAI) · Public course repository; the submission also includes complete offline Git history.
 
 ## Company and product
 
