@@ -94,6 +94,7 @@ def test_local_settings_and_resume_guard(tmp_path, monkeypatch):
     invalid=client.post("/api/model-settings",json={"default":{"apiKey":"fixture-only-key"}})
     assert invalid.status_code==422 and "fixture-only-key" not in invalid.text
     assert client.post("/api/model-settings/clear",json={}).json()["research"] is False
+    assert client.get("/api/config").json()["researchProvider"]=="No model configured"
     with pytest.raises(ValueError,match="Configure"):
         svc.launch({"id":"fixture","customAPI":True})
 

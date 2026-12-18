@@ -254,7 +254,8 @@ def feed():
 @app.get('/api/config')
 def config():
     from gai.desk.controller import service
-    return dict(feed=feed(),homeMarket=True,research=bool(service.model.routes()),researchProvider=service.model.provider,mode='market' if daily.token else 'demo',
+    research = bool(service.model.routes())
+    return dict(feed=feed(),homeMarket=True,research=research,researchProvider=service.model.provider if research else 'No model configured',mode='market' if daily.token else 'demo',
                 registry=[dict(row, active=row['assetClass'] in ACTIVE_CLASSES) for row in registry('US','demo')],activeCountries=ACTIVE_BASES,activeAssetClasses=ACTIVE_CLASSES,savePrivate=os.getenv('GAI_SAVE_DERIVED')=='1',
                 versions={k:v[0]['hash'] for k,v in daily.cases.items()})
 

@@ -100,8 +100,9 @@ class Service:
         with self.lock:
             chosen = self.model
             configured = isinstance(chosen, BYOK)
-            return {"configured": configured, "provider": chosen.provider,
-                    "research": bool(chosen.routes()) if isinstance(chosen, Ark) else True,
+            ready = bool(chosen.routes()) if isinstance(chosen, Ark) else True
+            return {"configured": configured, "provider": chosen.provider if ready else "No model configured",
+                    "research": ready,
                     "defaultModel": chosen.default.config.model if configured else None,
                     "assignments": {role: adapter.config.model for role,adapter in chosen.assignments.items()} if configured else {}}
 

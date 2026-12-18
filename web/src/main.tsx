@@ -141,7 +141,7 @@ function App() {
         <Profile
           offline={!researchOn} p={p} setP={setP} busy={j.busy} error={j.error || err}
           registry={config!.registry}
-          submit={() => researchOn ? j.submit(p) : loadArchived()}
+          submit={() => researchOn ? j.submit(p) : loadArchived(p.country==='US'?'US':'CN')}
         />
       )}
 
